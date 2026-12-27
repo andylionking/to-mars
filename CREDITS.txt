@@ -1,0 +1,44 @@
+TO MARS / FIRST CREW
+
+Mars images and terrain
+NASA, USGS Astrogeology, ESA, DLR, FU Berlin, MOLA, Viking, CTX, HiRISE, HRSC.
+Topography and imagery have been resampled, blended and extended procedurally.
+Global HRSC/MOLA blended DEM, 200 m (v2), USGS Astrogeology.
+Science background and limitations are listed in the in-game science notes.
+The spacecraft, mission operations, relay constellation and sample results are simulated.
+No agency endorses this project.
+
+Earth imagery and coast data
+NASA, ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021)
+processed by ESA WorldCover consortium. Zanaga et al. (2022), ESA WorldCover 10 m
+2021 v200. https://doi.org/10.5281/zenodo.7254221
+https://creativecommons.org/licenses/by/4.0/
+Modified by resampling, reclassification and recolouring for real-time display.
+
+Models, textures and sky
+NASA 3D Resources (adapted), Poly Haven CC0, Yale Bright Star Catalogue BSC5.
+https://github.com/nasa/NASA-3D-Resources
+https://polyhaven.com/license
+
+The licence below applies to Three.js.
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

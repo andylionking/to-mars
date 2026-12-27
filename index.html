@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TO MARS / First Crew</title>
+<meta name="description" content="Fly from Earth or start at one of five sites on Mars. Explore, collect samples and prepare a base for the next crew in a browser game.">
+<meta name="theme-color" content="#12100f">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="TO MARS / First Crew">
+<meta property="og:description" content="A flight and survival game from the coast of Earth to the foothills of Olympus Mons.">
+<meta property="og:image" content="mars-olympus.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Ccircle fill='%23ff9459' cx='26' cy='26' r='21'/%3E%3Cpath d='M2 40L50 12' stroke='%23191818' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#fff9ee;--rust:#ff9966;--dim:#c6bbb2;--line:#ece0d12b;--page:min(88vw,1536px);--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Arial,Helvetica,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#11100f;color:var(--ink);font:16px/1.55 var(--sans)}body,h1,h2,h3,p,figure,ol,ul{margin:0}button,a,video{touch-action:manipulation}a{color:inherit;text-decoration:none}button{cursor:pointer;border:none;padding:0;color:inherit;background:none;font:inherit}button:disabled{cursor:default}a,button{transition:color .2s,background-color .2s,border-color .2s}button:hover,a:hover{color:var(--rust)}:focus-visible{outline:3px solid #ffb989;outline-offset:5px}svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;flex:none}svg.icon{width:21px;height:21px}img{display:block;max-width:100%}a,button{-webkit-tap-highlight-color:transparent}.wrap{width:var(--page);margin:auto}.row{display:flex;align-items:center}.between{justify-content:space-between}.upper{text-transform:uppercase;font-size:12px;letter-spacing:.18em;font-weight:600}.technical{font:12px/1.5 var(--mono);letter-spacing:.055em;color:var(--dim)}
+html[lang="en"] [lang="zh-CN"],html[lang="zh-CN"] [lang="en"],[hidden]{display:none!important}
+#cover{position:relative;height:100vh;height:100svh;min-height:650px;max-height:1220px;isolation:isolate;background:#302621;overflow:hidden}
+.scape,.veil{position:absolute;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}.scape{object-fit:cover;object-position:var(--x,50%) 52%;transition:opacity .65s;opacity:0}.scape.current{opacity:1}
+.veil{background:linear-gradient(180deg,#100c0b91,#100c0b14 29%,transparent 59%,#100c0a48 72%,#100d0bec 100%),linear-gradient(106deg,#110d0a58,transparent 52%)}.hero{height:100%;position:relative}
+header{height:clamp(76px,10vh,110px);justify-content:space-between;border-bottom:1px solid #ffe9d344;gap:40px}header .mark{gap:14px}.mark svg{color:var(--rust);width:53px;height:42px}.mark .upper{letter-spacing:.225em;font-size:13px}
+header nav{gap:clamp(22px,3.1vw,60px);margin-left:auto}header nav a{font-size:14px;font-weight:500;text-shadow:0 1px 12px #0009}.langs{gap:10px}.langs button{font-size:14px;min-height:42px;opacity:.72}.langs button[aria-pressed=true]{font-weight:bold;opacity:1;color:var(--rust)}.langs button+button:before{content:"/";color:#ddd8;display:inline-block;margin-right:10px;font-weight:400}
+.brand{position:absolute;top:21.5%;width:min(45vw,760px,86vh)}h1{line-height:1}.word{width:100%;fill:currentColor;stroke:none;filter:drop-shadow(0 4px 24px #10090648)}
+.edition{margin-top:clamp(17px,1.6vw,36px);gap:1.5em;justify-content:space-between;font-size:clamp(15px,1.45vw,28px);font-weight:500;letter-spacing:.52em;text-transform:uppercase;color:#ffe2cc;white-space:nowrap}
+.edition:before,.edition:after{height:1px;background:#fbcaacbf;content:"";flex:1}.edition span{margin-right:-.52em}.hero-bottom{position:absolute;bottom:clamp(42px,7.9vh,115px);width:100%;align-items:flex-end;gap:20px}
+.pitch{margin:0 0 1.1em;font-size:clamp(17px,1.42vw,26px);font-weight:400;letter-spacing:-.012em;text-shadow:0 2px 12px #120900}
+.actions{gap:14px}.action{display:inline-flex;justify-content:center;align-items:center;gap:24px;font-size:clamp(15px,1.07vw,20px);font-weight:600;min-height:clamp(54px,4.2vw,76px);padding:0 clamp(23px,2.1vw,38px);border:1px solid #f7ebdb80;border-radius:2px;background:#1513115e;white-space:nowrap}.action:hover{color:#fff;border-color:#fff;background:#34261ee0}.action.primary{color:#1d150f;background:var(--rust);border-color:var(--rust)}.action.primary:hover{color:#15100e;background:#ffb287;border-color:#ffb287}.action.primary svg{transition:transform .22s}.action.primary:hover svg{transform:translateX(4px)}.action.watch{gap:12px}.watch svg{width:18px;height:18px}
+.geo{display:flex;gap:24px;align-items:center}.where{text-align:right;font-size:15px;letter-spacing:.025em}.where .technical{color:#ead8ca;display:block;margin-top:4px}.pair{gap:9px}.round{width:44px;height:44px;border:1px solid #ffede473;display:grid;place-items:center;border-radius:50%;background:#1b131033}.round:hover{background:var(--ink);border-color:var(--ink);color:#24170f}.prev{transform:rotate(180deg)}
+#mission,#controls{padding-block:clamp(58px,7.4vw,140px)}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--rust);letter-spacing:.15em;font:600 12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase}.eyebrow:before{content:"";width:25px;height:2px;background:currentColor}
+h2{font-size:clamp(38px,3.97vw,78px);line-height:1.06;letter-spacing:-.048em;font-weight:500;text-wrap:balance}html[lang=zh-CN] h2{letter-spacing:.02em;font-weight:550;line-height:1.2}
+.blurb{color:var(--dim);line-height:1.7;font-size:clamp(16px,1.18vw,21px);max-width:55ch;text-wrap:pretty}
+.intro{display:grid;grid-template-columns:.96fr 1fr;gap:7.5vw;margin-block:1.7rem clamp(36px,4vw,78px);align-items:start}
+html[lang=zh-CN] .blurb{line-height:1.9}.mission-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,110px);align-items:center}
+.mission-grid figure{position:relative}.mission-grid img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+figcaption{display:flex;align-items:center;gap:12px;color:#e7e0d6;position:absolute;bottom:16px;left:18px;text-shadow:0 2px 7px #000;font:12px var(--mono);letter-spacing:.07em}
+.field{list-style:none;padding:0;counter-reset:item}.field li{position:relative;counter-increment:item;padding:clamp(17px,1.85vw,38px) 0 clamp(17px,1.85vw,38px) 3em;border-top:1px solid var(--line)}
+.field li:before{content:"0" counter(item);position:absolute;left:0;top:clamp(20px,2.1vw,43px);font:14px var(--mono);color:var(--rust)}.field li:last-child{border-bottom:1px solid var(--line)}
+h3{font-size:clamp(21px,1.62vw,30px);font-weight:500;line-height:1.25;letter-spacing:-.02em}.field p,.caption p{font-size:clamp(15px,1.05vw,19px);color:var(--dim);margin-top:.55em}
+#chapters{background:#1a1918;padding-block:clamp(50px,6vw,118px)}#chapters .intro{margin-bottom:32px}
+.rail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-bottom:23px}
+.rail button{display:flex;align-items:flex-start;flex-direction:column;gap:4px;border-top:2px solid #ffffff26;padding-top:1em;color:#baaFA8;font-size:clamp(13px,.99vw,18px);text-align:left}.rail span{font:14px var(--mono);color:#a89f95}.rail button[aria-selected=true],.rail button:hover{color:var(--ink);border-top-color:var(--rust)}.rail button[aria-selected=true] span{color:var(--rust)}
+.scene{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(0,1fr);align-items:stretch;background:#100f0e}.scene img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.caption{align-self:center;padding:clamp(24px,3.3vw,63px)}.caption h3{font-size:clamp(27px,2.4vw,45px);line-height:1.1;margin-top:1em}.caption .pair{margin-top:2em}
+#controls h2{margin-block:.48em .58em}.keys{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:7%}.keys li{border-top:1px solid var(--line);display:flex;align-items:center;gap:18px;padding-block:16px;color:#ded8d1;font-size:clamp(15px,1.07vw,19px)}.keyblock{display:flex;gap:4px;min-width:115px}.keys kbd{min-width:28px;line-height:29px;font-size:14px;text-align:center;background:#23201f;color:#f6ede3;border-radius:4px;border:1px solid #e3c6aa4b;border-bottom-width:3px;font-family:var(--mono);display:inline-block;padding-inline:6px}
+.launch{margin-top:2.1rem;gap:28px}.launch .technical{max-width:75ch;font-family:var(--sans);font-size:14px;letter-spacing:0}.credits{padding:28px 0 38px;border-top:1px solid var(--line);font-size:13px;color:#c4bab2;gap:36px}.credits p{max-width:98ch}.credits a{white-space:nowrap}
+dialog{width:min(94vw,1440px,151vh);background:#131210;padding:0;border:1px solid #f7e2c433;color:var(--ink);max-height:96dvh}dialog::backdrop{background:#090706ea}dialog .row{gap:15px}dialog .bar{padding:8px 16px}dialog .langs{margin-left:auto;gap:10px}dialog button{min-height:36px}dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;max-height:calc(94vh - 85px)}#screen:fullscreen{background:#101010;width:100vw;max-width:none;height:100vh;max-height:none;border:none;overflow:hidden}#screen:fullscreen video{height:calc(100dvh - 60px);max-height:none}dialog .notice{padding:1em 1.35em;color:#ffd1b9}dialog .notice a{text-decoration:underline}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:1024px){.mission-grid{grid-template-columns:1fr 1fr}.mission-grid figure,.mission-grid img{height:100%}.geo{gap:15px}.intro{gap:5vw}.keyblock{min-width:110px}.keys li{gap:8px}.keys kbd{min-width:24px}.keys{column-gap:4%}.action{padding:0 20px;gap:15px}.brand{width:56vw}}
+@media(max-width:840px){
+ #cover{min-height:670px}.brand{width:66vw;top:20%}.hero-bottom{display:block;bottom:36px}.geo{margin-top:30px;justify-content:space-between}.where{text-align:left}.actions{gap:12px}.action{min-height:51px}.edition{font-size:17px}
+ header{gap:20px}header nav{gap:20px}.intro,.mission-grid,.scene{grid-template-columns:1fr;gap:23px}.mission-grid img{aspect-ratio:16/9}.field li{padding-left:2.35em}.blurb{max-width:66ch}.scene{gap:0}.caption{display:grid;grid-template-columns:1fr auto;gap:8px 18px}.caption .pair{grid-column:2;grid-row:1/3;margin:0}.caption p{grid-column:1/-1;margin:3px 0 0}.caption h3{margin:0}.rail button{font-size:12px}.keys{grid-template-columns:1fr}.keys li{gap:26px}.launch{align-items:start;flex-direction:column;gap:14px}
+}
+@media(max-width:630px){
+ :root{--page:89vw}.hero{width:87vw}header{gap:15px;height:70px}header .mark{gap:8px}.mark svg{width:41px}.mark .upper{font-size:11px}header nav a:not(:last-child){display:none}header nav a,.langs button{font-size:13px}.langs,.langs button+button:before{gap:6px}.langs button+button:before{margin-right:7px}
+ .brand{width:100%;top:19%}.edition{font-size:15px;letter-spacing:.43em}.scape{object-position:var(--mobile,20%) 51%}.veil{background:linear-gradient(180deg,#130b09aa,#10060328 41%,transparent 52%,#170e0985 70%,#100c0bf2)}
+ .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{padding:0 10px;font-size:14px;gap:11px}.watch svg{width:14px}.action.watch{gap:7px}.hero-bottom{bottom:max(26px,env(safe-area-inset-bottom))}.pitch{font-size:17px;line-height:1.4;max-width:31ch;text-wrap:balance}.geo{margin-top:25px}.where{font-size:14px}.where .technical{font-size:11px}.round{width:41px;height:41px}
+ .intro{margin-top:1.25rem}.keys li{gap:9px;font-size:14px;padding-block:13px}.rail{gap:4px;margin-bottom:14px}.rail button{padding-block:13px;align-items:center}.rail button b{display:none}.scene img{min-height:0}.caption{padding:21px}.caption .eyebrow{font-size:11px}.caption .eyebrow:before{width:12px}.caption h3{font-size:24px}.credits{display:block}.credits a{display:inline-block;margin-top:18px}.launch .action{width:100%;font-size:16px}dialog .bar{gap:11px;padding:5px 10px}dialog .upper{font-size:11px;letter-spacing:.08em}dialog .icon{width:18px}dialog .bar .langs{gap:5px}
+}
+@media(max-width:360px){header nav{display:none}.action{font-size:13px;padding:0 8px}.actions{gap:6px}.action svg.icon{width:16px}.keys li{gap:3px}.keyblock{min-width:98px}.keys kbd{font-size:12px;padding-inline:5px;min-width:21px}.caption .pair{gap:6px}.caption .round{width:34px;height:34px}}
+@media(min-width:841px) and (min-aspect-ratio:2/1){.scape{object-position:50% 58%}.brand{top:18%;width:min(37vw,70vh)}.hero-bottom{bottom:5vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+ <symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M4 1.5L18 10 4 18.5Z"/></symbol>
+</defs></svg>
+<main>
+<section id="cover">
+ <img class="scape current" src="mars-olympus.webp" style="--x:32%;--mobile:12%" fetchpriority="high" alt="">
+ <img class="scape" data-src="mars-melas.webp" style="--x:45%;--mobile:39%" alt="">
+ <img class="scape" data-src="mars-jezero.webp" style="--x:49%;--mobile:32%" alt="">
+ <div class="veil"></div>
+ <div class="hero wrap">
+  <header class="row">
+   <a href="#cover" class="mark row" aria-label="TO MARS"><svg viewBox="0 0 60 44" aria-hidden="true"><circle cx="30" cy="22" r="17"/><path d="M16 31a17 17 0 0 0 25-22A17 17 0 0 1 16 31" fill="currentColor"/><path d="M13 21C-29 66 89-19 42 9M9 34Q31 25 56 3"/><path d="M52 3h5v5" stroke-width="2"/></svg><span class="upper">TO MARS</span></a>
+   <nav class="row"><a href="#mission"><span lang="en">Mission</span><span lang="zh-CN">先遣任务</span></a><a href="#chapters"><span lang="en">Chapters</span><span lang="zh-CN">章节</span></a><a href="#controls"><span lang="en">Controls</span><span lang="zh-CN">操作</span></a></nav>
+   <div class="langs row"><button data-locale="en" aria-pressed="true">EN</button><button data-locale="zh-CN" aria-pressed="false">中文</button></div>
+  </header>
+  <div class="brand">
+   <h1 aria-label="TO MARS / First Crew">
+    <svg class="word" viewBox="0 0 685 100" aria-hidden="true" fill-rule="evenodd">
+     <path d="M0 3H89V14H51V97H38V14H0Z"/>
+     <path d="M153 0C184 0 205 20 205 50S184 100 153 100S101 80 101 50S122 0 153 0ZM153 11C130 11 114 27 114 50S130 89 153 89S192 73 192 50S176 11 153 11Z"/>
+     <path d="M252 97V3H270L307 78L344 3H362V97H350V18L311 97H303L264 18V97Z"/>
+     <path d="M379 97L423 3H438L482 97H468L456 70H405L393 97ZM410 59H451L430 15Z"/>
+     <path d="M499 97V3H551C572 3 583 13 583 31Q583 53 559 58L588 97H572L544 59H512V97ZM512 48H550Q570 48 570 31Q570 14 550 14H512Z"/>
+     <path transform="translate(8 0)" d="M674 16L667 25Q652 11 633 11Q608 11 608 26Q608 37 630 41L649 45Q677 51 677 71C677 90 658 100 634 100Q608 100 591 82L599 73Q613 89 635 89Q664 89 664 72Q664 60 643 56L622 52Q595 46 595 27Q595 0 634 0Q657 0 674 16Z"/>
+    </svg>
+    <span class="edition row"><span>First Crew</span></span>
+   </h1>
+  </div>
+  <div class="hero-bottom row between">
+   <div>
+    <p class="pitch"><span lang="en">Land on Mars and build a base for the next crew.</span><span lang="zh-CN">登陆火星，为下一批乘组建好基地。</span></p>
+    <div class="actions row">
+     <a class="action primary" href="play.html"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
+     <button class="action watch" id="watch"><svg class="icon"><use href="#play"/></svg><span lang="en">Watch trailer</span><span lang="zh-CN">观看实机影片</span></button>
+    </div>
+   </div>
+   <div class="geo">
+    <div class="where" aria-live="polite"><span id="locationName">Olympus Mons</span><span class="technical" id="coordinates">22.15° N　137.59° W</span></div>
+    <div class="pair row">
+     <button class="round" data-scenery="-1" aria-label="Previous view"><svg class="icon prev"><use href="#arrow"/></svg></button>
+     <button class="round" data-scenery="1" aria-label="Next view"><svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="mission" class="wrap">
+ <div class="eyebrow"><span lang="en">First Crew　/　Surface campaign</span><span lang="zh-CN">火星先遣队　/　地表任务</span></div>
+ <div class="intro">
+  <h2><span lang="en">Your first shift on Mars</span><span lang="zh-CN">在火星上第一次出舱</span></h2>
+  <p class="blurb"><span lang="en">Choose <strong>First crew</strong> from the game menu to start on the surface. Five regions have separate saves. Compare lava at Olympus Mons or investigate the ancient shoreline of Jezero Crater.</span><span lang="zh-CN">在游戏主菜单选择<strong>火星先遣队</strong>，直接从地表开始。五个地区各自存档。你可以去奥林匹斯山脚对比熔岩样品，也可以沿杰泽罗古湖岸调查沉积层。</span></p>
+ </div>
+ <div class="mission-grid">
+  <figure><img loading="lazy" src="field-core.webp" alt="Collecting a sample at the foot of Olympus Mons" width="1450" height="816" id="rover"><figcaption><span lang="en">IN-GAME CAPTURE</span><span lang="zh-CN">实机画面</span></figcaption></figure>
+  <ol class="field">
+   <li><h3><span lang="en">Establish contact</span><span lang="zh-CN">接通地球</span></h3><p><span lang="en">Follow the route to the relay dish. Deploy it and check tracking. Radio signals take minutes to reach Earth.</span><span lang="zh-CN">沿路线找到中继天线，架设后校准跟踪。信号到达地球需要数分钟，回信也需要时间。</span></p></li>
+   <li><h3><span lang="en">Bring back a core</span><span lang="zh-CN">带回岩芯</span></h3><p><span lang="en">Drive to an outcrop, collect a chip and pair it with a drilled core. Send the readings and seal both samples for return.</span><span lang="zh-CN">开车前往露头，采集岩片，再钻取岩芯作对比。回传测量数据，把两份样品密封留存。</span></p></li>
+   <li><h3><span lang="en">Prepare for the next landing</span><span lang="zh-CN">迎接下一批乘组</span></h3><p><span lang="en">Keep the habitat powered, check the approach lights and set aside supplies before sending your handover report.</span><span lang="zh-CN">维持居住舱供电，测试进场引导灯，封存下一批乘组的物资，再发出交接报告。</span></p></li>
+  </ol>
+ </div>
+</section>
+<section id="chapters">
+ <div class="wrap">
+  <div class="eyebrow"><span lang="en">The journey　/　In-game gallery</span><span lang="zh-CN">地火航程　/　实机图集</span></div>
+  <div class="intro"><h2><span lang="en">Choose a chapter</span><span lang="zh-CN">八个章节，任选起点</span></h2>
+   <p class="blurb"><span lang="en">Open <strong>Chapters</strong> in the game to start at any stage. Easy mode assists with flight. Each starting point keeps its own save, so you can practise landing without repeating the launch.</span><span lang="zh-CN">在游戏里打开<strong>章节选择</strong>，从任一阶段开始。简易模式提供飞行辅助。每个起点独立存档，练习着陆时可以跳过发射和巡航。</span></p></div>
+  <div class="rail" role="tablist" aria-label="Chapter previews"></div>
+  <div id="scene" class="scene" role="tabpanel">
+   <img id="sceneImage" src="chapter-01.webp" width="1250" height="703" loading="lazy" alt="A rocket clears the launch tower">
+   <div class="caption">
+    <div class="eyebrow" id="chapterNum">01 / 08</div>
+    <div id="sceneText" aria-live="polite"><h3 id="sceneTitle">Liftoff</h3></div>
+    <p id="sceneDesc">Pick a launch site and follow the rocket through the clouds.</p>
+    <div class="pair row">
+     <button class="round" data-step="-1" aria-label="Previous chapter"><svg class="icon prev"><use href="#arrow"/></svg></button>
+     <button class="round" data-step="1" aria-label="Next chapter"><svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="controls" class="wrap">
+ <div class="eyebrow"><span lang="en">Field guide　/　Desktop</span><span lang="zh-CN">地表操作　/　电脑端</span></div>
+ <h2><span lang="en">First steps</span><span lang="zh-CN">新手按键</span></h2>
+ <ul class="keys" id="keys"></ul>
+ <div class="row launch">
+  <a class="action primary" href="play.html"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
+  <div class="technical"><span lang="en">Use a keyboard and mouse in desktop Chrome or Edge with WebGL 2 and hardware acceleration enabled. Allow time for terrain and shaders to load on first launch.</span><span lang="zh-CN">推荐在电脑上使用键盘和鼠标，浏览器选择开启硬件加速、支持 WebGL 2 的 Chrome 或 Edge。首次启动需要加载地形并编译着色器。</span></div>
+ </div>
+</section>
+</main>
+<footer class="wrap row between credits">
+ <p><span lang="en">TO MARS / First Crew is a fictional mission. Terrain uses elevation data including MOLA. Flight, communications and life support are simplified simulations. See Science notes in the game for sources and limitations.</span><span lang="zh-CN">《TO MARS / 火星先遣队》为虚构任务。地形参考了 MOLA 等高程数据。飞行、通信和生命保障均采用简化模拟，数据来源与局限详见游戏内的「科学依据」。</span></p>
+ <a href="#cover"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span> ↑</a>
+</footer>
+<dialog id="cinema" aria-labelledby="filmTitle">
+ <div id="screen"><div class="row bar">
+  <span class="upper" id="filmTitle"><span lang="en">Game trailer</span><span lang="zh-CN">实机影片</span></span>
+  <div class="langs row"><button data-track="en" aria-pressed="true">EN</button><button data-track="zh-CN" aria-pressed="false">中文</button></div>
+  <button id="full" aria-label="Fullscreen"><svg class="icon" viewBox="0 0 24 24"><path d="M2 9V3H8M16 3H22V9M22 15V21H16M8 21H2V15"/></svg></button>
+  <button id="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4"/></svg></button>
+ </div>
+ <video id="film" controls playsinline preload="none" poster="mars-olympus.webp"></video>
+ <p class="notice" hidden><span lang="en">Playback unavailable. </span><span lang="zh-CN">暂时无法播放。</span><a id="mp4" href="To-Mars-First-Crew-EN.mp4"><span lang="en">Open the video file</span><span lang="zh-CN">直接打开视频文件</span></a></p>
+</div></dialog>
+<script>
+'use strict';
+const find=s=>document.querySelector(s),every=s=>Array.from(document.querySelectorAll(s));
+let lang='en',view=0,chapter=0,track='',generation=0;
+try{if(localStorage.getItem('to_mars_language')==='zh-CN')lang='zh-CN'}catch{}
+const say=(en,zh)=>lang==='en'?en:zh;
+const sites=[
+ ['Olympus Mons','奥林匹斯山','22.15° N　137.59° W'],
+ ['Melas Chasma','水手谷 · 梅拉斯峡谷','09.80° S　76.40° W'],
+ ['Jezero Crater','杰泽罗陨石坑','18.44° N　77.45° E']
+];
+const chapters=[
+ ['Liftoff','地球发射','Pick a launch site and climb through the clouds. Switch cameras to watch the stages separate.','选择发射场，穿过云层，切换机位观看火箭分离。','Rocket leaving the launch tower','火箭飞离发射塔'],
+ ['Rendezvous','轨道对接','Match the depot’s orbit above Earth, close the gap and dock for fuel.','在地球上空追上燃料库，控制接近速度，对接加注。','Spacecraft and depot in Earth orbit','地球轨道上的飞船与燃料库'],
+ ['Injection','转移点火','Time the engine burn that sends the crew out of Earth orbit on the way to Mars.','把握发动机点火时机，脱离地球轨道，进入火星转移航线。','Engine plume above the limb of Earth','地球边缘上空的转移点火尾焰'],
+ ['Cruise','深空巡航','Explore the transfer cabin. Use the cargo tender to scout a landing site and rehearse the descent.','进入转移飞船生活舱。遥控先遣补给艇，勘察候选落区并演练着陆。','The crew’s transfer cabin','转移飞船生活舱内部'],
+ ['Approach','飞抵火星','Watch the Martian disk fill the view and prepare for atmospheric entry.','看火星在视野里逐渐放大，准备进入大气层。','Transfer ship approaching Mars','飞船接近火星'],
+ ['Entry','大气进入','Turn the ship broadside to slow it down. Watch the heat load as plasma streams past the hull.','用船腹迎风减速，观察等离子体掠过船体时的热负荷。','Plasma envelops the spacecraft','等离子体包围飞船'],
+ ['Landing','动力着陆','Flip upright, ignite the engines and steer toward a level patch before touchdown.','翻转船身，点燃发动机，寻找平坦地点，控制最后几米的下降速度。','Engines firing above the surface','发动机在地表上方点火减速'],
+ ['Surface','火星生存','Keep the habitat warm, turn a cargo bay into a farm and drive out for supplies.','保持居住舱温暖，把货区改成农场，再驾驶火星车回收物资。','Potato plants in a pressurized farm','加压农舱内的马铃薯植株']
+];
+const keys=[
+ ['F9','Training and controls','新手指引与操作'],['P','Pause and choose a chapter in solo play','单人任务暂停与选章'],
+ ['W A S D','Walk or drive','步行或驾驶'],['V','Change the surface camera','切换地表视角'],
+ ['F8','Open First Crew mission control','打开先遣任务总台'],['T','Work at a marked First Crew site','在先遣任务地标操作'],
+ ['M','Plan a route','地图与路线规划'],['Z','Board a nearby rover or park it','在车旁登车，驾驶时驻车'],
+ ['E','Interact or exit a parked rover','交互，或在停车后下车'],['B','Deploy base equipment','布置基地设备'],
+ ['K','Manage surface power and supplies','调度基地用电与物资'],['F7','Send telemetry and read Earth replies','发送遥测，查收地球回信']
+];
+const scapes=every('.scape'),rail=find('.rail'),scene=find('#sceneImage');
+function scenery(n){
+ view=(n+sites.length)%sites.length;
+ const shot=scapes[view],s=sites[view];
+ const update=()=>{if(shot!==scapes[view])return;scapes.forEach(img=>img.classList.toggle('current',img===shot));find('#locationName').textContent=say(...s);find('#coordinates').textContent=s[2]};
+ if(!shot.src){shot.onload=update;shot.src=shot.dataset.src}
+ else update();
+}
+every('[data-scenery]').forEach(b=>b.onclick=()=>scenery(view+Number(b.dataset.scenery)));
+const tabButtons=chapters.map((row,i)=>{
+ const b=document.createElement('button');
+ b.id='ch'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','scene');
+ const num=document.createElement('span');num.textContent='0'+(i+1);
+ b.append(num,document.createElement('b'));rail.append(b);b.onclick=()=>selectChapter(i);return b;
+});
+function selectChapter(i,focus=false){
+ chapter=(i+8)%8;
+ const c=chapters[chapter],code='0'+(chapter+1);
+ tabButtons.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===chapter));b.tabIndex=k===chapter?0:-1});
+ find('#scene').setAttribute('aria-labelledby',tabButtons[chapter].id);
+ find('#chapterNum').textContent=code+' / 08';
+ find('#sceneTitle').textContent=say(...c);find('#sceneDesc').textContent=say(c[2],c[3]);
+ scene.alt=say(c[4],c[5]);const src='chapter-'+code+'.webp';if(scene.getAttribute('src')!==src)scene.src=src;
+ if(focus)tabButtons[chapter].focus();
+}
+rail.onkeydown=e=>{const pos={ArrowLeft:chapter-1,ArrowRight:chapter+1,Home:0,End:7}[e.key];if(Number.isFinite(pos)){e.preventDefault();selectChapter(pos,true)}};
+every('[data-step]').forEach(b=>b.onclick=()=>selectChapter(chapter+Number(b.dataset.step)));
+function language(next){
+ lang=next;document.documentElement.lang=lang;
+ document.title=say('TO MARS / First Crew','TO MARS / 火星先遣队');
+ try{localStorage.setItem('to_mars_language',lang)}catch{}
+ every('[data-locale]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.locale===lang)));
+ every('[data-scenery]').forEach(b=>b.setAttribute('aria-label',b.dataset.scenery==='1'?say('Next view','下一张实景'):say('Previous view','上一张实景')));
+ every('[data-step]').forEach(b=>b.setAttribute('aria-label',b.dataset.step==='1'?say('Next chapter','下一章'):say('Previous chapter','上一章')));
+ find('#rover').alt=say('Collecting a sample at the foot of Olympus Mons','在奥林匹斯山脚采集岩石样品');
+ find('#close').setAttribute('aria-label',say('Close','关闭'));find('#full').setAttribute('aria-label',say('Toggle fullscreen','切换全屏'));
+ rail.setAttribute('aria-label',say('Chapter previews','章节预览'));
+ tabButtons.forEach((b,i)=>{const t=say(...chapters[i]);b.lastChild.textContent=t;b.setAttribute('aria-label','0'+(i+1)+' '+t)});
+ const list=find('#keys');list.replaceChildren();
+ for(const [combo,en,zh] of keys){
+  const item=document.createElement('li'),block=document.createElement('span');block.className='keyblock';
+  for(const code of combo.split(' ')){const key=document.createElement('kbd');key.textContent=code;block.append(key)}
+  item.append(block,document.createTextNode(say(en,zh)));list.append(item);
+ }
+ scenery(view);selectChapter(chapter);
+}
+every('[data-locale]').forEach(b=>b.onclick=()=>language(b.dataset.locale));
+language(lang);
+const cinema=find('#cinema'),video=find('#film'),notice=find('.notice');
+function switchVideo(next,start=false){
+ const token=++generation,at=start?0:video.currentTime,resume=start||!video.paused;
+ const url=next==='en'?'To-Mars-First-Crew-EN.mp4':'To-Mars-First-Crew-zh-CN.mp4';
+ track=next;notice.hidden=true;
+ every('[data-track]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track===next)));
+ find('#mp4').href=url;
+ video.onerror=()=>{if(generation===token&&cinema.open)notice.hidden=false};
+ video.onloadedmetadata=()=>{if(generation===token&&Number.isFinite(at)&&at>0)video.currentTime=Math.min(at,Math.max(0,video.duration-.1))};
+ video.preload='metadata';video.src=url;video.load();if(resume)video.play().catch(()=>{});
+}
+find('#watch').onclick=()=>{cinema.showModal();switchVideo(lang,true)};
+every('[data-track]').forEach(b=>b.onclick=()=>{if(track!==b.dataset.track)switchVideo(b.dataset.track)});
+find('#full').onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(find('#screen').requestFullscreen)await find('#screen').requestFullscreen();
+  else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+  else if(video.webkitRequestFullscreen)video.webkitRequestFullscreen();
+ }catch{try{if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else if(video.requestFullscreen)await video.requestFullscreen()}catch{}}
+};
+cinema.addEventListener('close',()=>{
+ generation++;video.pause();video.removeAttribute('src');video.onloadedmetadata=null;video.onerror=null;video.load();
+ if(document.fullscreenElement===find('#screen'))document.exitFullscreen().catch(()=>{});
+});
+find('#close').onclick=()=>cinema.close();
+cinema.addEventListener('click',e=>{if(e.target!==cinema)return;const r=cinema.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cinema.close()});
+</script>
+</body>
+</html>
+
