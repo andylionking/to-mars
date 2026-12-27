@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TO MARS / First Crew</title>
-<meta name="description" content="Fly from Earth or start at one of five sites on Mars. Explore, collect samples and prepare a base for the next crew in a browser game.">
+<meta name="description" content="Fly from Earth or start at one of six sites on Mars. Explore, collect samples and prepare a base for the next crew in a browser game.">
 <meta name="theme-color" content="#12100f">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="TO MARS / First Crew">
@@ -71,6 +71,9 @@ html:has(dialog[open]){overflow:hidden}
  <img class="scape current" src="mars-olympus.webp" style="--x:32%;--mobile:12%" fetchpriority="high" alt="">
  <img class="scape" data-src="mars-melas.webp" style="--x:45%;--mobile:39%" alt="">
  <img class="scape" data-src="mars-jezero.webp" style="--x:49%;--mobile:32%" alt="">
+ <img class="scape" data-src="mars-gale.webp" style="--x:49%;--mobile:32%" alt="">
+ <img class="scape" data-src="mars-erebus.webp" style="--x:49%;--mobile:32%" alt="">
+ <img class="scape" data-src="mars-boreum.webp" style="--x:49%;--mobile:32%" alt="">
  <div class="veil"></div>
  <div class="hero wrap">
   <header class="row">
@@ -113,7 +116,7 @@ html:has(dialog[open]){overflow:hidden}
  <div class="eyebrow"><span lang="en">First Crew　/　Surface campaign</span><span lang="zh-CN">火星先遣队　/　地表任务</span></div>
  <div class="intro">
   <h2><span lang="en">Your first shift on Mars</span><span lang="zh-CN">在火星上第一次出舱</span></h2>
-  <p class="blurb"><span lang="en">Choose <strong>First crew</strong> from the game menu to start on the surface. Five regions have separate saves. Compare lava at Olympus Mons or investigate the ancient shoreline of Jezero Crater.</span><span lang="zh-CN">在游戏主菜单选择<strong>火星先遣队</strong>，直接从地表开始。五个地区各自存档。你可以去奥林匹斯山脚对比熔岩样品，也可以沿杰泽罗古湖岸调查沉积层。</span></p>
+  <p class="blurb"><span lang="en">Choose <strong>First crew</strong> from the game menu to start on the surface. Six regions have separate saves. Press J to fly a scout, frame a postcard or sample the layers of the north polar cap.</span><span lang="zh-CN">在游戏主菜单选择<strong>火星先遣队</strong>，直接从地表开始。六个地区各自存档。按 J 驾驶勘察机，去水手谷拍摄峡谷南壁，或在北极冰盖调查冰尘层理。</span></p>
  </div>
  <div class="mission-grid">
   <figure><img loading="lazy" src="field-core.webp" alt="Collecting a sample at the foot of Olympus Mons" width="1450" height="816" id="rover"><figcaption><span lang="en">IN-GAME CAPTURE</span><span lang="zh-CN">实机画面</span></figcaption></figure>
@@ -177,22 +180,27 @@ const say=(en,zh)=>lang==='en'?en:zh;
 const sites=[
  ['Olympus Mons','奥林匹斯山','22.15° N　137.59° W'],
  ['Melas Chasma','水手谷 · 梅拉斯峡谷','09.80° S　76.40° W'],
- ['Jezero Crater','杰泽罗陨石坑','18.44° N　77.45° E']
+ ['Jezero Crater','杰泽罗陨石坑','18.44° N　77.45° E'],
+ ['Gale Crater','盖尔陨石坑','04.59° S　137.44° E'],
+ ['Erebus Montes','厄瑞玻斯山区','39.90° N　167.90° W'],
+ ['Planum Boreum','北极冰盖','84.53° N　16.76° W']
 ];
 const chapters=[
  ['Liftoff','地球发射','Pick a launch site and climb through the clouds. Switch cameras to watch the stages separate.','选择发射场，穿过云层，切换机位观看火箭分离。','Rocket leaving the launch tower','火箭飞离发射塔'],
  ['Rendezvous','轨道对接','Match the depot’s orbit above Earth, close the gap and dock for fuel.','在地球上空追上燃料库，控制接近速度，对接加注。','Spacecraft and depot in Earth orbit','地球轨道上的飞船与燃料库'],
  ['Injection','转移点火','Time the engine burn that sends the crew out of Earth orbit on the way to Mars.','把握发动机点火时机，脱离地球轨道，进入火星转移航线。','Engine plume above the limb of Earth','地球边缘上空的转移点火尾焰'],
- ['Cruise','深空巡航','Explore the transfer cabin. Use the cargo tender to scout a landing site and rehearse the descent.','进入转移飞船生活舱。遥控先遣补给艇，勘察候选落区并演练着陆。','The crew’s transfer cabin','转移飞船生活舱内部'],
+ ['Cruise','深空巡航','Pulse the engines to correct your course. Explore the cabin and scout landing sites with the cargo tender.','点火修正航线，进入生活舱，再遥控先遣补给艇勘察落区。','The crew’s transfer cabin','转移飞船生活舱内部'],
  ['Approach','飞抵火星','Watch the Martian disk fill the view and prepare for atmospheric entry.','看火星在视野里逐渐放大，准备进入大气层。','Transfer ship approaching Mars','飞船接近火星'],
  ['Entry','大气进入','Turn the ship broadside to slow it down. Watch the heat load as plasma streams past the hull.','用船腹迎风减速，观察等离子体掠过船体时的热负荷。','Plasma envelops the spacecraft','等离子体包围飞船'],
  ['Landing','动力着陆','Flip upright, ignite the engines and steer toward a level patch before touchdown.','翻转船身，点燃发动机，寻找平坦地点，控制最后几米的下降速度。','Engines firing above the surface','发动机在地表上方点火减速'],
- ['Surface','火星生存','Keep the habitat warm, turn a cargo bay into a farm and drive out for supplies.','保持居住舱温暖，把货区改成农场，再驾驶火星车回收物资。','Potato plants in a pressurized farm','加压农舱内的马铃薯植株']
+ ['Surface','火星生存','Build a greenhouse, blend a growing medium and keep the crop alive through power faults.','建造农舱，合成种植基质，在电力故障时保住作物。','Potato plants in a pressurized farm','加压农舱内的马铃薯植株']
 ];
 const keys=[
  ['F9','Training and controls','新手指引与操作'],['P','Pause and choose a chapter in solo play','单人任务暂停与选章'],
  ['W A S D','Walk or drive','步行或驾驶'],['V','Change the surface camera','切换地表视角'],
  ['F8','Open First Crew mission control','打开先遣任务总台'],['T','Work at a marked First Crew site','在先遣任务地标操作'],
+ ['J','Fly a scout, photograph landmarks or build a farm','勘察机、地标打卡与建设农舱'],['F6','Recover nutrients and prepare soil','资源回收与合成土壤'],
+ ['F10','Field operations and emergency drills','现场任务和应急演练'],['Shift + J','Skip a surface hint','跳过地表指引'],
  ['M','Plan a route','地图与路线规划'],['Z','Board a nearby rover or park it','在车旁登车，驾驶时驻车'],
  ['E','Interact or exit a parked rover','交互，或在停车后下车'],['B','Deploy base equipment','布置基地设备'],
  ['K','Manage surface power and supplies','调度基地用电与物资'],['F7','Send telemetry and read Earth replies','发送遥测，查收地球回信']

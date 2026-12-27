@@ -8,6 +8,18 @@ Science background and limitations are listed in the in-game science notes.
 The spacecraft, mission operations, relay constellation and sample results are simulated.
 No agency endorses this project.
 
+Fieldbook / version 1.1.0
+Regional geology, instrumentation and habitat models use simplified game values.
+Original environmental sound design includes generated audio from OpenAI Sound.
+The rotorcraft is a fictional scout. Its performance is informed by the Ingenuity flight log.
+https://science.nasa.gov/wp-content/uploads/2024/06/ingenuity-helicopter-flight-log.pdf
+North polar layers, HiRISE PSP_008244_2645 (NASA/JPL/University of Arizona)
+https://hirise.lpl.arizona.edu/PSP_008244_2645
+https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Escarpment_and_landslides_of_Olympus_Mons
+https://science.nasa.gov/resource/valles-marineris-the-grand-canyon-of-mars/
+https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Melissa/Compartment_I_The_liquefying_compartment
+https://www.nasa.gov/science-research/nasa-plant-researchers-explore-question-of-deep-space-food-crops/
+
 Earth imagery and coast data
 NASA, ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021)
 processed by ESA WorldCover consortium. Zanaga et al. (2022), ESA WorldCover 10 m
