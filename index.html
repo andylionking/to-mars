@@ -59,6 +59,24 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:360px){header nav{display:none}.action{font-size:13px;padding:0 8px}.actions{gap:6px}.action svg.icon{width:16px}.keys li{gap:3px}.keyblock{min-width:98px}.keys kbd{font-size:12px;padding-inline:5px;min-width:21px}.caption .pair{gap:6px}.caption .round{width:34px;height:34px}}
 @media(min-width:841px) and (min-aspect-ratio:2/1){.scape{object-position:50% 58%}.brand{top:18%;width:min(37vw,70vh)}.hero-bottom{bottom:5vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important}}
+
+#captures{padding-top:clamp(60px,7vw,124px)}
+#captures .intro{margin-bottom:clamp(24px,3vw,48px)}
+.views{display:flex;gap:clamp(14px,3vw,56px);border-bottom:1px solid var(--line);margin:0 0 18px;overflow-x:auto}
+.views button{font:500 clamp(14px,1.12vw,19px)/1.3 var(--sans);color:var(--dim);white-space:nowrap;min-height:48px;border-bottom:2px solid transparent}
+.views button[aria-pressed=true]{color:var(--rust);border-bottom-color:currentColor}
+.views button:focus-visible{outline-offset:-3px}
+#frames{position:relative;aspect-ratio:16/9;isolation:isolate;overflow:hidden;background:#211c19;--split:38%;--thumb:40px}
+#frames img,#split{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover}
+#frames img:last-of-type{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#frames .bar{position:absolute;left:var(--split);top:0;height:100%;width:2px;transform:translateX(-50%);background:#fffaeeeb;box-shadow:0 1px 4px #0006;pointer-events:none}
+#frames .bar:after{content:"‹  ›";white-space:pre;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--thumb);line-height:var(--thumb);border:1px solid #fff9;border-radius:50%;text-align:center;font-size:22px;background:#16110eca}
+#frames span{position:absolute;top:14px;color:#fff9ee;font:500 12px/1 var(--mono);padding:9px 12px;background:#16110ebb;border-radius:4px;letter-spacing:.05em}
+#frames .v13{left:14px}#frames .v14{right:14px}
+#split{cursor:ew-resize;opacity:0;touch-action:pan-y}
+#frames:focus-within{outline:2px solid var(--rust);outline-offset:5px}
+#plateNote{margin-top:16px;font-size:clamp(15px,1.05vw,18px);color:var(--dim);max-width:84ch}
+@media(max-width:580px){.views{gap:0;justify-content:space-between}.views button{font-size:13px}#frames{--thumb:32px}#frames span{top:8px;font-size:10px;padding:6px}.v13{left:8px}.v14{right:8px}}
 </style>
 </head>
 <body>
@@ -78,7 +96,7 @@ html:has(dialog[open]){overflow:hidden}
  <div class="hero wrap">
   <header class="row">
    <a href="#cover" class="mark row" aria-label="TO MARS"><svg viewBox="0 0 60 44" aria-hidden="true"><circle cx="30" cy="22" r="17"/><path d="M16 31a17 17 0 0 0 25-22A17 17 0 0 1 16 31" fill="currentColor"/><path d="M13 21C-29 66 89-19 42 9M9 34Q31 25 56 3"/><path d="M52 3h5v5" stroke-width="2"/></svg><span class="upper">TO MARS</span></a>
-   <nav class="row"><a href="#mission"><span lang="en">Mission</span><span lang="zh-CN">先遣任务</span></a><a href="#chapters"><span lang="en">Chapters</span><span lang="zh-CN">章节</span></a><a href="#controls"><span lang="en">Controls</span><span lang="zh-CN">操作</span></a></nav>
+   <nav class="row"><a href="#captures"><span lang="en">Compare</span><span lang="zh-CN">实机对比</span></a><a href="#mission"><span lang="en">Mission</span><span lang="zh-CN">先遣任务</span></a><a href="#chapters"><span lang="en">Chapters</span><span lang="zh-CN">章节</span></a><a href="#controls"><span lang="en">Controls</span><span lang="zh-CN">操作</span></a></nav>
    <div class="langs row"><button data-locale="en" aria-pressed="true">EN</button><button data-locale="zh-CN" aria-pressed="false">中文</button></div>
   </header>
   <div class="brand">
@@ -98,7 +116,7 @@ html:has(dialog[open]){overflow:hidden}
    <div>
     <p class="pitch"><span lang="en">Land on Mars and build a base for the next crew.</span><span lang="zh-CN">登陆火星，为下一批乘组建好基地。</span></p>
     <div class="actions row">
-     <a class="action primary" href="play.html?v=1.3.0"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
+     <a class="action primary" href="play.html?v=1.4.0"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
      <button class="action watch" id="watch"><svg class="icon"><use href="#play"/></svg><span lang="en">Original trailer</span><span lang="zh-CN">首发实机影片</span></button>
     </div>
    </div>
@@ -111,6 +129,22 @@ html:has(dialog[open]){overflow:hidden}
    </div>
   </div>
  </div>
+</section>
+<section id="captures" class="wrap" aria-labelledby="captureTitle">
+ <div class="eyebrow"><span lang="en">v1.4.0　/　Cinematic Light</span><span lang="zh-CN">v1.4.0　/　光影远征</span></div>
+ <div class="intro">
+  <h2 id="captureTitle"><span lang="en">From ignition to the delta</span><span lang="zh-CN">从点火到三角洲</span></h2>
+  <p class="blurb"><span lang="en">Drag the line to compare real gameplay across two releases. In solo play, press <strong>Shift + F2</strong> to save your own multi-sample photograph without the interface.</span><span lang="zh-CN">拖动分界线，比较两个版本的实机画面。在单人游戏里按 <strong>Shift + F2</strong>，保存一张隐藏界面的多重采样照片。</span></p>
+ </div>
+ <div class="views" role="group" aria-labelledby="captureTitle"></div>
+ <div id="frames">
+  <img id="newView" loading="lazy" alt="">
+  <img id="oldView" loading="lazy" alt="">
+  <span class="v13">v1.3</span><span class="v14">v1.4</span>
+  <i class="bar" aria-hidden="true"></i>
+  <input type="range" min="0" max="100" value="38" id="split" aria-describedby="plateNote">
+ </div>
+ <p id="plateNote" aria-live="polite"></p>
 </section>
 <section id="mission" class="wrap">
  <div class="eyebrow"><span lang="en">v1.3.0　/　Solar Traverse</span><span lang="zh-CN">v1.3.0　/　太阳翼远行</span></div>
@@ -152,7 +186,7 @@ html:has(dialog[open]){overflow:hidden}
  <h2><span lang="en">First steps</span><span lang="zh-CN">新手按键</span></h2>
  <ul class="keys" id="keys"></ul>
  <div class="row launch">
-  <a class="action primary" href="play.html?v=1.3.0"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
+  <a class="action primary" href="play.html?v=1.4.0"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
   <div class="technical"><span lang="en">Use a keyboard and mouse in desktop Chrome or Edge with WebGL 2 and hardware acceleration enabled. Allow time for terrain and shaders to load on first launch.</span><span lang="zh-CN">推荐在电脑上使用键盘和鼠标，浏览器选择开启硬件加速、支持 WebGL 2 的 Chrome 或 Edge。首次启动需要加载地形并编译着色器。</span></div>
  </div>
 </section>
@@ -177,6 +211,36 @@ const find=s=>document.querySelector(s),every=s=>Array.from(document.querySelect
 let lang='en',view=0,chapter=0,track='',generation=0;
 try{if(localStorage.getItem('to_mars_language')==='zh-CN')lang='zh-CN'}catch{}
 const say=(en,zh)=>lang==='en'?en:zh;
+const plates=[
+ ['launch','Ignition','点火','Watch the exhaust expand below the engines and scatter light through the pad cloud.','留意引擎下方膨胀的尾焰和被火光照亮的发射台烟云。'],
+ ['edl','Entry','大气进入','Follow the glowing gas around the windward side of the hull and into the wake.','看受热气体如何包住迎风面，再拖出一条逐渐散开的尾迹。'],
+ ['cab','Cockpit','驾驶舱','Look through the pressure windows and down at the instruments. Press V in the rover to take this seat.','透过耐压舷窗看向前方，再低头读仪表。进入火星车后按 V 切到驾驶视角。'],
+ ['jezero','Jezero','杰泽罗','Compare the broken edges of the outcrop, the bedding and the shadows under loose stones. Local details are procedural.','观察露头的破碎边缘、沉积层理和砾石底部的阴影。近景细节由程序生成。']
+];
+const divider=find('#split'),comparison=find('#frames');
+divider.oninput=()=>{
+ comparison.style.setProperty('--split',divider.value+'%');
+ divider.setAttribute('aria-valuetext','v1.3 '+divider.value+'%, v1.4 '+(100-divider.value)+'%');
+};
+let activePlate=0;
+const plateButtons=plates.map((row,i)=>{
+ const b=document.createElement('button');
+ b.type='button';b.onclick=()=>showPlate(i);find('.views').append(b);return b;
+});
+function showPlate(i){
+ activePlate=i;
+ const [name,en,zh,note,noteZh]=plates[i],title=say(en,zh);
+ plateButtons.forEach((b,j)=>{
+  b.textContent=say(plates[j][1],plates[j][2]);b.setAttribute('aria-pressed',String(i===j));
+ });
+ for(const [id,v] of [['#newView','14'],['#oldView','13']]){
+  const img=find(id),url='frame-'+name+'-'+v+'.webp';
+  img.alt=title+' · v1.'+v[1];
+  if(img.getAttribute('src')!==url)img.src=url;
+ }
+ divider.setAttribute('aria-label',say('Compare gameplay versions','对比实机版本'));
+ divider.oninput();find('#plateNote').textContent=say(note,noteZh);
+}
 const sites=[
  ['Olympus Mons','奥林匹斯山','22.15° N　137.59° W'],
  ['Melas Chasma','水手谷 · 梅拉斯峡谷','09.80° S　76.40° W'],
@@ -235,7 +299,7 @@ function selectChapter(i,focus=false){
 rail.onkeydown=e=>{const pos={ArrowLeft:chapter-1,ArrowRight:chapter+1,Home:0,End:7}[e.key];if(Number.isFinite(pos)){e.preventDefault();selectChapter(pos,true)}};
 every('[data-step]').forEach(b=>b.onclick=()=>selectChapter(chapter+Number(b.dataset.step)));
 function language(next){
- lang=next;document.documentElement.lang=lang;
+ lang=next;document.documentElement.lang=lang;showPlate(activePlate);
  document.title=say('TO MARS / First Crew','TO MARS / 火星先遣队');
  try{localStorage.setItem('to_mars_language',lang)}catch{}
  every('[data-locale]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.locale===lang)));

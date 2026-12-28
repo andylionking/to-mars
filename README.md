@@ -1,10 +1,20 @@
 # TO MARS / First Crew
 
-[Open the game](https://andylionking.github.io/to-mars/play.html?v=1.3.0) · [Mission gallery and trailers](https://andylionking.github.io/to-mars/) · [中文说明](#火星先遣队)
+[Open the game](https://andylionking.github.io/to-mars/play.html?v=1.4.0) · [Mission gallery and trailers](https://andylionking.github.io/to-mars/) · [中文说明](#火星先遣队)
 
 ![An astronaut walking toward the lander at Olympus Mons](mars-olympus.webp)
 
 Fly from Earth or start a shift on Mars. Follow a canyon rim to a sampling site, then bring the rover home while you still have enough oxygen to get through the airlock.
+
+## Cinematic Light · v1.4.0
+
+[Drag the slider to compare in-game frames](https://andylionking.github.io/to-mars/?v=1.4.0#captures)
+
+Start at launch to see the exhaust spread as the air thins. Jump to Mars entry to follow the heated gas around the hull. In **Chapters → 08**, board the rover, press **V** and drive toward a rock sample. Look for narrow veins cutting across the exposed beds at Jezero.
+
+**Shift + F2** saves a clean PNG. Solo play averages 4 to 16 subpixel samples with the simulation held still. Multiplayer saves a single frame. **F2** toggles the interface. High and Ultra offer 120° and 180° shutters in Settings. Choose Off for crisp motion.
+
+The engine runs in WebGL 2. Terrain details, the descent plume and the fictional rover are approximations for gameplay. The two trailers show the original release.
 
 ## Solar Traverse · v1.3.0
 
@@ -82,9 +92,19 @@ Save data stays in the browser. Export a backup from Settings before clearing si
 
 ## 火星先遣队
 
-[进入游戏](https://andylionking.github.io/to-mars/play.html?v=1.3.0) · [实机图集与双语影片](https://andylionking.github.io/to-mars/)
+[进入游戏](https://andylionking.github.io/to-mars/play.html?v=1.4.0) · [实机图集与双语影片](https://andylionking.github.io/to-mars/)
 
 你可以从地球发射，也可以直接在火星接班。沿峡谷边缘前往采样点，回程要为返航和进舱调压留足氧气。
+
+### v1.4.0 · 光影远征
+
+[拖动分界线，对比前后两版实机画面](https://andylionking.github.io/to-mars/?v=1.4.0#captures)
+
+从发射场起飞，看尾焰随空气变稀而扩张。跳到火星大气进入阶段，看炽热气流绕过船体。选择**章节 → 08**，登上火星车按 **V**，去杰泽罗采样点找横切岩层的细脉。
+
+**Shift + F2** 保存无界面 PNG。单人模式固定游戏状态，以 4 至 16 次亚像素采样合成一张照片。联机保存单帧。**F2** 切换界面。高画质和极高画质可在设置中选择 120°、180° 快门，或关闭运动模糊。
+
+游戏使用 WebGL 2 实时渲染。局部地貌、着陆扬尘和虚构的火星车是为玩法设计的近似模拟。两部影片展示首发版本。
 
 ### v1.3.0 · 太阳翼远行
 
