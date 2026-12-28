@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TO MARS / First Crew</title>
-<meta name="description" content="Fly from Earth or start at one of six sites on Mars. Explore, collect samples and prepare a base for the next crew in a browser game.">
+<meta name="description" content="Fly from Earth or start on Mars. Cycle an airlock, tend a greenhouse and make oxygen from Martian air in this browser survival game.">
 <meta name="theme-color" content="#12100f">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="TO MARS / First Crew">
-<meta property="og:description" content="A flight and survival game from the coast of Earth to the foothills of Olympus Mons.">
+<meta property="og:description" content="Fly to Mars, explore six regions by rover and grow food in a pressurized greenhouse.">
 <meta property="og:image" content="mars-olympus.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Ccircle fill='%23ff9459' cx='26' cy='26' r='21'/%3E%3Cpath d='M2 40L50 12' stroke='%23191818' stroke-width='5'/%3E%3C/svg%3E">
 <style>
@@ -99,7 +99,7 @@ html:has(dialog[open]){overflow:hidden}
     <p class="pitch"><span lang="en">Land on Mars and build a base for the next crew.</span><span lang="zh-CN">登陆火星，为下一批乘组建好基地。</span></p>
     <div class="actions row">
      <a class="action primary" href="play.html"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
-     <button class="action watch" id="watch"><svg class="icon"><use href="#play"/></svg><span lang="en">Watch trailer</span><span lang="zh-CN">观看实机影片</span></button>
+     <button class="action watch" id="watch"><svg class="icon"><use href="#play"/></svg><span lang="en">Original trailer</span><span lang="zh-CN">首发实机影片</span></button>
     </div>
    </div>
    <div class="geo">
@@ -113,17 +113,17 @@ html:has(dialog[open]){overflow:hidden}
  </div>
 </section>
 <section id="mission" class="wrap">
- <div class="eyebrow"><span lang="en">First Crew　/　Surface campaign</span><span lang="zh-CN">火星先遣队　/　地表任务</span></div>
+ <div class="eyebrow"><span lang="en">v1.2.0　/　Airlocks &amp; Greenhouses</span><span lang="zh-CN">v1.2.0　/　气闸与温室</span></div>
  <div class="intro">
-  <h2><span lang="en">Your first shift on Mars</span><span lang="zh-CN">在火星上第一次出舱</span></h2>
-  <p class="blurb"><span lang="en">Choose <strong>First crew</strong> from the game menu to start on the surface. Six regions have separate saves. Press J to fly a scout, frame a postcard or sample the layers of the north polar cap.</span><span lang="zh-CN">在游戏主菜单选择<strong>火星先遣队</strong>，直接从地表开始。六个地区各自存档。按 J 驾驶勘察机，去水手谷拍摄峡谷南壁，或在北极冰盖调查冰尘层理。</span></p>
+  <h2><span lang="en">Your first shift on Mars</span><span lang="zh-CN">在火星上接班</span></h2>
+  <p class="blurb"><span lang="en">Choose <strong>First crew</strong> to explore six regions with separate saves. Press J to photograph the walls of Melas Chasma or sample the polar layers. For a greenhouse shift, open <strong>Chapters → 08 → Greenhouse · EVA</strong>.</span><span lang="zh-CN">选<strong>火星先遣队</strong>，探索六个独立存档的地区。按 J 去水手谷拍摄峡谷南壁，或在北极冰盖调查冰尘层理。想接管温室，选<strong>章节选择 → 08 → 大型温室 · 门外</strong>。</span></p>
  </div>
  <div class="mission-grid">
   <figure><img loading="lazy" src="field-core.webp" alt="Collecting a sample at the foot of Olympus Mons" width="1450" height="816" id="rover"><figcaption><span lang="en">IN-GAME CAPTURE</span><span lang="zh-CN">实机画面</span></figcaption></figure>
   <ol class="field">
-   <li><h3><span lang="en">Establish contact</span><span lang="zh-CN">接通地球</span></h3><p><span lang="en">Follow the route to the relay dish. Deploy it and check tracking. Radio signals take minutes to reach Earth.</span><span lang="zh-CN">沿路线找到中继天线，架设后校准跟踪。信号到达地球需要数分钟，回信也需要时间。</span></p></li>
-   <li><h3><span lang="en">Bring back a core</span><span lang="zh-CN">带回岩芯</span></h3><p><span lang="en">Drive to an outcrop, collect a chip and pair it with a drilled core. Send the readings and seal both samples for return.</span><span lang="zh-CN">开车前往露头，采集岩片，再钻取岩芯作对比。回传测量数据，把两份样品密封留存。</span></p></li>
-   <li><h3><span lang="en">Prepare for the next landing</span><span lang="zh-CN">迎接下一批乘组</span></h3><p><span lang="en">Keep the habitat powered, check the approach lights and set aside supplies before sending your handover report.</span><span lang="zh-CN">维持居住舱供电，测试进场引导灯，封存下一批乘组的物资，再发出交接报告。</span></p></li>
+   <li><h3><span lang="en">Cycle the airlock</span><span lang="zh-CN">穿过双门气闸</span></h3><p><span lang="en">Open the hatch with E. Walk to the centre line and press E to seal the lock. Wait for the pressure to match, then open the far door and walk through.</span><span lang="zh-CN">门前按 E 开门，走到中央标线，再按 E 关门调压。等压差合格，按 E 开对侧门，按 W 走过去。</span></p></li>
+   <li><h3><span lang="en">Inspect the potato rows</span><span lang="zh-CN">巡查马铃薯地床</span></h3><p><span lang="en">Walk through a 100 m² greenhouse. Check roots with 3 and water recovery with 4. Six sections share one crop.</span><span lang="zh-CN">走进 100 m² 的加压温室。按 3 查看根区，按 4 查回收。六段地床共同培育一茬作物。</span></p></li>
+   <li><h3><span lang="en">Make oxygen from Martian air</span><span lang="zh-CN">用火星大气制氧</span></h3><p><span lang="en">Press Y on foot. Run two CO₂ trials at different power settings. Compare oxygen per kWh before deciding how to use your water reserves.</span><span lang="zh-CN">步行时按 Y。用两档功率分别做大气制氧实验，比较每度电的产氧量，再决定是否动用储水进行电解。</span></p></li>
   </ol>
  </div>
 </section>
@@ -131,7 +131,7 @@ html:has(dialog[open]){overflow:hidden}
  <div class="wrap">
   <div class="eyebrow"><span lang="en">The journey　/　In-game gallery</span><span lang="zh-CN">地火航程　/　实机图集</span></div>
   <div class="intro"><h2><span lang="en">Choose a chapter</span><span lang="zh-CN">八个章节，任选起点</span></h2>
-   <p class="blurb"><span lang="en">Open <strong>Chapters</strong> in the game to start at any stage. Easy mode assists with flight. Each starting point keeps its own save, so you can practise landing without repeating the launch.</span><span lang="zh-CN">在游戏里打开<strong>章节选择</strong>，从任一阶段开始。简易模式提供飞行辅助。每个起点独立存档，练习着陆时可以跳过发射和巡航。</span></p></div>
+   <p class="blurb"><span lang="en">Open <strong>Chapters</strong> to start at any stage. Easy mode assists with flight. Each chapter has its own save. All chapter 08 starting positions share one slot. Export your save before restarting.</span><span lang="zh-CN">在游戏里打开<strong>章节选择</strong>，从任一阶段开始。简易模式提供飞行辅助。各章独立存档，第 08 章的四个起点共用一个存档位，重新开局前请先导出进度。</span></p></div>
   <div class="rail" role="tablist" aria-label="Chapter previews"></div>
   <div id="scene" class="scene" role="tabpanel">
    <img id="sceneImage" src="chapter-01.webp" width="1250" height="703" loading="lazy" alt="A rocket clears the launch tower">
@@ -158,12 +158,12 @@ html:has(dialog[open]){overflow:hidden}
 </section>
 </main>
 <footer class="wrap row between credits">
- <p><span lang="en">TO MARS / First Crew is a fictional mission. Terrain uses elevation data including MOLA. Flight, communications and life support are simplified simulations. See Science notes in the game for sources and limitations.</span><span lang="zh-CN">《TO MARS / 火星先遣队》为虚构任务。地形参考了 MOLA 等高程数据。飞行、通信和生命保障均采用简化模拟，数据来源与局限详见游戏内的「科学依据」。</span></p>
+ <p><span lang="en">TO MARS / First Crew is a fictional mission. Terrain uses elevation data including MOLA. Flight, pressure cycles, oxygen production and crop yields use simplified models. See Science notes in the game for sources and limitations.</span><span lang="zh-CN">《TO MARS / 火星先遣队》为虚构任务。地形参考了 MOLA 等高程数据。飞行、调压、制氧和作物产量均采用简化模型，数据来源与局限详见游戏内的「科学依据」。</span></p>
  <a href="#cover"><span lang="en">Back to top</span><span lang="zh-CN">回到顶部</span> ↑</a>
 </footer>
 <dialog id="cinema" aria-labelledby="filmTitle">
  <div id="screen"><div class="row bar">
-  <span class="upper" id="filmTitle"><span lang="en">Game trailer</span><span lang="zh-CN">实机影片</span></span>
+  <span class="upper" id="filmTitle"><span lang="en">First Crew · Original release</span><span lang="zh-CN">火星先遣队 · 首发版画面</span></span>
   <div class="langs row"><button data-track="en" aria-pressed="true">EN</button><button data-track="zh-CN" aria-pressed="false">中文</button></div>
   <button id="full" aria-label="Fullscreen"><svg class="icon" viewBox="0 0 24 24"><path d="M2 9V3H8M16 3H22V9M22 15V21H16M8 21H2V15"/></svg></button>
   <button id="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4"/></svg></button>
@@ -192,17 +192,18 @@ const chapters=[
  ['Cruise','深空巡航','Pulse the engines to correct your course. Explore the cabin and scout landing sites with the cargo tender.','点火修正航线，进入生活舱，再遥控先遣补给艇勘察落区。','The crew’s transfer cabin','转移飞船生活舱内部'],
  ['Approach','飞抵火星','Watch the Martian disk fill the view and prepare for atmospheric entry.','看火星在视野里逐渐放大，准备进入大气层。','Transfer ship approaching Mars','飞船接近火星'],
  ['Entry','大气进入','Turn the ship broadside to slow it down. Watch the heat load as plasma streams past the hull.','用船腹迎风减速，观察等离子体掠过船体时的热负荷。','Plasma envelops the spacecraft','等离子体包围飞船'],
- ['Landing','动力着陆','Flip upright, ignite the engines and steer toward a level patch before touchdown.','翻转船身，点燃发动机，寻找平坦地点，控制最后几米的下降速度。','Engines firing above the surface','发动机在地表上方点火减速'],
- ['Surface','火星生存','Build a greenhouse, blend a growing medium and keep the crop alive through power faults.','建造农舱，合成种植基质，在电力故障时保住作物。','Potato plants in a pressurized farm','加压农舱内的马铃薯植株']
+ ['Landing','动力着陆','Aim for level ground. After touchdown, start outside or operate the airlock yourself.','瞄准平坦地面，控制下降速度。着陆后可从舱外开始，或亲自操作气闸。','Engines firing above the surface','发动机在地表上方点火减速'],
+ ['Surface','火星生存','Dock at the rear of a rover, explore a landmark or take over a working greenhouse.','从车尾对接登车，前往地标拍照和采样，也可以直接接管一座运行中的温室。','Potato plants in a pressurized farm','加压农舱内的马铃薯植株']
 ];
 const keys=[
- ['F9','Training and controls','新手指引与操作'],['P','Pause and choose a chapter in solo play','单人任务暂停与选章'],
+ ['F9','42 lessons and controls','42 节双语课程与操作说明'],['P','Pause and choose a chapter in solo play','单人任务暂停与选章'],
  ['W A S D','Walk or drive','步行或驾驶'],['V','Change the surface camera','切换地表视角'],
- ['F8','Open First Crew mission control','打开先遣任务总台'],['T','Work at a marked First Crew site','在先遣任务地标操作'],
+ ['F8','Open First Crew mission control','打开先遣任务总台'],['T','Work at a marker or open a transfer hatch','先遣地标作业，或开同压内门'],
  ['J','Fly a scout, photograph landmarks or build a farm','勘察机、地标打卡与建设农舱'],['F6','Recover nutrients and prepare soil','资源回收与合成土壤'],
  ['F10','Field operations and emergency drills','现场任务和应急演练'],['Shift + J','Skip a surface hint','跳过地表指引'],
- ['M','Plan a route','地图与路线规划'],['Z','Board a nearby rover or park it','在车旁登车，驾驶时驻车'],
- ['E','Interact or exit a parked rover','交互，或在停车后下车'],['B','Deploy base equipment','布置基地设备'],
+ ['M','Plan a route','地图与路线规划'],['Z','Find a rover or park it','找车，驾驶时驻车'],
+ ['E','Operate a hatch or rear suitport','开关舱门、调压或车尾对接'],['B','Deploy base equipment','布置基地设备'],
+ ['X','Request a return in the airlock','气闸内申请返回'],['Y','Resource lab on foot or rover systems','步行时做原位实验，车内查看设备'],
  ['K','Manage surface power and supplies','调度基地用电与物资'],['F7','Send telemetry and read Earth replies','发送遥测，查收地球回信']
 ];
 const scapes=every('.scape'),rail=find('.rail'),scene=find('#sceneImage');

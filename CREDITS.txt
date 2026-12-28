@@ -20,6 +20,16 @@ https://science.nasa.gov/resource/valles-marineris-the-grand-canyon-of-mars/
 https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Melissa/Compartment_I_The_liquefying_compartment
 https://www.nasa.gov/science-research/nasa-plant-researchers-explore-question-of-deep-space-food-crops/
 
+Airlock, suitport and resource studies. Design references, not certified systems.
+https://ntrs.nasa.gov/citations/20120011640
+https://www.nasa.gov/wp-content/uploads/2017/02/2018-_eva_airlocks_and_alternate_ingressegress_methods_document.pdf
+https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/
+https://www.nasa.gov/science-research/lunar-martian-greenhouses-designed-to-mimic-those-on-earth/
+https://science.nasa.gov/resource/veins-in-sheepbed-outcrop/
+https://science.nasa.gov/resource/perseverance-captures-image-of-kodiak/
+https://hirise.lpl.arizona.edu/PSP_004097_2185
+https://www.esa.int/ESA_Multimedia/Images/2021/02/Inside_a_martian_canyon
+
 Earth imagery and coast data
 NASA, ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021)
 processed by ESA WorldCover consortium. Zanaga et al. (2022), ESA WorldCover 10 m
