@@ -211,7 +211,7 @@ body.cinema #ui>:not(#layer,#fade,#boot,#menu),.choosing #ui>:not(#layer,#fade,#
 <link rel="preload" href="mars-data-04.js?v=8367c5ae7946" as="script">
 <link rel="preload" href="mars-data-05.js?v=193cd15cce79" as="script">
 <link rel="preload" href="mars-data-06.js?v=3b7c2abeacdf" as="script">
-<link rel="preload" href="mars-data-07.js?v=fd5f05798d11" as="script">
+<link rel="preload" href="mars-data-07.js?v=ff3695e9735a" as="script">
 </head><body><canvas id="c"></canvas>
 <div id="ui"><div id="hud"></div><div id="names" style="inset:0"></div><div id="cross" class="hide"></div><div id="prompt"></div><div id="radio" style="opacity:0"></div><div id="toasts"></div><div id="chat"></div><div id="menu" class="hide"></div><div id="chapterKey"><button class="shortcut" type="button" id="cinemaKey"><span class="key">F2</span>隐藏界面</button>　 <button type="button" id="pauseKey"><span class="key">P</span>选章</button></div><div id="fade"></div><div id="card"></div><div id="layer" style="inset:0"></div>
 <div id="boot"><h1>火星移民</h1><div class="bar"><i></i></div><div class="dim" id="bootmsg">正在解压火星高程数据</div></div></div>
@@ -246,7 +246,7 @@ progress();
 <script src="mars-data-04.js?v=8367c5ae7946"></script>
 <script src="mars-data-05.js?v=193cd15cce79"></script>
 <script src="mars-data-06.js?v=3b7c2abeacdf"></script>
-<script src="mars-data-07.js?v=fd5f05798d11"></script>
+<script src="mars-data-07.js?v=ff3695e9735a"></script>
 
 <script>var THREE=(function(){var exports={},module={exports:exports};
 /**
@@ -63711,6 +63711,10 @@ const MarsSound=globalThis.MarsSound={
       for(let j=0;j<ch;j++){const f=buf.getChannelData(j);for(let i=0;i<len;i++)f[i]=pcm[a+i*ch+j]/32768;}
       this.clips[id]=buf;
     }
+    const wave=new Int16Array(Data.bytes('kestrel_motor').slice().buffer);
+    const motor=c.createBuffer(1,wave.length,16000),dest=motor.getChannelData(0);
+    for(let i=0;i<wave.length;i++)dest[i]=wave[i]/32768;
+    this.clips.kestrel=motor;
     this.ctx=c;
     this.mix=c.createGain();this.mix.connect(out);this.mix.gain.value=0;
     this.fg=c.createGain();this.fg.connect(this.mix);
@@ -63816,7 +63820,9 @@ const MarsSound=globalThis.MarsSound={
     const inv=!!(mars&&S.w?.harvest?.loop?.job?.phase==='run');
     this.layer('rocket',this.engine*(indoor?.68:vacuum?0:1.43*airborne),.81+.19*this.engine,indoor?530:1350+airborne*5890);
     this.layer('fan',indoor?(air?.064:st.deck?.station?.265:hab?.19:ride?.095:.164)*power:0,st.deck?.station?1.11:ride?.86:.97,air?780:5200,-pan*.5);
-    this.layer('drive',st.scout?st.scout.s*.085:ride?.25+drive*.46:indoor?.128:0,st.scout?1+st.scout.s*.67:ride?.71+drive*.67:st.deck?.station?1.15:.95,ride?1600:475);
+    const aircraft=st.scout;
+    this.layer('kestrel',aircraft?aircraft.s*.14:0,aircraft?.s?(.72+.29*aircraft.s+.013*Math.hypot(aircraft.vx,aircraft.vz)):1,2300);
+    this.layer('drive',ride?.25+drive*.46:indoor?.128:0,ride?.71+drive*.67:st.deck?.station?1.15:.95,ride?1600:475);
     this.layer('tank',farm?(water?.21:.076)*power:hab&&inv?.104:0,.94,farm?4700:1350,pan);
     // Only a faint low band of nearby plant equipment reaches an outdoor suit.
     // No footfalls in weightlessness. The orbital fan bank is fixed to the service rack.
@@ -71903,8 +71909,8 @@ class MarsStage extends Stage{
     if(!Passage.restore(this)){
       if(fresh&&p.firstEVA&&!Net.on)Passage.begin(this,this.ports.get('ship-0'),true);
       else HabDeck.restore(this);
-    }if(Net.on&&Net.host)Net.sendWorld();}
-  exit(){Passage.dispose(this);SkyScout.close(this);Landmarks.endCamera(this);Pioneer.exit(this);HabDeck.free(this);if(typeof MarsDepots!=='undefined')MarsDepots.dispose(this);CockpitArt.cleanup(this);RoverCab.cleanup(this);const u=GAME.ter.mat.uniforms;for(const f of u.uSole.value)f.w=0;u.uArrival.value.w=u.uAxle.value.w=u.uGroundFlow.value.y=u.uWalker.value.w=0;for(const e of this.om?.values()||[])this.objFree(e);this.scene.remove(GAME.rocks.scene);super.exit();for(const i of['bar','scan'])$('#'+i)?.remove();GAME.ter.mat.uniforms.uMark.value.z=-1;GAME.ter.mat.uniforms.uFrost.value=0;Snd.motor(0);Snd.wind(0);Snd.quiet();UI.free();this.sleeping=0;$('#ci')?.remove();for(const x of[this.tr.m,this.puff.m,this.drift.m])x.material.dispose();}
+    }Aerial.mount(this,fresh&&!!S.aerialStart);delete S.aerialStart;if(Net.on&&Net.host)Net.sendWorld();}
+  exit(){Passage.dispose(this);SkyScout.close(this);Aerial.release(this);Landmarks.endCamera(this);Pioneer.exit(this);HabDeck.free(this);if(typeof MarsDepots!=='undefined')MarsDepots.dispose(this);CockpitArt.cleanup(this);RoverCab.cleanup(this);const u=GAME.ter.mat.uniforms;for(const f of u.uSole.value)f.w=0;u.uArrival.value.w=u.uAxle.value.w=u.uGroundFlow.value.y=u.uWalker.value.w=0;for(const e of this.om?.values()||[])this.objFree(e);this.scene.remove(GAME.rocks.scene);super.exit();for(const i of['bar','scan'])$('#'+i)?.remove();GAME.ter.mat.uniforms.uMark.value.z=-1;GAME.ter.mat.uniforms.uFrost.value=0;Snd.motor(0);Snd.wind(0);Snd.quiet();UI.free();this.sleeping=0;$('#ci')?.remove();for(const x of[this.tr.m,this.puff.m,this.drift.m])x.material.dispose();}
   pack(){const q=S.p;if(!q||!this.pos)return;q.x=this.pos.x;q.z=this.pos.z;q.yaw=this.yaw2;q.pt=this.pt2;q.cabin=HabDeck.save(this);q.transit=Passage.save(this);q.in=this.inR?{rv:this.rv.indexOf(this.inR)}:null;S.fp=this.suitport?.fp??this.hatch?.fp??this.scope?.fp??this.fp;for(const o of this.rv){o.v.x=+o.v.x.toFixed(2);o.v.z=+o.v.z.toFixed(2);}}
   get peers(){return Net.on?Net.peers.size:0;}
   near(b){return Math.hypot(this.pos.x-b.x,this.pos.z-b.z)<BD[b.k].r+14;}
@@ -71968,9 +71974,10 @@ class MarsStage extends Stage{
     if(this.airlock){Passage.frame(this,dt);return;}
     if(this.room&&!this.room.over){HabDeck.frame(this,dt,A);Passage.hints(this);return;}
     Passage.showPorts(this);
-    this.camera(dt);Pioneer.director(this,cam);SurveyOptics.frame(this,cam);if(this.vista)Landmarks.frame(this,cam);if(this.scout)SkyScout.step(this,dt,cam);EVAkit.update(this,cam);this.groundContact();this.effects(dt,A);this.lamps(cam,s.y);GAME.rocks.update(cam.position,cam.position.y-T.h(cam.position.x,cam.position.z));for(const o of this.bm.values())if(o.b.p<1||o.f)this.poseB(o);
+    this.camera(dt);Pioneer.director(this,cam);SurveyOptics.frame(this,cam);if(this.vista)Landmarks.frame(this,cam);if(this.scout)SkyScout.step(this,dt,cam);Aerial.frame(this,cam);EVAkit.update(this,cam);this.groundContact();this.effects(dt,A);this.lamps(cam,s.y);GAME.rocks.update(cam.position,cam.position.y-T.h(cam.position.x,cam.position.z));for(const o of this.bm.values())if(o.b.p<1||o.f)this.poseB(o);
     SH.u.uNight.value=lerp(.10,.42,sstep(.14,-.04,s.y));const night=s.y<.05?V3(.0042,.0044,.0062).toArray():null;if(GAME.fr%4===0){const h=Math.hypot(s.x,s.z)||1,f=V3(0,0,-1).applyQuaternion(cam.quaternion),fh=Math.hypot(f.x,f.z)||1,k=sstep(.1,.92,(f.x*s.x+f.z*s.z)/h/fh),e=.13,L=atm.radiance(V3(s.x/h*(1-e)*1,Math.max(s.y,0)*.5+e,s.z/h*(1-e)).normalize(),2),L2=atm.radiance(V3(-s.x/h,.4,-s.z/h).normalize(),2);this.ref=lerp(Math.max(...L2)*.75,Math.max(...L)*lerp(1,.68,sstep(.05,.3,s.y)),k);}P.expMax=Math.min(lerp(34,66,sstep(-.05,-.2,s.y)),lerp(1.55,3.9,sstep(.02,.16,s.y))/Math.max(1e-4,this.ref||1e-4));P.fx.loc=lerp(.52,.50,sstep(-.05,.1,s.y));P.fx.visor=this.fp&&!this.vista&&!this.scout&&!this.inR&&!this.inH?1:0;P.fx.frost=this.fp&&q.bat<=0?.7:0;P.fx.red=clamp((.35-q.hp)*2,0,.8)+(q.o2<=0?.35*Math.abs(Math.sin(this.t*3)):0);
-    if(!this.inH&&!this.fp){const o=this.inR?this.inR.m:this.me;o.updateMatrixWorld(true);P.setHero(o,this.inR?(RoverSolar.locked(this.inR.v)?6.3:4.55):1.25);}
+    if(this.scout&&!this.scout.fp){const r=this.scout.rig;r.updateMatrixWorld(true);P.setHero(r,.92,V3(r.position.x,r.position.y+.43,r.position.z),r.position.y-.02);}
+    else if(!this.inH&&!this.fp){const o=this.inR?this.inR.m:this.me;o.updateMatrixWorld(true);P.setHero(o,this.inR?(RoverSolar.locked(this.inR.v)?6.3:4.55):1.25);}
     {const c=P.cam.position,L=[...this.crew.map(o=>[o.m,1.25]),...[...this.peersM.values()].map(o=>[o.m,1.25]),...this.rv.filter(o=>o!==this.inR&&Math.abs(o.v.sp||0)>.2).map(o=>[o.m,4.2])].filter(q=>q[0]?.visible).map(q=>[...q,q[0].position.distanceToSquared(c)]).filter(q=>q[2]<3600).sort((a,b)=>a[2]-b[2]);for(const q of L.slice(0,3)){q[0].updateMatrixWorld(true);P.setHero(q[0],q[1]);}}
     GAME.renderScene({scenes:[T.scene,this.scene],shadowObjs:[this.scene],terrain:true,alt:Math.max(1.5,cam.position.y-T.h(cam.position.x,cam.position.z)),probeAlt:2,night,starK:s.y<0?3.2:1.4,envEvery:3,bloom:s.y<0?.07:.05});if(this.vista)Landmarks.capture(this);if(this.scout)SkyScout.capture(this);this.labels(cam);if((this.hudT-=dt)<0){this.hudT=.12;this.hud(A);}RoverCab.hud(this);Passage.hints(this);this.keyT-=dt;if((this.saveT=(this.saveT||0)+dt)>45){this.saveT=0;save('mars');}}
   look2(){const k=(document.pointerLockElement?.0021:.0042)*(this.fp?.8:1);this.yaw2-=Input.mx*k;this.pt2=clamp(this.pt2-Input.my*k,-1.35,1.25);if(Input.wheel&&!this.fp)this.cd=clamp(this.cd*Math.pow(1.12,Input.wheel),1.8,40);}
@@ -72062,7 +72069,7 @@ class MarsStage extends Stage{
     this.tr.spray(this,cx,cz,v>.24?vx/v:s,v>.24?vz/v:c,1,k*loose,0,v,0,0);
   }
   solid(p,rad,skip){const w=S.w;const box=(x,z,r,hx,hz)=>{const c=Math.cos(r),s=Math.sin(r),dx=p.x-x,dz=p.z-z;let a=dx*c-dz*s,b=dx*s+dz*c;const A=hx+rad,B=hz+rad;if(Math.abs(a)<A&&Math.abs(b)<B){if(A-Math.abs(a)<B-Math.abs(b))a=Math.sign(a)*A;else b=Math.sign(b)*B;p.x=x+a*c+b*s;p.z=z-a*s+b*c;return 1;}return 0;};let h=0;for(const b of w.bs){const q=BOX[b.k];if(q&&Math.abs(b.x-p.x)<16&&Math.abs(b.z-p.z)<16)h|=box(b.x,b.z,b.r,q[0],q[1]);}
-    h|=Passage.collide(this,p,rad,box);const cir=(x,z,R)=>{const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz);if(d<R+rad&&d>.01){p.x=x+dx/d*(R+rad);p.z=z+dz/d*(R+rad);h=1;}};const legs=(x,z,r)=>{if(Math.abs(x-p.x)>12||Math.abs(z-p.z)>12)return;cir(x,z,4.9);for(let i=0;i<6;i++){const a=r+i*Math.PI/3;cir(x+Math.sin(a)*6.4,z+Math.cos(a)*6.4,.72);}};for(const d of w.depots||[])cir(d.x,d.z,d.radius||2);legs(w.ship.x,w.ship.z,w.ship.r);for(const s of this.ships||[])legs(s.position.x,s.position.z,s.rotation.y);for(const o of w.ai)if(Math.abs(o.x-p.x)<30&&Math.abs(o.z-p.z)<30){h|=box(o.x,o.z,.3,8.6,4.3);cir(o.x-20,o.z-18,1.9);h|=box(o.x+4,o.z-16,.2,3,1.8);}for(const o of this.rv)if(o!==this.inR&&o!==skip&&p!==o.v){const v=o.v;h|=box(v.x-.76*Math.sin(v.r),v.z-.76*Math.cos(v.r),v.r,1.93,4.20);};for(const o of w.obj)if(Math.abs(o.x-p.x)<8&&Math.abs(o.z-p.z)<8){const R={pod:1.35,meteor:1.15,crate:.42,shelter:1.5,station:.3,man:.35}[o.k];if(R)cir(o.x,o.z,R);}return h;}
+    h|=Passage.collide(this,p,rad,box);const cir=(x,z,R)=>{const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz);if(d<R+rad&&d>.01){p.x=x+dx/d*(R+rad);p.z=z+dz/d*(R+rad);h=1;}};if(this.airPad)cir(this.airPad.position.x,this.airPad.position.z,1.36);const legs=(x,z,r)=>{if(Math.abs(x-p.x)>12||Math.abs(z-p.z)>12)return;cir(x,z,4.9);for(let i=0;i<6;i++){const a=r+i*Math.PI/3;cir(x+Math.sin(a)*6.4,z+Math.cos(a)*6.4,.72);}};for(const d of w.depots||[])cir(d.x,d.z,d.radius||2);legs(w.ship.x,w.ship.z,w.ship.r);for(const s of this.ships||[])legs(s.position.x,s.position.z,s.rotation.y);for(const o of w.ai)if(Math.abs(o.x-p.x)<30&&Math.abs(o.z-p.z)<30){h|=box(o.x,o.z,.3,8.6,4.3);cir(o.x-20,o.z-18,1.9);h|=box(o.x+4,o.z-16,.2,3,1.8);}for(const o of this.rv)if(o!==this.inR&&o!==skip&&p!==o.v){const v=o.v;h|=box(v.x-.76*Math.sin(v.r),v.z-.76*Math.cos(v.r),v.r,1.93,4.20);};for(const o of w.obj)if(Math.abs(o.x-p.x)<8&&Math.abs(o.z-p.z)<8){const R={pod:1.35,meteor:1.15,crate:.42,shelter:1.5,station:.3,man:.35}[o.k];if(R)cir(o.x,o.z,R);}return h;}
   // 镜头与人之间有遮挡时返回应缩到的比例；用外形近似，不做逐面检测
   camHit(t,q){const w=S.w,T=GAME.ter,d=V3().subVectors(q,t),L=d.length()||1;let k=1;const hit=f=>{if(f>.02&&f<k)k=f;},near=(x,z,R)=>Math.hypot(x-t.x,z-t.z)<R+L;
     const box=(x,z,r,hx,hz,y0,y1)=>{const c=Math.cos(r),s=Math.sin(r),f=(X,Z)=>[X*c-Z*s,X*s+Z*c],[ox,oz]=f(t.x-x,t.z-z),[dx,dz]=f(d.x,d.z);let a=-1e9,b=1e9;for(const[o,v,lo,hi]of[[ox,dx,-hx,hx],[oz,dz,-hz,hz],[t.y,d.y,y0,y1]]){if(Math.abs(v)<1e-6){if(o<lo||o>hi)return;continue;}let p=(lo-o)/v,e=(hi-o)/v;if(p>e)[p,e]=[e,p];a=Math.max(a,p);b=Math.min(b,e);}if(a<b&&a>0)hit(a);};
@@ -75781,6 +75788,7 @@ Object.assign(MarsStage.prototype,{
     if(this.dead)return;const p=c=>Input.p(c);if(this.placing){this.place();if(p('Escape')||p('KeyX')||Input.click&&Input.btn===3)this.cancelPlace();return;}
     if(document.pointerLockElement&&!this.inH&&!this.inR){if(Input.click&&Input.btn===1&&!this.target()?.door)Input.hit.KeyE=1;this.lmb=Input.btn===1;}else this.lmb=false;if(this.act2&&!this.inH&&!this.inR){if(this.act2.pioneer)return;if(this.act2.soil)HabDeck.sampling(this);else this.acting();return;}
     if(!this.sleeping&&!this.inR&&!this.room?.plot?.service&&!(this.room?.plot?.on&&this.room.plot.g.leak>=0)&&p('KeyY'))return ISRU.open(this);
+    if(!this.sleeping&&!this.inH&&!this.inR&&(p('Digit9')||p('Numpad9')))return Aerial.brief(this);
     if(!this.sleeping&&p('KeyJ')){if(Input.down('ShiftLeft')||Input.down('ShiftRight'))Guide.skip();else Frontier.open(this);return;}
     if(this.inH&&this.room&&HabDeck.controls(this))return;
     if(!this.sleeping&&p('F6'))return HabDeck.open(this,'farm');
@@ -78716,7 +78724,7 @@ Object.assign(Frontier,{
       html='<div class="jd">'+tips.map(([name,txt],i)=>'<article><small>0'+(i+1)+'　·　'+name+'</small><p>'+txt+'</p></article>').join('')+'</div>';
       foot=l('Certified cartridges','合格料盒')+'　'+l('Minerals','矿物')+' '+h.cert.solid+'　 /　N '+h.cert.urine+'　 /　'+l('Fibre','纤维')+' '+h.cert.stem+'　 /　'+l('Organic','有机质')+' '+h.cert.earth;
     }
-    f.innerHTML='<header><strong>J　/　'+l('FRONTIER','地表实验')+'</strong>'+(Landmarks.here?btn('vista',l('Landmarks','地标打卡'),'jsel'):'')+btn('fly',l('Fly scout','勘察机'),'',Net.on||!!st.inH||!!st.inR)+[['field',l('Probes','外业探测')],['pods',l('Farm modules','农舱建设')],['manual',l('Growing guide','种植指南')]].map(([id,t])=>btn('tab-'+id,t,tab===id?'jsel':'')).join('')+'<span class="space"></span>'+btn('soil','F6　'+l('Soil lab','人工土壤'))+btn('close',l('Back','返回')+'　Esc')+'</header><main><div class="jgrid"><div>'+side+'<hr>'+stats()+'</div><div>'+heading+html+'</div></div></main><footer><span class="'+(tone?'jwarn':'')+'">'+(!this.host?l('Actions are controlled by the host.','联机时请由主机进行操作。'):msg||foot)+'</span></footer>';
+    f.innerHTML='<header><strong>J　/　'+l('FRONTIER','地表实验')+'</strong>'+(Landmarks.here?btn('vista',l('Landmarks','地标打卡'),'jsel'):'')+btn('aerial',l('9 · Air survey','9 · 无人机任务'),'',Net.on||!!st.inH||!!st.inR)+btn('fly',l('Fly scout','勘察机'),'',Net.on||!!st.inH||!!st.inR)+[['field',l('Probes','外业探测')],['pods',l('Farm modules','农舱建设')],['manual',l('Growing guide','种植指南')]].map(([id,t])=>btn('tab-'+id,t,tab===id?'jsel':'')).join('')+'<span class="space"></span>'+btn('soil','F6　'+l('Soil lab','人工土壤'))+btn('close',l('Back','返回')+'　Esc')+'</header><main><div class="jgrid"><div>'+side+'<hr>'+stats()+'</div><div>'+heading+html+'</div></div></main><footer><span class="'+(tone?'jwarn':'')+'">'+(!this.host?l('Actions are controlled by the host.','联机时请由主机进行操作。'):msg||foot)+'</span></footer>';
     f.querySelector('main').scrollTop=prev;
   };
   f.onclick=e=>{
@@ -78725,6 +78733,7 @@ Object.assign(Frontier,{
     Snd.click();msg='';tone=false;let out;
     const close=()=>{UI.closeFull();st.pk=null};
     if(op==='close')return close();
+    if(op==='aerial'){close();return Aerial.brief(st);}
     if(op==='fly')return SkyScout.open(st,which);
     if(op==='vista')return Landmarks.open(st);
     if(op==='tab'){tab=key;f.querySelector('main').scrollTop=0;}
@@ -79586,6 +79595,1390 @@ Object.assign(GeoBench,{
   }
 });
 
+/* A short field campaign. Only serializable observations and a route live
+   in the world save. The map, aircraft and HUD belong to this Mars stage. */
+const Aerial={
+ text(pair){return pair[I18n.en?0:1]},
+ dist(a,b){return Math.hypot(a.x-b.x,a.z-b.z)},
+ blocks(){
+   const w=S.w;
+   return [w.ship,w.ship2].filter(Boolean).map(q=>({x:q.x,z:q.z,r:9}))
+    .concat(w.bs.map(b=>({x:b.x,z:b.z,r:(BD[b.k]?.r||4)+1.3})),w.rv.map(v=>({x:v.x,z:v.z,r:5.65})));
+ },
+ nodes(d){
+   const {a,b}=d.plan,m=AerialSites.get(d.site),dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz)||1;
+   const make=(p,z,tag)=>({x:p.x,z:p.z,alt:z,code:tag});
+   const q=[make(a,m.high,'A')];
+   if(m.mode==='strip'){
+     for(let i=1;i<=3;i++)q.push(make({x:a.x+dx*i/3,z:a.z+dz*i/3},m.low,'B'+i));
+   }else if(m.mode==='stereo'){
+     for(const n of [-1,1])q.push(make({x:b.x+n*dz*3.5/len,z:b.z-n*dx*3.5/len},m.low,n<0?'B1':'B2'));
+   }else q.push(make(b,m.low,'B'));
+   return q;
+ },
+ layout(st){
+   const T=GAME.ter,blocks=this.blocks(),p=st.pos,walk=!st.inH&&!st.inR;
+   const origin=walk?p:S.w.ship;
+   const possible=[];
+   for(let i=0;i<56;i++){
+     const a=st.yaw2+i*2.39996,r=(walk?3.9:13.5)+i*.19;
+     const h={x:origin.x+Math.sin(a)*r,z:origin.z+Math.cos(a)*r,face:a+Math.PI};
+     if(blocks.some(b=>this.dist(h,b)<b.r+2.1)||st.solid({...h},1.55)||GAME.rocks.collide({...h},1.55,.28))continue;
+     let y=T.h(h.x,h.z),step=0;
+     for(let j=0;j<8;j++)step=Math.max(step,Math.abs(T.h(h.x+1.27*Math.cos(j*.7854),h.z+1.27*Math.sin(j*.7854))-y));
+     possible.push({h,cost:r+step*27+Math.abs(Math.sin((st.yaw2-a)*.5))*3});
+   }
+   possible.sort((a,b)=>a.cost-b.cost);
+   for(const {h} of possible.slice(0,10)){
+     const plan=AerialSites.plan(st,h,blocks);if(!plan)continue;
+     return {site:S.site,home:h,plan,phase:'brief',index:0,frames:[],attempts:0};
+   }
+ },
+ mount(st,focus=false){
+   if(Net.on||st.airPad)return;
+   const w=S.w;
+   if(!w.aerial||w.aerial.site!==S.site||!w.aerial.plan)w.aerial=this.layout(st);
+   const d=w.aerial;if(!d)return;
+   // An interrupted return cannot count as a landed aircraft.
+   if(d.phase==='return'){d.phase='flight';d.frames.pop();d.index=d.frames.length;}
+   const p=st.airPad=KestrelPad.rig(),h=d.home;
+   p.position.set(h.x,GAME.ter.h(h.x,h.z),h.z);p.rotation.y=h.face;
+   const rig=st.parkedScout=KestrelArt.rig();
+   rig.position.set(0,KestrelPad.top,0);rig.rotation.y=Math.PI;p.add(rig);st.scene.add(p);AerialEvidence.add(st,d);
+   this.status(st);
+   if(focus){
+     UI.stopQ();UI.clearCard();if(Guide.g)Guide.g.off=1;
+     st.yaw2=h.face-Math.PI;st.pt2=-.22;st.fp=true;st.aerialBrief=st.t+1.8;
+   }
+ },
+ status(st){
+   if(!st.airPad)return;
+   const d=S.w.aerial,air=!!st.scout?.survey;
+   st.parkedScout.visible=!air;
+   KestrelPad.status(st.airPad,air?'air':d.phase==='done'?'done':d.phase==='ground'?'data':'ready');
+ },
+ release(st){
+   AerialEvidence.drop(st);
+   st.aerialPin?.remove();st.aerialPin=null;
+   if(!st.airPad)return;
+   st.airPad.remove(st.parkedScout);st.parkedScout=null;
+   st.scene.remove(st.airPad);
+   st.airPad.traverse(o=>{if(!o.geometry?.userData?.keep)o.geometry?.dispose()});st.airPad=null;
+ },
+ valid(st){
+   return !Net.on&&!st.dead&&!st.air&&!st.inH&&!st.inR&&!st.suitport&&!st.airlock&&!st.hatch&&!st.act2&&!st.placing&&!st.sleeping&&!st.scope&&!st.vista&&!st.scout;
+ },
+ brief(st){
+   st.aerialBrief=0;
+   const l=Frontier.l;
+   if(!this.valid(st))return UI.toast(l('Stand on open ground in solo EVA.','单人舱外模式下在开阔地面站稳。'));
+   this.mount(st);
+   if(!st.airPad)return UI.toast(l('No clear approach. Move onto level ground and try again.','航道受阻，请移动到平坦的开阔地再试。'));
+   AirDesk.open(st);
+ },
+ launch(st){
+   const d=S.w.aerial,l=Frontier.l;
+   if(!d||!this.valid(st)||d.phase==='ground'||d.phase==='done')return;
+   if(this.dist(st.pos,d.home)>160||S.p.bat<.055)return UI.toast(l('Move within 160 m of the dock with at least 5.5% suit power.','返回停机坪 160 米范围内，服电至少 5.5%。'));
+   if(this.blocks().some(q=>this.dist(q,d.home)<q.r))return UI.toast(l('Clear the landing pad. Move any nearby rover.','清空起降区，移开附近的火星车。'));
+   UI.closeFull();st.pk=null;SkyScout.open(st,0,true);
+   if(!st.scout)return;
+   if(d.phase!=='return')d.phase='flight';
+   st.scout.survey=true;st.scout.ready=false;st.scout.hold=0;
+   this.status(st);AirDesk.overlay(st);
+ },
+ take(st){
+   const v=st.scout,d=S.w.aerial;
+   if(!v?.survey||d?.phase!=='flight'||!v.ready||v.low||v.auto===v.home)return;
+   const n=v.nodes[d.index];
+   if(!n||v.goal!==n||Math.abs(n.alt-v.agl)>.9||this.dist(v,n)>2.15||Math.hypot(v.vx,v.vz)>.95)return;
+   v.sampleId=d.index;
+   d.frames.push({code:n.code,x:+v.x.toFixed(2),z:+v.z.toFixed(2),height:+v.agl.toFixed(2),
+    slope:+this.slope(n).toFixed(1),sol:Math.floor(st.W.sol)});
+   v.ready=false;v.hold=0;v.auto=null;v.tick=0;v.pulse=.5;
+   MarsSound.cue('ok');
+   if(++d.index===v.nodes.length)d.phase='return';
+   else v.goal=v.nodes[d.index];
+   save('mars');
+ },
+ observe(v,dt,vel){
+   const g=v.goal,d=S.w.aerial;
+   const aligned=d.phase==='flight'&&v.auto!==v.home&&this.dist(v,g)<=2.15&&vel<.95&&Math.abs(v.agl-g.alt)<=.9;
+   v.hold=aligned?Math.min(1.25,v.hold+dt):0;
+   v.ready=v.hold>=1.25;v.pulse=Math.max(0,(v.pulse||0)-dt);
+ },
+ dock(st,v){
+   const d=S.w.aerial;
+   if(v.survey&&d&&v.used){
+     d.attempts++;
+     if(v.landed&&d.phase==='return'){
+       d.phase='ground';d.sol=Math.floor(st.W.sol);MarsSound.cue('radio');
+       if(!st.dead)st.aerialBrief=st.t+.55;
+     }else if(!v.landed&&d.phase==='return'){
+       // Last frame is still in the aircraft. A real return is required.
+       d.phase='flight';d.index--;d.frames.pop();
+     }
+   }
+   this.status(st);
+ },
+ slope(p){
+   const h=(x,z)=>GAME.ter.h(x,z);
+   return Math.atan(Math.hypot(h(p.x+1,p.z)-h(p.x-1,p.z),h(p.x,p.z+1)-h(p.x,p.z-1))*.5)*RAD;
+ },
+ photograph(v){
+   if(!v.survey||v.sampleId==null)return;
+   const rec=S.w.aerial.frames[v.sampleId];v.sampleId=null;if(!rec)return;
+   try{
+     const canvas=document.createElement('canvas');canvas.width=288;canvas.height=162;
+     const src=GAME.P.r.domElement,c=canvas.getContext('2d'),scale=Math.max(288/src.width,162/src.height);
+     c.drawImage(src,(288-src.width*scale)*.5,(162-src.height*scale)*.5,src.width*scale,src.height*scale);
+     rec.photo=canvas.toDataURL('image/jpeg',.79);
+   }catch(_){/* Text telemetry remains available if the browser blocks readback. */}
+ },
+ next(st){
+   const d=S.w.aerial;
+   const options=(S.w.pioneer?.nodes||[]).filter(n=>n.kind==='core'||n.kind==='rock');
+   options.push(...(S.w.frontier?.sites||[]));
+   return options.filter(p=>Number.isFinite(p.x+p.z)).sort((a,b)=>this.dist(a,d.plan.ground)-this.dist(b,d.plan.ground))[0]||d.home;
+ },
+ verify(st){
+   const d=S.w.aerial;
+   if(!this.valid(st)||d.phase!=='ground'||this.dist(st.pos,d.plan.ground)>3.5||d.index!==this.nodes(d).length)return;
+   d.slope=+this.slope(d.plan.ground).toFixed(1);d.phase='done';
+   d.sol=Math.floor(st.W.sol);d.reward=8;S.w.sci+=d.reward;
+   this.status(st);MarsSound.cue('drill');save('mars');AirDesk.open(st);
+ },
+ frame(st,cam){
+   if(Net.on)return;
+   const d=S.w.aerial;
+   if(!d||!st.airPad)return;
+   if(st.aerialBrief&&st.t>=st.aerialBrief&&!UI.open&&this.valid(st))return this.brief(st);
+   if(st.aerialPin)st.aerialPin.hidden=true;
+   if(UI.open||st.inH||st.inR||st.dead||st.scout||st.vista||st.scope||st.hatch||st.airlock||st.suitport||st.placing)return;
+   const follow=d.phase==='done'&&d.next&&st.wp?.[0]===d.next.x&&st.wp?.[1]===d.next.z;
+   const field=d.phase==='ground'||follow,target=follow?d.next:field?d.plan.ground:d.home,dist=this.dist(st.pos,target);
+   if(!field&&dist>(d.phase==='flight'?120:7.5))return;
+   if(!st.aerialPin){
+     const div=st.aerialPin=document.createElement('div');
+     div.id='kestrelPin';div.dataset.noL10n='';document.body.append(div);
+     div.style.cssText='position:fixed;pointer-events:none;z-index:7;transform:translate(-50%,-50%);color:#fff8ec;font:600 12px/1.2 var(--mono);background:#0f191de0;box-shadow:0 1px 6px #0003;border-left:3px solid #f4ae59;padding:8px 12px;border-radius:2px;white-space:nowrap';
+   }
+   const pin=st.aerialPin,l=Frontier.l;
+   const screen=V3(target.x,GAME.ter.h(target.x,target.z)+(field?1.22:1.6),target.z).project(cam);
+   const angle=Math.atan2(target.x-st.pos.x,target.z-st.pos.z)-st.yaw2;
+   const delta=Math.atan2(Math.sin(angle),Math.cos(angle));
+   if((screen.z>1||Math.abs(screen.x)>1.05)&&!field&&d.phase!=='flight')return;
+   pin.hidden=false;pin.style.left=clamp(screen.z>1?(delta>0?0:100):50*(1+screen.x),14,86)+'%';
+   pin.style.top=clamp(screen.z>1?47:50*(1-screen.y),20,73)+'%';
+   const lead=Math.abs(delta)<.16?'◇':delta>0?'◀':'▶';
+   const text=lead+'  '+(follow?l('Field site','后续目标'):field?(dist<=3.5?l('9 · Check sample','9 · 现场核验'):l('Ground check','地面核验')):l('9 · KESTREL','9 · 红隼航测'))+'  '+Math.ceil(dist)+' m';
+   if(pin.textContent!==text)pin.textContent=text;
+ }
+};
+
+/* Small physical analogues of the field observations, local +Z along A → B.
+   Two batches share the scanned terrain materials. Nothing is written to the
+   DEM, rock inventory, save or collision world. Heights are in metres. */
+const AerialEvidence={
+  drop(st){
+    const group=st.aerialEvidence;
+    if(!group)return;
+    group.removeFromParent();
+    group.traverse(o=>{
+      if(o.isInstancedMesh)o.dispose();
+      o.geometry?.dispose();
+    });
+    st.aerialEvidence=null;
+  },
+  add(st,d){
+    this.drop(st);
+    if(!d?.plan?.ground)return;
+    const {a,b,ground:g}=d.plan,T=GAME.ter,site=d.site;
+    const r=Math.atan2(b.x-a.x,b.z-a.z),c=Math.cos(r),s=Math.sin(r);
+    const y0=T.h(g.x,g.z),group=new THREE.Group(),patches=new Map();
+    group.name='Kestrel • field evidence / '+site;
+    group.position.set(g.x,y0,g.z);group.rotation.y=r;
+    // Use the *visible* triangles at walking scale. One shallow fissure may
+    // straddle several of the same 16 m patches used by the gravel scatterer.
+    const soil=(x,z)=>{
+      const X=g.x+x*c+z*s,Z=g.z-x*s+z*c;
+      const i=Math.floor(X/16),j=Math.floor(Z/16),key=i+'/'+j;
+      let bed=patches.get(key);
+      if(!bed){bed=new ClastBed().start(T,16*i,16*j);patches.set(key,bed);}
+      return bed.sample(X,Z)-y0;
+    };
+    let seed=(Math.imul(Math.round(g.x*17),73856093)^Math.imul(Math.round(g.z*17),19349663))>>>0;
+    const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    const dx=d.home.x-g.x,dz=d.home.z-g.z,walk=Math.hypot(dx,dz)||1;
+    const wx=(dx*c-dz*s)/walk,wz=(dx*s+dz*c)/walk;
+    const scans=PioneerArt.lithology({o:{site,r},near:true,soil});
+    function chip(x,z,w,h,l,id,yaw,shade){
+      // Keep the actual walk-in corridor and standing area clear of blocks,
+      // even for a party approaching from the opposite side of the flight.
+      const along=Math.max(0,x*wx+z*wz);
+      if(Math.hypot(x-wx*along,z-wz*along)<.51+Math.hypot(w,h,l))return;
+      const X=w*Math.cos(yaw),Z=-w*Math.sin(yaw);
+      const slope=(soil(x+X,z+Z)-soil(x-X,z-Z))/(2*w);
+      scans.include(x,z,w,h,l,id,yaw,h*.04,w>.21?2:3,shade,Math.atan(slope)*.75);
+    }
+    // Cross sections: signed width, exposed relief, linear albedo and iron
+    // or frost weight. Dark seams lie between higher, weathered shoulders.
+    const dark=[.061,.047,.040,.30],ochre=[.205,.125,.077,.64];
+    const sand=[.25,.176,.114,.49],milk=[.48,.421,.355,.46];
+    const profiles={
+      joint:[[-1,-.019,ochre],[-.47,.026,ochre],[-.22,.016,dark],[0,.006,dark],[.31,.023,dark],[.53,.029,ochre],[1,-.017,ochre]],
+      basalt:[[-1,-.032,dark],[-.72,.046,dark],[-.64,.06,ochre],[.55,.079,dark],[.81,.046,dark],[1,-.022,dark]],
+      bed:[[-1,-.023,ochre],[-.79,.018,ochre],[-.68,.046,sand],[.37,.054,sand],[.56,.027,ochre],[.76,.023,dark],[1,-.021,ochre]],
+      vein:[[-1,-.017,dark],[-.76,.057,ochre],[-.52,.079,milk],[.38,.083,milk],[.59,.061,sand],[1,-.019,dark]],
+      grit:[[-1,-.025,ochre],[-.65,.012,ochre],[.14,.023,dark],[.74,.015,ochre],[1,-.019,ochre]],
+      polar:[[-1,-.018,dark],[-.77,.014,[.2,.2,.2,.37]],[-.54,.018,[.2,.2,.2,.23]],
+        [-.21,.017,[.10,.08,.06,.01]],[.47,.021,[.10,.08,.06,.025]],[.67,.016,[.2,.2,.2,.28]],[1,-.019,dark]]
+    };
+    const P=[],C=[],Q=[],G=[],UV=[],I=[];
+    function trace(points,width,type){
+      const section=profiles[type],cols=section.length,phase=rnd()*6.28;
+      let prev=-1,len=0,total=0;
+      for(let k=1;k<points.length;k++)total+=Math.hypot(points[k][0]-points[k-1][0],points[k][1]-points[k-1][1]);
+      const lip=type==='vein',rim=type==='joint',polar=type==='polar';
+      const relief=lip?.42:rim?.68:polar?.90:.57;
+      for(let i=1;i<points.length;i++){
+        const [x,z]=points[i-1],X=points[i][0]-x,Z=points[i][1]-z;
+        const d=Math.hypot(X,Z),n=Math.ceil(d/.108);
+        if(!n)continue;
+        for(let j=i===1?0:1;j<=n;j++){
+          const t=j/n,k=len+t*d,base=P.length/3;
+          const a=phase+k*3.1,v=phase*.52+k*13;
+          // Ends are buried at staggered, tapering pinch-outs. Erosion also
+          // opens gaps within the beds so exposed rims do not read as rails.
+          const pinch=sstep(0,Math.min(.86,total*.33),Math.min(k,total-k));
+          const amount=lip?.54+.46*pinch:rim?.61+.39*pinch:.08+.92*pinch;
+          const widthAt=width*amount*(.89+.32*Math.sin(a)+.18*Math.cos(v)+.15*rnd());
+          const cut=.45+.31*Math.sin(k*5.6+phase)+.22*Math.cos(k*12.2-phase)+.14*rnd();
+          const burial=(1-pinch)*(rim?.003:.026)+sstep(.43,.95,cut)*(lip?.022:rim?.007:polar?.024:.041);
+          const shift=width*(.22*Math.sin(a*1.5)+.084*Math.sin(v)+.11*(rnd()-.5));
+          const height=.92+.12*Math.cos(a)+.13*rnd();
+          for(const [across,h,col] of section){
+            const off=shift+widthAt*(across+.075*(rnd()-.5));
+            const u=x+t*X+off*Z/d,w=z+t*Z-off*X/d,y=soil(u,w);
+            const center=Math.hypot(u,w),edge=sstep(.42,.93,center);
+            const rel=h<0?h:h*height*relief*(.042+.958*edge)-burial+(.5-rnd())*(lip?.008:.014);
+            const tone=(.78+rnd()*.34)*(rim&&Math.abs(across)<.25?.69:1);
+            P.push(u,y+rel,w);
+            C.push(vq(col[0]*tone),vq(col[1]*tone),vq(col[2]*tone),vq(col[3]));
+            Q.push(vq(h<0?.39:col===dark?.61:.92),vq(.40+h*5.5),0,0);
+            G.push(y-.055,-1,.24,0);UV.push(.73*u+.26*w+h,y+rel);
+          }
+          if(prev>=0)for(let k=0;k<cols-1;k++){
+            I.push(prev+k,base+k,prev+k+1,prev+k+1,base+k,base+k+1);
+          }
+          prev=base;
+        }
+        len+=d;
+      }
+    }
+    if(site==='olympus'){
+      // Low broken lava toe and an angular fall of blocks across its joints.
+      trace([[-2.95,-.61],[-1.43,-.86],[-.33,-.55],[1.05,-.86],[2.71,-.63]],.36,'basalt');
+      trace([[-2.49,.25],[-.87,.11],[.53,.3],[1.77,.17],[2.31,.47]],.235,'basalt');
+      trace([[-1.04,-1.53],[-.66,-.98],[-.79,-.32],[-1.28,.11],[-1.13,.83]],.106,'joint');
+      for(let i=0;i<22;i++){
+        const w=.075+.29*rnd()**2,x=(i%2?1:-1)*(.93+1.43*rnd()),z=.55+.96*rnd()-.27*x;
+        chip(x,z,w,Math.min(.19,w*.61),w*.76,[0,4,5,7][i%4],.64*rnd()+x*.45,.63+.52*rnd());
+      }
+    }else if(site==='melas'){
+      // Two exposed ends of the same candidate bed disappear under an
+      // irregular, widening wedge of darker angular debris.
+      for(const side of [-1,1])for(let i=0;i<2;i++){
+        const z=i*.36-.68;
+        trace([[3.4*side,z+.18*side],[1.93*side,z+.12*side],[.58*side,z-.11]],i?.112:.189,'bed');
+      }
+      trace([[.14,-2.35],[-.11,-1.5],[.17,-.49],[.53,.55],[1.29,1.51]],.23,'grit');
+      for(let i=0;i<31;i++){
+        const t=rnd(),z=-1.77+3.58*t,x=(rnd()-.5)*(.67+t*3.3)+t*.41,w=.045+.173*rnd()**2;
+        chip(x,z,w,w*.44,w*.78,[1,7,9,4][i%4],x*.51+rnd(),.46+rnd()*.4);
+      }
+    }else if(site==='gale'){
+      // A pale, branching fill stands proud of the thin mudstone ledges.
+      trace([[-2.95,-.94],[-1.89,-.83],[-.57,-.62],[.62,-.83],[1.75,-.79]],.31,'bed');
+      trace([[-2.31,-.37],[-.92,.01],[.04,-.03],[2.97,-.42]],.20,'bed');
+      trace([[-1.84,.14],[-.83,.44],[.22,.4],[1.77,.12],[2.47,.42]],.18,'bed');
+      trace([[.12,.96],[1.08,.61],[2.77,.75]],.36,'bed');
+      trace([[-1.83,-2.21],[-1.41,-1.22],[-.98,-.87],[-.76,-.29],[-.87,.39],[-.36,.98],[.15,1.96]],.046,'vein');
+      trace([[-.87,.39],[-1.17,.89],[-1.8,1.27],[-2.22,1.91]],.026,'vein');
+      trace([[1.76,-1.86],[1.39,-1.08],[1.55,-.68],[1.14,.18],[1.16,1.52]],.032,'vein');
+      for(let i=0;i<21;i++){
+        const w=.063+.315*rnd();
+        chip(i%2?.62+rnd()*1.9:-1.24-rnd(),rnd()*2.83-1.42,w,.027+w*.13,w*.67,8+i%2,.2*rnd(),.65+rnd()*.49);
+      }
+    }else if(site==='erebus'){
+      // Irregular polygon margins and raised rims. Keep the interior dusty;
+      // this morphology alone cannot establish the presence of water ice.
+      const left=[-.82,-.25],right=[.72,.37],a=[.59,-1.69],b=[1.71,-.79],c=[-.84,1.49];
+      for(const line of [
+        [left,[-.51,-1.22],a,b,right,left],[left,[-1.42,.68],c,[.12,1.76],right],
+        [left,[-1.71,-.72],[-2.62,-.51]],[a,[.34,-2.51]],[b,[2.83,-.48]],
+        [c,[-.95,2.54]],[right,[1.83,1.42],[2.55,1.25]]
+      ])trace(line,.092+.041*rnd(),'joint');
+      for(let i=0;i<11;i++)chip(rnd()*4.5-2.25,rnd()*3.83-1.95,.116,.052,.104,3,rnd()*3,1.25);
+    }else if(site==='boreum'){
+      // A gently curving dark dust band with bright frost on the shoulders.
+      trace([[-4.13,-1.41],[-3.28,-1.3],[-1.89,-.94],[-.53,-.88],[1.08,-.62]],.186,'polar');
+      trace([[-3.68,-.85],[-1.51,-.27],[-.53,-.12],[1.54,.03],[2.73,.54],[4.59,.74]],.515,'polar');
+      trace([[-1.18,.76],[1.38,.89],[2.14,1.13],[3.08,1.21]],.234,'polar');
+      for(let i=0;i<18;i++){
+        const x=rnd()*5.72-2.86,w=.045+.152*rnd()**2;
+        chip(x,.39+x*.19+(i%3-1)*.92+.11*rnd(),w,w*.51,w*.74,2+i%2,.46*rnd(),.89+rnd()*.31);
+      }
+    }else{
+      // Gravel lenses sorted along a shallow trough, with partly embedded
+      // round clasts and finer grains on either side of the sampling area.
+      for(const side of [-1,1]){
+        trace([[side*1.8,-1.83],[side*1.4,-1.02],[side*.87,.11],[side*1.24,1.24],[side*1.37,1.93]],.189,'grit');
+        for(let i=0;i<22;i++){
+          const z=rnd()*3.49-1.755,x=side*(.82+.34*Math.abs(z)+.49*(rnd()-.5));
+          const w=.043+.213*rnd()**2*(1-.23*z);
+          chip(x,z,w,w*.51,w*.84,1+i%3,rnd()*3,.74+.93*rnd());
+        }
+      }
+    }
+    scans.finish(group);
+    if(I.length){
+      const geo=new THREE.BufferGeometry();
+      geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
+      geo.setAttribute('aC',new THREE.Uint8BufferAttribute(C,4,true));
+      geo.setAttribute('aQ',new THREE.Uint8BufferAttribute(Q,4,true));
+      geo.setAttribute('aG',new THREE.Float32BufferAttribute(G,4));
+      geo.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));
+      geo.setIndex(I);geo.computeVertexNormals();geo.computeBoundingSphere();
+      // As for the scanned stones, yaw belongs to the instance because the
+      // shader rotates the packed rock normals in that coordinate frame.
+      const mesh=new THREE.InstancedMesh(geo,GAME.rocks.mat,1);
+      mesh.name='Kestrel • shallow section';mesh.rotation.y=-r;
+      mesh.setMatrixAt(0,new THREE.Matrix4().makeRotationY(r));mesh.computeBoundingSphere();
+      mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);
+    }
+    st.scene.add(group);st.aerialEvidence=group;
+    return group;
+  }
+};
+
+/* Kestrel field dock. Local ground at y=0, operator on +Z. All opaque
+   hardware shares the surface PBR material. Only the LCD has its own draw. */
+const KestrelPad={
+  top:.18,
+  rig(){
+    // Cache just the CPU template. Each site can release its buffers
+    // and change its display independently, including during scene swaps.
+    const {body,screen}=this.hardware??=this.build();
+    const group=new THREE.Group(),hull=new THREE.Mesh(body.clone(),GAME.mat);
+    group.name='Kestrel field dock';
+    hull.name='Kestrel dock';hull.castShadow=hull.receiveShadow=true;
+    const ca=document.createElement('canvas');ca.width=512;ca.height=256;
+    const map=new THREE.CanvasTexture(ca);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;
+    const face=new THREE.Mesh(new THREE.PlaneGeometry(.512,.256),new THREE.MeshBasicMaterial({map,toneMapped:false}));
+    face.name='Kestrel LCD';face.userData.noShadow=true;
+    face.position.set(0,.188,.043);face.applyMatrix4(screen);
+    face.geometry.addEventListener('dispose',()=>{map.dispose();face.material.dispose()});
+    group.add(hull,face);
+    this.status(group,'ready');
+    return group;
+  },
+  build(){
+    const m=new Mesher(),P=PioneerArt.colors,up=-TAU/4,rounded=new Map();
+    const cube=new THREE.BoxGeometry(),plane=new THREE.PlaneGeometry();
+    const frame=(x=0,y=0,z=0,rx=0,ry=0)=>m.m.makeRotationFromEuler(new THREE.Euler(rx,ry,0,'YXZ')).setPosition(x,y,z);
+    const box=(p,x,y,z,w,h,d,b=0)=>{
+      if(!b)return m.add(cube,p,x,y,z,0,0,0,[w,h,d]);
+      const key=[w,h,d,b].join('/');
+      if(!rounded.has(key))rounded.set(key,G3.box(w,h,d,b));
+      return m.add(rounded.get(key),p,x,y,z);
+    };
+    const rect=(p,x,y,z,w,h)=>m.add(plane,p,x,y,z,0,0,0,[w,h,1]);
+    const rod=(p,a,b,r)=>m.add(G3.rod(a,b,r),p);
+    const pair=[-1,1],deck=this.top,brass={c:0xecac59,m:.78,r:.29,id:14};
+    const led={c:0x87efda,e:2.4,r:.22},black={c:0x0a1016,r:.76};
+
+    // Low folded chassis, four levelling shoes and a continuous pickup
+    // track under the skids at hypot(.313,.324), independent of heading.
+    const disk=(p,r1,r2,y,h)=>m.add(G3.cyl(r1,r2,h,64),p,0,y,0);
+    disk(P.carbon,.787,.69,.078,.082);
+    disk(P.steel,.808,.781,.111,.02);
+    disk(P.dark,.807,.808,.13,.022);
+    disk(P.ivory,.806,.825,.153,.034);
+    disk(P.graphite,.786,.802,deck-.009,.009);
+    const arc=(p,inner,outer,y,a=0,span=TAU,n=64)=>m.add(new THREE.RingGeometry(inner,outer,n,1,a,span),p,0,y,0,up);
+    arc(P.dark,.371,.528,deck-.003);
+    arc(P.steel,.404,.498,deck-.001);
+    arc(P.carbon,.418,.484,deck-.0005);
+    arc(brass,.426,.444,deck);
+    arc(brass,.458,.476,deck);
+    arc(P.ivory,.577,.599,deck-.003);
+    arc(P.steel,.747,.757,deck-.003);
+    arc(P.dark,0.001,.319,deck-.003);
+    arc(P.porcelain,.219,.24,deck-.002);
+    for(let i=0;i<8;i++){
+      const a=i*TAU/8;
+      arc(i%2?P.amber:P.ivory,.683,.732,deck-.002,a+.054,TAU/8-.108,10);
+      frame(0,0,0,0,a);
+      box(P.carbon,0,deck-.004,.673,.024,.004,.211);
+      box(P.steel,0,deck-.003,.638,.012,.005,.124);
+      m.add(G3.cyl(.015,.015,.004,6),P.dark,0,deck-.003,.711);
+      if(i%2){
+        m.add(G3.cyl(.079,.093,.041,14),P.carbon,0,.019,.661);
+        m.add(G3.cyl(.045,.054,.064,10),P.steel,0,.054,.661);
+        box(P.graphite,0,.1,.788,.123,.089,.059,.009);
+        box(P.orange,0,.118,.817,.088,.027,.008);
+      }else{
+        box(P.ivory,0,deck-.003,.261,.028,.004,.15);
+        box(P.dark,0,.126,.811,.244,.047,.023,.006);
+        box(led,0,.127,.823,.153,.011,.003);
+        for(const s of pair)box(P.steel,s*.104,.126,.823,.016,.024,.003);
+      }
+    }
+    frame();
+    // Asymmetric painted chevron provides a heading reference from overhead.
+    for(const s of pair)m.add(cube,P.amber,s*.067,deck-.002,0,0,-s*.55,0,[.157,.003,.065]);
+    box(P.amber,0,deck-.002,.045,.041,.0026,.166);
+
+    // Separate folding photovoltaic leaves, rear easel and supply harness.
+    const pv=[{c:0x1a2b54,m:.28,r:.19,id:3},{c:0x213459,m:.3,r:.21,id:3}];
+    const cell=new THREE.ShapeGeometry(new THREE.Shape([[7,6],[6,7],[-6,7],[-7,6],[-7,-6],[-6,-7],[6,-7],[7,-6]]
+      .map(([x,y])=>new THREE.Vector2(x*.0107,y*.0107))));
+    for(const s of pair){
+      const x=s*.51;
+      box(P.carbon,x,.025,-1.16,.099,.053,.505,.012);
+      rod(P.steel,[x,.042,-1.377],[x,.524,-1.231],.015);
+      rod(P.graphite,[x,.042,-.939],[x,.524,-1.231],.02);
+      rod(P.steel,[x,.051,-.939],[x,.31,-.969],.014);
+      m.add(G3.cyl(.046,.046,.07,14),P.orange,x,.507,-1.219,0,0,up);
+    }
+    rod(P.graphite,[-.55,.515,-1.207],[.55,.515,-1.207],.024);
+    frame(0,.537,-1.175,-.933);
+    for(const s of pair){
+      const cx=s*.342;
+      box(P.steel,cx,0,0,.672,.665,.035,.008);
+      box(P.dark,cx,0,.017,.644,.639,.008);
+      for(let j=0;j<4;j++){
+        const x=cx+(j-1.5)*.156;
+        for(let i=0;i<4;i++)m.add(cell,pv[(i*3+j*2)%5===0?1:0],x,(i-1.5)*.156,.022);
+        for(const side of pair)rect(P.steel,x+side*.027,0,.023,.0019,.617);
+      }
+      box(P.orange,s*.653,-.296,.024,.027,.054,.009);
+      m.add(G3.cyl(.017,.017,.102,8),P.graphite,0,s*.22,.003);
+    }
+    frame();
+    m.add(G3.tube([[-.516,.431,-1.095],[-.61,.085,-1.12],[-.615,.019,-.923],[-.452,.016,-.707],[-.412,.086,-.625]],.012,17,6),P.carbon);
+
+    // Portable ground station. Hinged display, latches, polymer corner
+    // guards, ribbed battery packs, recessed controls and charging cable.
+    frame(-1.161,0,.253,0,.14);
+    box(P.dark,0,.037,0,.558,.08,.375,.022);
+    box(P.amber,0,.185,0,.578,.265,.399,.03);
+    box(P.carbon,0,.311,0,.585,.045,.408,.012);
+    box(P.graphite,0,.337,0,.55,.014,.37);
+    for(const s of pair){
+      for(const t of pair)box(P.carbon,s*.261,.177,t*.169,.073,.28,.079,.014);
+      box(P.graphite,s*.18,.266,.206,.057,.116,.03,.008);
+      box(P.steel,s*.18,.264,.222,.04,.074,.014,.004);
+      box(P.orange,s*.18,.24,.231,.041,.016,.006);
+      box(P.carbon,s*.088,.192,.216,.032,.071,.053);
+      m.add(G3.cyl(.023,.023,.143,12),P.steel,s*.168,.354,-.146,0,0,up);
+      for(let i=0;i<3;i++)box(P.amber,s*(.139+i*.031),.13,.201,.018,.119,.018);
+      const x=s*.135;
+      box(P.dark,x,.35,-.022,.244,.026,.172,.008);
+      for(let i=-3;i<=3;i++)box(P.graphite,x+i*.03,.366,-.022,.022,.012,.143);
+      box(s>0?led:P.orange,x,.374,.023,.112,.005,.012);
+      for(let i=0;i<4;i++)box(i===0?P.orange:P.ivory,s*(.044+i*.048),.351,.129,.033,.021,.039);
+      m.add(G3.cyl(.024,.026,.035,14),P.dark,s*.235,.363,.129);
+      m.add(G3.cyl(.019,.019,.008,14),P.steel,s*.235,.382,.129);
+    }
+    box(P.dark,0,.169,.243,.2,.035,.035,.01);
+    m.add(G3.cyl(.031,.031,.044,12),P.steel,.3,.142,.078,0,0,up);
+    m.add(G3.tube([[.309,.142,.078],[.375,.127,.117],[.399,.045,.27],[.382,.015,.489],[.465,.052,.5],[.545,.107,.393]],.014,19,8),P.carbon);
+    rod(P.steel,[.528,.094,.415],[.544,.105,.392],.024);
+    // Front normal tilts up towards a standing EVA operator.
+    m.m.multiply(new THREE.Matrix4().makeTranslation(0,.354,-.146)).multiply(new THREE.Matrix4().makeRotationX(-.356));
+    box(P.amber,0,.19,0,.585,.381,.051,.018);
+    box(P.dark,0,.19,.026,.559,.356,.027,.013);
+    box(P.graphite,0,.188,.04,.529,.273,.004);
+    for(const s of pair){
+      box(P.carbon,s*.269,.191,-.016,.049,.395,.045,.009);
+      for(const t of pair)m.add(G3.cyl(.007,.007,.005,6),P.steel,s*.25,.19+t*.152,.04,-up);
+    }
+    rect(led,0,.038,.041,.066,.006);
+    const screen=m.m.clone();
+
+    // Three-point stand, optical targets and a 40 mm camera calibration
+    // checkerboard. The targets also read from above on the approach.
+    frame(1.178,0,.018,0,-.27);
+    for(let i=0;i<3;i++){
+      const a=TAU*i/3,x=.309*Math.sin(a),z=.309*Math.cos(a);
+      rod(P.graphite,[x,.026,z],[0,.49,0],.019);
+      rod(P.steel,[x*.76,.134,z*.76],[0,.212,0],.009);
+      m.add(G3.cyl(.041,.053,.033,10),P.dark,x,.015,z);
+      rod(P.orange,[x*.71,.16,z*.71],[x*.63,.198,z*.63],.022);
+    }
+    m.add(G3.cyl(.03,.023,.498,12),P.steel,0,.439,0);
+    for(const y of [.225,.47,.633])m.add(G3.cyl(.042,.042,.044,12),P.carbon,0,y,0);
+    box(P.amber,0,.675,0,.116,.084,.094,.014);
+    rod(P.steel,[0,.687,0],[0,.82,-.077],.024);
+    m.m.multiply(new THREE.Matrix4().makeTranslation(0,.831,-.034)).multiply(new THREE.Matrix4().makeRotationX(-.45));
+    box(P.graphite,0,0,0,.637,.393,.044,.012);
+    box(P.porcelain,0,0,.024,.612,.364,.009,.003);
+    for(let i=0;i<8;i++)for(let j=0;j<7;j++)if((i+j)%2===0)rect(black,(i-3.5)*.04,(j-3)*.04,.0295,.04,.04);
+    for(const s of pair){
+      box(P.orange,s*.308,0,.027,.016,.142,.012);
+      for(const t of pair){
+        const x=s*.226,y=t*.094;
+        m.add(new THREE.RingGeometry(.049,.057,28),black,x,y,.03);
+        for(const a of [0,TAU/2])m.add(new THREE.CircleGeometry(.043,8,a,TAU/4),black,x,y,.03);
+      }
+    }
+    rect(P.orange,-.231,.165,.03,.1,.017);
+    return {body:m.geo(),screen};
+  },
+  status(group,stage){
+    const lcd=group.getObjectByName('Kestrel LCD');
+    if(!lcd||lcd.userData.stage===stage)return;
+    const id=['ready','air','data','done'].indexOf(stage);
+    if(id<0)return;
+    const map=lcd.material.map,c=map.image.getContext('2d');
+    const ink=['#9ffad7','#ffba5c','#7cdeff','#b5f284'][id];
+    c.fillStyle='#081521';c.fillRect(0,0,512,256);
+    c.fillStyle='#224251';c.fillRect(18,60,476,2);c.fillRect(18,190,476,2);
+    c.font='bold 31px Arial';c.fillStyle='#ebeede';c.fillText('KESTREL',20,44);
+    c.font='bold 24px monospace';c.fillStyle='#8aaebd';c.fillText('FIELD  /  01',325,42,168);
+    c.lineWidth=5;
+    for(let i=0;i<4;i++){
+      c.strokeStyle=i<=id?ink:'#36515c';c.beginPath();c.arc(77,126,45,i*TAU/4+.09,(i+1)*TAU/4-.09);c.stroke();
+    }
+    c.fillStyle=ink;c.fillRect(51,124,52,4);c.fillRect(75,100,4,52);
+    c.font='bold 74px Arial';c.fillText(['READY','IN FLIGHT','DATA IN','MAPPED'][id],148,151,341);
+    c.font='bold 34px monospace';c.fillStyle='#e2edf0';c.fillText(FLIGHT_SIGNATURE,19,236);
+    for(let i=0;i<4;i++){c.fillStyle=i<=id?ink:'#36515c';c.fillRect(345+i*38,214,31,19)}
+    map.needsUpdate=true;lcd.userData.stage=stage;
+  }
+};
+
+/* Kestrel geology sorties. Regional context is based on orbital and rover
+   observations. The local traverse is a simulation, not a discovery claim.
+   Olympus landslide: https://science.nasa.gov/photojournal/pj-olympus-mons-12/
+   Melas: https://science.nasa.gov/photojournal/layers-and-a-dust-devil-in-melas-chasma/
+   Jezero: https://science.nasa.gov/blog/look-at-all-those-boulders/
+   Gale: https://science.nasa.gov/resource/view-into-john-klein-drill-hole-in-martian-mudstone/
+   Arcadia: https://hirise.lpl.arizona.edu/PSP_004097_2185
+   Boreum: https://science.nasa.gov/photojournal/scarp-within-chasma-boreale/ */
+const AerialSites=(()=>{
+  const missions={
+    olympus:{
+      title:['The broken ramp','断裂的坡道'],
+      brief:['A ramp below Olympus Mons could shorten the haul. Is it solid lava or a heap of fallen blocks?',
+        '奥林匹斯山脚有条运输近路。坡面是完整的熔岩，还是崩落的岩堆？'],
+      a:['Scarp overview','基崖全景'],b:['Ramp profile','坡道侧影'],
+      finding:['The stereo pair separates relief from shadow. A smooth outline can still hide loose blocks.',
+        '立体影像能分清起伏与阴影。轮廓平顺的坡面也可能堆着松散岩块。'],
+      ground:['Inspect the gaps. Can you trace one cooling crack across the rock surface?',
+        '检查块体间隙，看能否沿岩面追踪同一条冷却裂隙。'],
+      report:['Keep heavy loads off this shortcut. Vesicles suggest volcanic rock but cannot prove a solid foundation.',
+        '重载暂时绕行。气孔提示火山岩来源，无法证明地基连成一体。'],
+      mode:'stereo',high:14,low:7
+    },
+    melas:{
+      title:['The missing bed','消失的岩层'],
+      brief:['A dark fan interrupts a pale band in Melas Chasma. Did the bed end, or did a slide bury it?',
+        '梅拉斯峡谷的浅色岩带被暗色扇体截断。岩层到此终止，还是被滑坡掩埋？'],
+      a:['Canyon bench','峡谷台地'],b:['Fan margin','扇体边缘'],
+      finding:['Trace the band across the flight strip. A change in colour alone cannot locate a buried contact.',
+        '沿航带追踪浅色条带。仅凭颜色突变，还无法定位被掩埋的接触面。'],
+      ground:['Check whether broken fragments cover the bed or form a continuous layer.',
+        '检查碎块是覆盖在岩层上，还是本身构成连续的一层。'],
+      report:['Mark the gap as uncertain. Test both exposed ends before joining the beds on the canyon map.',
+        '将空白段标为待查。需比对两侧露头，才能在峡谷地质图上接合岩层。'],
+      mode:'strip',high:15,low:8
+    },
+    jezero:{
+      title:['How fast was the river?','古河流有多急？'],
+      brief:['Large stones lie on Jezero’s ancient river fan. Did a flood carry them or did they fall from a ledge?',
+        '杰泽罗古河扇上散布着大石块。它们由洪水搬运而来，还是从崖边滚落？'],
+      a:['Fan overview','古河扇全景'],b:['Gravel patch','砾石滩'],
+      finding:['From above, a cluster of large stones could be a channel deposit. Check their edges up close.',
+        '从空中看，大块砾石聚集可能是河道堆积的线索。需要近看棱角。'],
+      ground:['Compare rounding and grain sizes. Check whether the stones are embedded in finer sediment.',
+        '对比砾石圆度和粒径，看它们是否嵌在细粒沉积物中。'],
+      report:['A strong current could move coarse gravel. Size alone cannot recover the speed of a single flood.',
+        '强水流能搬运粗砾。仅凭粒径，无法反推某次洪水的确切流速。'],
+      mode:'photo',high:11,low:4
+    },
+    gale:{
+      title:['Water after the lake','湖泊消失之后'],
+      brief:['At Gale, a pale line could be a lake bed or a fracture filled much later. Which came first?',
+        '盖尔陨坑的一道浅色线，可能是湖相纹层，也可能是后期充填的裂缝。它和围岩谁更早？'],
+      a:['Mudstone terrace','泥岩台地'],b:['Pale trace','浅色线迹'],
+      finding:['A narrow bright trace may be mineral fill. Its path across the beds matters more than its colour.',
+        '细亮线可能是矿物充填。比起颜色，它和层理的交切关系更关键。'],
+      ground:['Look for a vein cutting across several beds. Follow it past the first intersection.',
+        '寻找横切多层岩石的细脉，越过第一处交点继续追踪。'],
+      report:['A crosscutting vein is younger than the beds it cuts. Chemistry must confirm any sulfate.',
+        '切过岩层的脉体形成得更晚。是否含硫酸盐，仍需化学分析。'],
+      mode:'photo',high:10,low:5
+    },
+    erebus:{
+      title:['Ice beneath the cracks?','裂隙下有冰吗？'],
+      brief:['The water team wants to drill near Erebus Montes. Could a faint network of troughs betray buried ice?',
+        '制水组想在厄瑞玻斯山麓钻探。若隐若现的网状浅槽，是地下冰的线索吗？'],
+      a:['Mantle overview','覆盖层全景'],b:['Trough junction','浅槽交点'],
+      finding:['Parallax tests whether the lines are shallow troughs. Closed polygons can form as frozen ground contracts.',
+        '利用视差检查线迹是否下凹。冻土收缩可能形成闭合多边形。'],
+      ground:['Trace the junction on foot. Check whether the cracks close into cells or drain downslope.',
+        '步行沿交点追踪，检查裂隙是围成网格，还是顺坡延伸。'],
+      report:['Keep the site on the drill list. The pattern cannot tell us the ice depth or how much water is recoverable.',
+        '保留候选钻位。地表纹理无法给出埋冰深度和可采水量。'],
+      mode:'stereo',high:12,low:6
+    },
+    boreum:{
+      title:['A year in the ice?','冰里的一年？'],
+      brief:['Dark streaks cross the north polar ice. Are we looking at buried climate records or loose dust?',
+        '暗纹横过北极冰面。它们是封存的气候记录，还是风吹来的浮尘？'],
+      a:['Polar overview','极地全景'],b:['Ice band','冰尘条带'],
+      finding:['The strip traces changes in brightness. Windblown dust can mimic a layer seen from above.',
+        '航带记录了明暗变化。风积尘从上方看也可能像一层沉积。'],
+      ground:['Inspect the band edge from firm ground. Does the dark material sit on top or continue into the ice?',
+        '站在稳固地面检查条带边缘。暗色物质在表面，还是延伸进冰里？'],
+      report:['Record the boundary. Dust and ice build up at variable rates, so one band need not equal one year.',
+        '记录边界，暂不定年。冰尘堆积速率会变化，不能把一条纹层当作一年。'],
+      mode:'strip',high:13,low:7
+    },
+    custom:{
+      title:['A change of ground','地表突变'],
+      brief:['A route crosses two different surfaces. Is the contrast due to a slope or a change in grain size?',
+        '路线横跨两种地表。明暗差异来自坡度，还是颗粒大小变化？'],
+      a:['Route overview','路线全景'],b:['Surface detail','地表细节'],
+      finding:['Illumination can hide a change in surface texture. Check the transition on foot.',
+        '光照可能掩盖地表纹理的变化。步行前往交界处检查。'],
+      ground:['Compare the grain sizes and check for loose dust over rock.','比较粒径，检查岩面是否覆有松尘。'],
+      report:['Log this as a surface observation. A deeper sample is needed to test the ground below.',
+        '已记录地表观测。需要更深的样品才能判断下伏地层。'],
+      mode:'photo',high:10,low:5
+    }
+  };
+  // Initial bearing (east of north), two ranges, angular offset. Prefer the
+  // regional vista but let actual terrain and obstructions choose the route.
+  const views={olympus:[105,88,51,-24],melas:[187,96,52,14],jezero:[277,73,49,-28],
+    gale:[164,77,44,21],erebus:[314,83,53,25],boreum:[50,98,56,-12],custom:[70,76,46,25]};
+  const get=key=>Object.hasOwn(missions,key)?missions[key]:missions.custom;
+  const valid=p=>Number.isFinite(p?.x)&&Number.isFinite(p?.z);
+  function plan(st,home,blocks=[]){
+    if(!valid(home))return null;
+    const T=GAME.ter,key=T.key||S.site,mode=get(key).mode;
+    const [heading,range,near,turn]=Object.hasOwn(views,key)?views[key]:views.custom;
+    const rad=Math.PI/180,obstacles=[];
+    for(const q of blocks){
+      if(!valid(q)||!(q.r>0))continue;
+      const atPad=Math.hypot(q.x-home.x,q.z-home.z)-q.r;
+      if(atPad<0)return null;
+      if(atPad<116)obstacles.push({x:q.x,z:q.z,r:q.r,slack:Math.min(1.6,atPad*.96)});
+    }
+    // Test the full segment including its end caps. A pad close to a parked
+    // rover may depart away from it, never towards it through its clearance.
+    function clear(p,q){
+      const x=q.x-p.x,z=q.z-p.z,sq=x*x+z*z;
+      for(const o of obstacles){
+        const dx=o.x-p.x,dz=o.z-p.z;
+        const t=sq?Math.max(0,Math.min(1,(x*dx+z*dz)/sq)):0;
+        const r=o.r+(p===home||q===home?o.slack:1.6);
+        if((dx-t*x)**2+(dz-t*z)**2<r*r)return false;
+      }
+      return true;
+    }
+    const polar=(d,deg)=>({x:home.x+d*Math.sin(deg*rad),z:home.z-d*Math.cos(deg*rad)});
+    const elevation=p=>T.h(p.x,p.z);
+    // The terrain library writes sand, clast and exposed bed fractions with
+    // each height query. These are placement cues, never a mineral assay.
+    function material(p){
+      const h=elevation(p),v=T.T?.out;
+      return {h,sand:v?.[1]||0,stone:v?.[2]||0,bed:v?.[3]||0};
+    }
+    function interest(a,b,g){
+      const top=material(a),base=material(b),foot=material(g);
+      const slope=Math.min(1,Math.abs(top.h-base.h)/3);
+      const cover=Math.abs(top.sand-base.sand),bed=foot.bed+base.bed;
+      const rocky=foot.stone+base.stone;
+      switch(key){
+        case 'olympus':return slope+.43*rocky+.23*bed;
+        case 'melas':return .5*slope+cover+.53*Math.abs(top.bed-base.bed);
+        case 'jezero':return .75*rocky+.31*cover-.27*foot.sand;
+        case 'gale':return .81*bed+.31*slope;
+        case 'erebus':return .64*(1-slope)+.45*(1-foot.sand)-.1*rocky;
+        case 'boreum':return .69*slope+.82*cover;
+        default:return .5*slope+cover+.44*Math.abs(top.stone-base.stone);
+      }
+    }
+    // Verify an EVA corridor to the photographed patch. Use actual collision
+    // proxies on scratch points, never move the player or an existing object.
+    function walk(g,limit){
+      const dx=g.x-home.x,dz=g.z-home.z,d=Math.hypot(dx,dz);
+      const n=Math.ceil(d/1.35),step=d/n,px=.75*dz/d,pz=-.75*dx/d;
+      let prev=elevation(home);
+      for(let i=1;i<=n;i++){
+        const x=home.x+dx*i/n,z=home.z+dz*i/n,h=T.h(x,z);
+        if(!(Math.abs(h-prev)<=limit*step))return false;
+        const cross=T.h(x+px,z+pz)-T.h(x-px,z-pz);
+        if(!(Math.abs(cross)<=limit*1.5))return false;
+        if(st?.solid?.({x,z},.51))return false;
+        if(GAME.rocks?.collide?.({x,z},i===n?.76:.41,.32))return false;
+        prev=h;
+      }
+      return true;
+    }
+    // Only evaluated on dispatch. A broad triangular search is followed by
+    // compact then radial routes for narrow openings at built-up bases.
+    for(let pass=0;pass<3;pass++){
+      const count=[32,48,120][pass],ranked=[];
+      for(let i=0;i<count;i++){
+        const side=(i%2?1:-1),offset=side*Math.ceil(i/2)*360/count;
+        const angle=heading+offset,twist=pass===0?turn:pass===1?side*9:0;
+        const a=polar(pass===0?range:pass===1?66:59,angle);
+        const b=polar(pass===0?near:pass===1?45:38,angle+twist);
+        if(!clear(home,a)||!clear(a,b)||!clear(home,b))continue;
+        if(valid(st?.pos)&&Math.hypot(st.pos.x-home.x,st.pos.z-home.z)<10&&
+           Math.hypot(b.x-st.pos.x,b.z-st.pos.z)<35)continue;
+        const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),x=dx/d,z=dz/d;
+        const ground={x:b.x+2.4*x,z:b.z+2.4*z};
+        if(!clear(home,ground)||!clear(b,ground))continue;
+        if(mode==='stereo'){
+          const l={x:b.x+3.5*z,z:b.z-3.5*x},r={x:b.x-3.5*z,z:b.z+3.5*x};
+          if(!clear(a,l)||!clear(a,r)||!clear(l,r)||!clear(l,home)||!clear(r,home))continue;
+        }
+        const value=interest(a,b,ground)-.0045*Math.abs(offset);
+        if(Number.isFinite(value))ranked.push({a,b,ground,value});
+      }
+      ranked.sort((a,b)=>b.value-a.value);
+      for(const {a,b,ground} of ranked){
+        if(!walk(ground,pass===0?.29:pass===1?.37:.45))continue;
+        return {a,b,ground,az:Math.atan2(a.x-home.x,home.z-a.z)};
+      }
+    }
+    // Enclosed pad, missing heights or cliff. Never synthesize a route
+    // through a building just to produce an objective.
+    return null;
+  }
+  return {get,plan};
+})();
+
+/* Kestrel / route card and optical payload. Terrain shading is generated
+   on opening the map from the same surface that the aircraft follows. */
+const AirDesk={
+ style(){
+  if($('#kestrelCSS'))return;
+  const s=document.createElement('style');s.id='kestrelCSS';
+  s.textContent=`
+   #layer .full.panel.kestrelDesk{color:#f6f2e9;inset:50% auto auto 50%!important;transform:translate(-50%,-50%);width:min(1020px,94vw);height:auto;max-height:92vh;display:block;background:#101d23fa!important;border:1px solid #79989f66;padding:0;overflow-y:auto;border-radius:8px;box-shadow:0 25px 95px #0009}
+   .kestrelDesk .kdtop,.kestrelDesk .kdbot{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 26px;border-color:#91a5a836;font:600 13px/1.5 var(--mono);color:#b4c9cc;letter-spacing:.04em}
+   .kdtop{border-bottom:1px solid}.kdbot{border-top:1px solid}
+   .kestrelDesk .kdmain{display:grid;grid-template-columns:1fr 1fr}
+   .kestrelDesk .kdcopy{padding:clamp(21px,2.3vw,39px);min-width:0}
+   .kestrelDesk .kdmap{padding:24px;background:#0b171b;display:flex;flex-direction:column;justify-content:center;min-width:0}
+   .kdshots{display:flex;gap:5px;margin-top:9px}.kdshots img{display:block;width:0;flex:1;object-fit:cover;aspect-ratio:16/9;border-radius:2px;min-width:0}.kestrelDesk .kdcheck{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.kdcheck button{font:500 13px/1.4 var(--sans);text-align:left;padding:8px 12px}.kdcheck button:hover{border-color:#8be3db}
+   .kdmap canvas{width:100%;height:auto;display:block;border:1px solid #4b62674a}
+   .kestrelDesk b,.kestrelDesk .kdactive{color:#ffd194}
+   .kestrelDesk small,.kdmap span{display:block;color:#9fb6bd;font:12px/1.55 var(--mono);margin:12px 0 0}
+   .kestrelDesk .kdcopy>b{font:600 13px var(--mono);letter-spacing:.1em}
+   .kestrelDesk h2{font:600 clamp(25px,2.3vw,38px)/1.1 var(--sans);letter-spacing:-.028em;margin:12px 0 16px;color:#fffaf0}
+   .kestrelDesk p{font:16px/1.55 var(--sans);margin:0 0 16px;color:#d3e2e6}
+   .kestrelDesk .kdrow{display:flex;align-items:center;gap:12px;border-top:1px solid #40606c70;padding:11px 0;font:14px var(--mono)}
+   .kdrow span{flex:1}.kdrow i{min-width:22px;color:#8be3db;font-style:normal}
+   .kestrelDesk button,.kestrelDesk button:hover{border:1px solid #86a7ad66;color:#ecf7f7;border-radius:5px;font:600 14px var(--sans);padding:10px 16px;background:#142a33;cursor:pointer}
+   .kestrelDesk button.kdgo{color:#102326;background:#ace6d2;padding:14px 24px;white-space:nowrap}
+   .kestrelDesk button:hover{filter:brightness(1.18)}
+   .vistaFrame.ksFlight #kcard{position:absolute;top:16%;left:3%;max-width:min(320px,37vw);padding:17px 18px;background:linear-gradient(100deg,#08151ce8,#08151cc7);border-left:2px solid #f6ad68;pointer-events:none;font:14px/1.6 var(--mono);border-radius:0 6px 6px 0;color:#ecf6f8}
+   #kcard .khed{color:#ffce94;font-size:12px;letter-spacing:.09em}
+   #kcard strong{display:block;font:600 19px/1.2 var(--sans);margin:6px 0 12px}
+   #kcard #kmsg{color:#a9ebd4;font-weight:bold;line-height:1.4}
+   #kcard .kmeter{height:3px;background:#536267;margin:10px 0}#kbar{display:block;height:100%;background:#a9ebd4}
+   .vistaFrame.ksFlight .krec{border-color:#ffc378;color:#ffcd91}
+   .vistaFrame.ksFlight .krec:enabled{background:#b7efd4;color:#101d23}
+   .ksFlight #ktr{font:14px var(--mono);color:white}
+   .ksFlight .ret:before{opacity:.42}
+   .ksFlight #kRing{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:75px;height:75px;border:1px solid #fffe;border-radius:50%;box-shadow:0 0 2px #0009}
+   body.cinema #kestrelPin,body.fp #kestrelPin{display:none}
+   @media(max-width:780px),(max-height:560px){.kestrelDesk .kdmain{grid-template-columns:1fr}.kestrelDesk .kdmap{padding:10px 16px}.kdmap canvas{max-height:27vh;object-fit:contain}.kestrelDesk .kdtop,.kestrelDesk .kdbot{padding:12px}.kestrelDesk .kdbot{position:sticky;bottom:0;background:#0a1821;flex-wrap:wrap;gap:7px}.ksFlight #kcard{top:23%!important;padding:9px!important;font-size:12px!important}.ksFlight footer span{display:none}.ksFlight header,.ksFlight footer{padding:6px 2%;gap:4px}.ksFlight button{font-size:12px;padding:8px}.ksFlight #ktr{font-size:12px}}
+   @media(max-width:550px){.vistaFrame.ksFlight #kcard{max-width:74vw}.kestrelDesk .kdtop span{display:none}}
+  `;document.head.append(s);
+ },
+ open(st){
+   this.style();
+   const d=S.w.aerial,m=AerialSites.get(d.site),t=Aerial.text,l=Frontier.l,points=Aerial.nodes(d);
+   const done=d.phase==='done',land=d.phase==='ground',at=land&&Aerial.dist(st.pos,d.plan.ground)<=3.5;
+   const mode={stereo:l('STEREO PAIR','双视角立体测绘'),strip:l('IMAGE STRIP','连续航带'),photo:l('LOW PASS','低空定点')}[m.mode];
+   const op=done||land&&!at?'close':at?'verify':'launch';
+   const task=done?l('Close report','关闭报告'):land?at?l('Verify on site','现场核验'):l('Follow marker','前往线索点'):l('Start flight','开始飞行');
+   const step=done?l('04  /  Field report','04  /  科考报告'):land?l('03  /  Ground check','03  /  地面核验'):l('01  /  Flight plan','01  /  飞行计划');
+   const clip=points.map((p,i)=>'<div class="kdrow"><i>'+p.code+'</i><span>'+t(i?m.b:m.a)+'</span><b>'+(d.frames[i]?'✓ '+d.frames[i].height:p.alt)+' m</b></div>').join('');
+   const brief=done?t(m.report):land?t(m.finding):t(m.brief);
+   const hint=done?l('Field slope','现场坡度')+' '+d.slope+'°　/　+'+d.reward+' '+l('science','科研点'):land?t(m.ground):l('G guides you to each point. Hold steady for 1.25 s at the target height, then press R. Press H after the last frame.','按 G 辅飞到每个观测点。在目标高度稳定 1.25 秒后按 R 采集。最后按 H 返航。');
+   const bill=done?'SOL '+d.sol+'　/　'+d.frames.length+' '+l('observations','组观测'):land?Math.ceil(Aerial.dist(st.pos,d.plan.ground))+' m　/　'+l('On foot · within 3.5 m press 9','步行至 3.5 米内按 9'):l('3% suit power per takeoff · 125 s nominal','每次起飞消耗 3% 服电 · 标称续航 125 秒');
+   const f=UI.full('','kestrelDesk');f.dataset.noL10n='';st.pk='Digit9';UI.stopQ();UI.clearCard();
+   f.innerHTML='<div class="kdtop"><b>KESTREL　/　'+d.site.toUpperCase()+'</b><span>'+mode+'</span><button data-kop="close">Esc　×</button></div>'+
+    '<div class="kdmain"><div class="kdcopy"><b>'+step+'</b><h2>'+t(m.title)+'</h2><p>'+brief+'</p>'+clip+'<small>'+hint+'</small></div>'+
+    '<div class="kdmap"><canvas width="760" height="520"></canvas><span>'+l('DEM · Local relief　/　Cyan line · flight　/　Amber · EVA','DEM · 局部地形　/　青色 · 航线　/　琥珀色 · 步行')+'</span></div></div>'+
+    '<div class="kdbot"><div>'+bill+'</div><button class="kdgo" data-kop="'+op+'">'+task+'　↗</button></div>';
+   this.map(f.querySelector('canvas'),d,st);
+   const strip=document.createElement('div');strip.className='kdshots';
+   for(const shot of d.frames){
+     if(!shot.photo?.startsWith('data:image/jpeg;base64,'))continue;
+     const im=document.createElement('img');im.alt=shot.code+' · '+shot.height+' m';im.src=shot.photo;strip.append(im);
+   }
+   if(strip.childElementCount)f.querySelector('.kdmap').append(strip);
+   if(done)this.review(f,d);
+   f.onclick=e=>{
+     if(UI.F!==f)return;
+     const k=e.target.closest('[data-kop]')?.dataset.kop;
+     if(k==='launch')return Aerial.launch(st);
+     if(k==='verify')return Aerial.verify(st);
+     if(k==='route'){
+       const p=Aerial.next(st);if(!p)return;
+       st.wp=[p.x,p.z];d.next={x:p.x,z:p.z};UI.closeFull();st.pk=null;
+       UI.toast(l('Next field site marked · M for map','已标出后续目标 · 按 M 查看地图'));return;
+     }
+     if(k==='yes'||k==='no'){
+       if(d.phase!=='done'||d.choice)return;
+       d.choice=k;
+       if(k==='yes'){S.w.sci+=3;d.reward+=3;MarsSound.cue('ok');}else MarsSound.cue('radio');
+       save('mars');this.open(st);return;
+     }
+     if(k==='close'){
+       if(d.phase==='ground'&&e.target.closest('.kdgo')){
+         const g=d.plan.ground;st.yaw2=Math.atan2(g.x-st.pos.x,g.z-st.pos.z);st.pt2=-.13;st.cs=null;GAME.snap=2;
+       }
+       UI.closeFull();st.pk=null;
+     }
+   };
+ },
+ review(f,d){
+   const l=Frontier.l;
+   const tests={
+     jezero:['Check the surrounding grains','对照周围沉积颗粒','Compute flow from one cobble','用一颗卵石确定流速'],
+     melas:['Correlate both exposed ends','对比两端露头','Join the beds across the gap','直接接合空缺处的岩层'],
+     olympus:['Send a walker before a heavy rover','先徒步排查松动块体','Clear the heavy rover now','立即放行重载火星车'],
+     boreum:['Compare ice and dust profiles','比对冰尘剖面','Count each band as one year','把每层都记为一年'],
+     gale:['Test vein chemistry','分析脉体的化学组成','Identify minerals by colour alone','只凭颜色确定矿物'],
+     erebus:['Request a subsurface sounding','申请地下探测','Publish an ice depth from cracks','从裂隙直接给出冰深']
+   };
+   const [a,b,c,e]=tests[d.site]||['Collect more evidence','补充现场证据','Declare proven ice','直接判定有冰'];
+   const yes='<button data-kop="yes">'+l(a,b)+'</button>',no='<button data-kop="no">'+l(c,e)+'</button>';
+   const order=Math.round(Math.abs(d.home.x+d.home.z))%2?yes+no:no+yes;
+   const title=d.choice?d.choice==='yes'?l('Crew accepts your plan · +3 science','乘组采纳方案 · 科研点 +3'):l('Evidence is insufficient. The team will check again.','证据还不充分，乘组会继续复查。'):l('Your recommendation for the next crew?','建议下一批乘组如何行动？');
+   f.querySelector('.kdcopy').insertAdjacentHTML('beforeend','<small>'+title+'</small><div class="kdcheck">'+(d.choice?'<button data-kop="route">'+l('Mark next field site →','标记后续目标 →')+'</button>':order)+'</div>');
+ },
+ map(canvas,d,st){
+   const q=canvas.getContext('2d'),p=d.plan,pts=[d.home,...Aerial.nodes(d),p.ground];
+   const xs=pts.map(a=>a.x),zs=pts.map(a=>a.z),mx=(Math.min(...xs)+Math.max(...xs))/2,mz=(Math.min(...zs)+Math.max(...zs))/2;
+   const scale=Math.min(600/Math.max(20,Math.max(...xs)-Math.min(...xs)),335/Math.max(24,Math.max(...zs)-Math.min(...zs)));
+   const xy=a=>[380+(a.x-mx)*scale,260+(a.z-mz)*scale];
+   const a=document.createElement('canvas');a.width=152;a.height=104;
+   const c=a.getContext('2d'),im=c.createImageData(152,104),base=GAME.ter.h(mx,mz);
+   let H=new Float32Array(152*104);
+   for(let i=0;i<H.length;i++)H[i]=GAME.ter.h(mx+(i%152-76)*5/scale,mz+((i/152|0)-52)*5/scale)-base;
+   for(let i=0;i<H.length;i++){
+     const side=H[i-1]??H[i],up=H[i-152]??H[i],e=H[i];
+     const band=Math.floor(e*1.7)!==Math.floor(side*1.7)||Math.floor(e*1.7)!==Math.floor(up*1.7);
+     const v=clamp(47+13*Math.tanh(e*.45)+(up+side-2*e)*scale*28+(band?14:0),18,118);
+     im.data.set([v*.89,v*1.09+5,v*1.13+8,255],4*i);
+   }
+   c.putImageData(im,0,0);q.drawImage(a,0,0,760,520);
+   q.lineWidth=1;q.strokeStyle='#a8d4e325';
+   for(let x=0;x<760;x+=76)q.strokeRect(x,0,76,520);
+   for(let z=0;z<520;z+=65)q.strokeRect(0,z,760,65);
+   function line(list,color,dash){
+     q.strokeStyle=color;q.lineWidth=3;q.beginPath();q.setLineDash(dash);
+     list.forEach((a,i)=>q[i?'lineTo':'moveTo'](...xy(a)));q.stroke();q.setLineDash([]);
+   }
+   const mint='#affee3',amber='#ffc275';
+   line([d.home,...pts.slice(1,-1)],mint,[]);
+   line([pts.at(-2),d.home],'#bcefe9aa',[5,7]);
+   const ground=['ground','done'].includes(d.phase);
+   if(ground)line([d.home,p.ground],amber,[11,9]);
+   q.font='600 19px monospace';q.textBaseline='middle';
+   for(const [a,label,col] of [[d.home,'H',mint],[p.a,'A',mint],[p.b,'B',mint],...(ground?[[p.ground,'EVA',amber]]:[])]){
+     const [x,z]=xy(a);
+     q.fillStyle='#0d1d27';q.beginPath();q.arc(x,z,11,0,TAU);q.fill();
+     q.strokeStyle=col;q.lineWidth=3;q.stroke();q.fillStyle=col;
+     q.fillText(label,x+(label==='EVA'?18:label==='B'?-28:label==='A'?16:-6),z+(label==='EVA'?14:label==='A'?18:-21));
+   }
+   const [x,z]=xy(st.pos);q.fillStyle='white';q.beginPath();q.arc(x,z,5.5,0,TAU);q.fill();
+   q.fillText('↑ N',29,31);q.fillText('10 m',28,470);q.fillRect(28,490,scale*10,3);
+   q.textAlign='right';q.fillText('ANDYWANG+OP5.6',735,485);
+ },
+ overlay(st){
+   const v=st.scout,f=v.f,l=Frontier.l;
+   f.classList.add('ksFlight');f.querySelector('aside').remove();
+   f.querySelector('.ret').insertAdjacentHTML('beforeend','<div id="kRing"></div>');
+   f.querySelector('header strong').textContent='KESTREL　/　02';
+   f.querySelector('header').insertAdjacentHTML('afterend','<div id="kcard"><div class="khed" id="kseq"></div><strong id="kname"></strong><div id="khd"></div><div id="kstat"></div><div class="kmeter"><i id="kbar"></i></div><div id="kmsg"></div></div>');
+   f.querySelector('[data-air="next"]').remove();
+   f.querySelector('footer span').innerHTML=l('Space / Shift · altitude　 W S · thrust　 A D · yaw　 Q E · strafe','空格 / Shift 升降　W S 进退　A D 转向　Q E 侧移')+'<br>'+l('G for each point · R to log · H to land · Esc aborts','每个航点按 G 辅飞 · R 采集 · H 降落 · Esc 中断');
+   f.querySelector('[data-air="home"]').insertAdjacentHTML('beforebegin','<button disabled data-air="record" class="krec">'+l('R · Record','R · 采集')+'</button>');
+ },
+ inFlight(v,vel,home,dist){
+   const d=S.w.aerial,l=Frontier.l,m=AerialSites.get(d.site),go=d.phase==='return',f=v.f;
+   $('#kseq').textContent=(go?'RTB':v.goal.code)+'   /   '+d.index+' '+l('OF','／')+' '+v.nodes.length;
+   $('#kname').textContent=home||go?l('Return to dock','返回停机坪'):Aerial.text(d.index?m.b:m.a);
+   $('#kbar').style.width=(go?100:80*v.hold)+'%';
+   $('#kRing').style.borderColor=v.ready?'#80ffb9':'#ffffffb3';
+   $('#kmsg').textContent=home?(v.low?l('Reserve power · returning','低电返航'):l('Auto landing · keep clear','自动回收中')):go?l('H · Land to recover data','按 H 返航，回收数据'):v.ready?l('R · Record now','按 R 记录观测'):l('Target ','目标 ')+v.goal.alt+' m AGL　'+(dist>2.15?l('G · approach','G 辅飞'):l('Hold steady','保持悬停'));
+   f.querySelector('[data-air="record"]').disabled=!v.ready||home;
+   f.querySelector('[data-air="assist"]').disabled=go||v.low;
+ }
+};
+
+/* Kestrel is a fictional field surveyor. Dimensions are metres, with -Z forward
+   and the resting feet at y = 0. The two counter-rotating composite rotors take
+   their tip speed from JPL's 1.2 m, ~2400 rpm demonstrator, scaled to 1.44 m.
+   https://www.jpl.nasa.gov/news/press_kits/ingenuity/landing/quick_facts/ */
+const KestrelArt={
+  views:new WeakMap(),
+  radius:.72,
+  rpm:2000,
+  // Lay out the two sides of a tapered, twisted and swept blade. Individual
+  // spanwise sections carry the safety markings through the leading edge.
+  airfoil(a,b){
+    const path=[[-.50,0],[-.45,.056],[-.22,.096],[.12,.073],[.50,.006],[.50,-.012],[.03,-.034],[-.36,-.043]],
+      count=path.length,n=Math.max(1,Math.ceil((b-a)*18)),p=[],ix=[];
+    for(let i=0;i<=n;i++){
+      const x=lerp(a,b,i/n),u=x/this.radius;
+      const w=.092*(.29+.71*sstep(.062,.204,x))*(1.-.48*sstep(.43,.725,x));
+      const pitch=DEG*(7+15*(1.-u)*(1.-u)),c=Math.cos(pitch),s=Math.sin(pitch);
+      for(let j=0;j<count;j++){
+        const [z,y]=path[j];
+        p.push(x,(c*y-s*z)*w+.013*u*u,(s*y+c*z)*w+.038*u*u*u);
+        if(i<n){
+          const j0=i*count+j,j1=i*count+(j+1)%count;
+          ix.push(j0,j1,j0+count,j1,j1+count,j0+count);
+        }
+      }
+    }
+    if(a<.05||b===this.radius){
+      const tip=a<.05?0:n*count;
+      for(let i=1;i<count-1;i++){
+        if(tip)ix.push(tip,tip+i,tip+i+1);else ix.push(tip,tip+i+1,tip+i);
+      }
+    }
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();
+    return g;
+  },
+  blanket(w,h,seed){
+    // Facets are physical, so foil glints follow the sun and viewing angle.
+    const g=new THREE.PlaneGeometry(w,h,7,6),p=g.attributes.position,r=new RNG(seed);
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),y=p.getY(i);
+      if(Math.abs(x)>=w*.499||Math.abs(y)>=h*.499)continue;
+      p.setXYZ(i,x+r.r(-.005,.005),y+r.r(-.006,.006),r.r(-.001,.006));
+    }
+    const faceted=g.toNonIndexed();faceted.computeVertexNormals();return faceted;
+  },
+  build(){
+    const hull=new Mesher(),gear=new Mesher(),eye=new Mesher(),rotor=new Mesher();
+    const pi=Math.PI,Q=pi/2;
+    const ink={c:0x131a21,r:.46,m:.24},rail={c:0x373f46,r:.32,m:.72},
+      carbon={c:0x1d242c,m:.38,r:.45,id:8},ivory={c:0xf1e8d9,m:.28,r:.39,id:9},
+      steel={c:0xd2d9de,m:.84,r:.29},copper={c:0xcf7232,m:.62,r:.38},
+      foil={c:0xe5ad4b,m:.79,r:.38,id:3},orange={c:0xf26021,r:.40},
+      glass={c:0x204877,m:.66,r:.080},lens={c:0x0c1d32,m:.37,r:.075},
+      green={c:0x69dcc8,e:1.4},amber={c:0xe56724,e:.84};
+    const unit=new THREE.BoxGeometry();
+    const box=(m,o,x,y,z,w,h,d,b=0,rx=0,ry=0,rz=0)=>{
+      if(b)m.add(G3.box(w,h,d,b),o,x,y,z,rx,ry,rz);
+      else m.add(unit,o,x,y,z,rx,ry,rz,[w,h,d]);
+    };
+    const fast=(...args)=>box(hull,...args);
+    const rod=(m,o,a,b,r,n=6)=>m.add(G3.rod(a,b,r,n),o);
+    const ring=(m,o,y,rt,rb,h,n=14)=>m.add(G3.cyl(rt,rb,h,n),o,0,y,0);
+    const bolt=(m,o,x,y,z,r=.004)=>m.add(G3.cyl(r,r,.004,6),o,x,y,z,Q);
+    // Titanium corner spines protect the four separately wrapped heater
+    // cassettes. The aft heat exchanger is visible from the chase camera.
+    fast(ink,0,.352,0,.329,.245,.275,.025);
+    for(let i=0;i<4;i++){
+      const a=Q*i,side=i%2,w=side?.228:.287,r=side?.165:.139;
+      hull.add(this.blanket(w,.203,1917+i),foil,Math.sin(a)*r,.35,Math.cos(a)*r,0,a);
+    }
+    for(const s of [-1,1]){
+      fast(rail,.169*s,.36,0,.013,.207,.019,.003);
+      fast(orange,.177*s,.379,0,.006,.041,.020);
+      fast(rail,.17*s,.398,.065,.012,.085,.09,.004);
+      for(let j=0;j<5;j++)fast(steel,.177*s,.37+.013*j,.067,.004,.004,.071);
+      for(const b of [-1,1]){
+        fast(steel,s*.148,.355,b*.119,.043,.213,.024,.005,0,s*b*.78);
+        fast(ink,s*.148,.377,b*.119,.047,.028,.027,.004,0,s*b*.78);
+        fast(copper,s*.14,.418,b*.129,.012,.088,.013);
+        bolt(hull,rail,s*.149,.46,b*.147);
+      }
+      hull.add(G3.tube([[.109*s,.27,.14],[.115*s,.305,.157],[.12*s,.386,.157],[.095*s,.416,.157],[.067*s,.426,.14]],.0046,10,5),s>0?orange:ink);
+    }
+    fast(rail,0,.245,0,.35,.03,.297,.011);
+    fast(ivory,0,.466,0,.348,.044,.292,.012);
+    fast(ink,0,.491,0,.305,.014,.248,.006);
+    fast(rail,0,.504,0,.23,.014,.167,.006);
+    fast(ink,0,.337,.153,.155,.126,.023,.008);
+    fast(rail,0,.338,.165,.14,.109,.01,.004);
+    for(let j=0;j<7;j++)fast(steel,0,.298+.013*j,.175,.13,.004,.011,0,.22);
+    for(const s of [-1,1]){
+      fast(ivory,s*.079,.339,.168,.012,.127,.012,.002);
+      for(const y of [.293,.389])bolt(hull,rail,s*.079,y,.176);
+      fast(ink,s*.113,.466,.148,.071,.028,.013,.004);
+      fast(s>0?green:amber,s*.113,.467,.156,.047,.011,.005);
+    }
+    // A simple three-bar registration graphic stays legible from behind.
+    for(let j=-1;j<=1;j++)fast(j<0?orange:rail,.016*j,.465,.147,.01,.027,.003,0,0,-.32);
+    fast(ink,0,.415,-.148,.342,.086,.037,.009);
+    // Optical bench and nodding stereo cage. Lens faces point down -Z.
+    for(const s of [-1,1]){
+      fast(steel,s*.167,.423,-.182,.016,.064,.081,.007);
+      hull.add(G3.cyl(.022,.022,.021,12),rail,s*.171,.421,-.197,0,0,Q);
+      box(eye,ivory,s*.105,0,0,.091,.099,.086,.012);
+      for(const y of [-.034,.034])bolt(eye,rail,s*.139,y,-.043,.0038);
+      for(const [z,r,w,o] of [[-.042,.040,.018,rail],[-.052,.036,.013,steel],
+        [-.062,.032,.014,ink],[-.069,.026,.003,glass],[-.071,.014,.002,lens]]){
+        eye.add(G3.cyl(r,r,w,18),o,s*.105,0,z,Q);
+      }
+      eye.add(G3.tor(.035,.0019,4,16),copper,s*.105,0,-.059);
+      bolt(eye,green,s*.105-.011,.015,-.071,.003);
+    }
+    box(eye,rail,0,0,0,.32,.062,.059,.011);
+    box(eye,ink,0,0,-.03,.108,.068,.037,.007);
+    for(const s of [-1,1]){
+      eye.add(G3.cyl(.021,.021,.012,12),steel,.027*s,0,-.052,Q);
+      eye.add(G3.cyl(.017,.017,.006,12),s>0?lens:glass,.027*s,0,-.061,Q);
+    }
+    // Down-looking navigation lens and separate altimeter apertures.
+    ring(hull,ink,.222,.067,.052,.026);
+    ring(hull,steel,.205,.046,.04,.015);
+    ring(hull,lens,.195,.033,.033,.009);
+    for(const s of [-1,1]){
+      fast(ivory,.101*s,.22,0,.055,.025,.076,.005);
+      hull.add(G3.cyl(.017,.017,.008,10),lens,.101*s,.205,-.01);
+    }
+    // Triangulated split carbon legs with titanium sockets and compliant
+    // curved toes. One gear transform handles the short elastic stroke.
+    for(const s of [-1,1])for(const b of [-1,1]){
+      const hip=[s*.155,.319,b*.111],knee=[s*.241,.191,b*.235],ankle=[s*.326,.049,b*.335];
+      gear.add(G3.sph(.023,10,6),rail,...hip);
+      rod(gear,carbon,hip,ankle,.0108,8);
+      rod(gear,rail,[s*.106,.244,b*.115],knee,.0062);
+      rod(gear,steel,[s*.142,.313,b*.058],knee,.0049);
+      const sleeve=(f,g,r,o)=>rod(gear,o,hip.map((q,i)=>lerp(q,ankle[i],f)),hip.map((q,i)=>lerp(q,ankle[i],g)),r,8);
+      sleeve(.025,.137,.017,steel);sleeve(.389,.482,.014,rail);sleeve(.478,.512,.0144,orange);
+      sleeve(.884,.965,.014,steel);
+      gear.add(G3.tube([ankle,[s*.337,.032,b*.352],[s*.326,.016,b*.35],[s*.311,.014,b*.328]],.007,7,6),rail);
+      gear.add(G3.cyl(.03,.039,.012,10),ink,s*.315,.006,b*.332);
+      gear.add(G3.cyl(.025,.03,.004,10),steel,s*.315,.014,b*.332);
+      box(gear,orange,s*.315,.017,b*.332,.013,.003,.047);
+    }
+    // Fixed concentric drive, pitch links and solar-array cable raceway.
+    ring(hull,ink,.526,.05,.091,.031,18);
+    ring(hull,steel,.686,.014,.021,.341);
+    for(const y of [.603,.774]){
+      ring(hull,rail,y-.026,.033,.037,.04);
+      ring(hull,copper,y-.018,.038,.038,.009);
+      ring(hull,steel,y+.003,.044,.043,.027);
+      ring(hull,ink,y+.025,.022,.033,.017);
+      for(let j=0;j<4;j++){
+        const c=Math.cos(j*Q),s=Math.sin(j*Q);
+        rod(hull,steel,[.027*c,y-.043,.027*s],[.045*c,y-.009,.045*s],.0033);
+      }
+    }
+    // Brushed frame, paired photovoltaic strings, bus bars & bypass diodes.
+    ring(hull,rail,.845,.059,.018,.031);
+    fast(rail,0,.868,0,.476,.018,.299,.006);
+    fast(ink,0,.878,0,.466,.006,.289);
+    for(const s of [-1,1]){
+      fast(steel,0,.857,s*.106,.443,.008,.013);
+      fast(copper,.223*s,.882,0,.004,.003,.264);
+      rod(hull,steel,[0,.833,0],[s*.14,.858,0],.005);
+      for(let j=0;j<3;j++)fast(ink,.224*s,.887,.092*(j-1),.014,.009,.024);
+    }
+    for(let j=0;j<4;j++)for(let i=0;i<6;i++){
+      const x=(i-2.5)*.071,z=(j-1.5)*.069;
+      fast({c:(i+j)%3===0?0x233c67:0x152849,m:.51,r:.20},x,.882,z,.068,.004,.066);
+      for(const s of [-1,1])fast(steel,x+s*.014,.8844,z,.0012,.00065,.063);
+    }
+    // Swept composite blades, with mirrored pitch on the lower rotor.
+    for(const s of [-1,1]){
+      const a=s>0?0:pi;
+      for(const [left,right,o] of [[.044,.115,rail],[.115,.596,carbon],[.596,.624,orange],[.624,.668,ivory],[.668,.708,carbon],[.708,this.radius,orange]])
+        rotor.add(this.airfoil(left,right),o,0,0,0,0,a);
+      box(rotor,steel,s*.061,0,0,.056,.015,.032,.004);
+      rotor.add(G3.cyl(.008,.008,.008,8),ink,s*.072,.009,0);
+    }
+    const pieces=[hull,gear,eye,rotor].map(m=>{const g=m.geo();g.userData.keep=1;return g});
+    return pieces;
+  },
+  // Parked copies share one packed mesh. Neither idle actors nor distant
+  // displays need an animation tick, transparent materials or private buffers.
+  rest(parts){
+    const final=new Mesher(),p=V3(),n=V3(),nm=new THREE.Matrix3();
+    for(const node of parts){
+      node.updateMatrix();
+      const {matrix:m,geometry:g}=node,A=g.attributes,k=final.v,flip=m.determinant()<0;
+      nm.getNormalMatrix(m);
+      for(let i=0;i<A.position.count;i++){
+        p.fromBufferAttribute(A.position,i).applyMatrix4(m);
+        n.fromBufferAttribute(A.normal,i).applyMatrix3(nm).normalize();
+        final.p.push(p.x,p.y,p.z);final.n.push(n.x,n.y,n.z);
+      }
+      const bytes=A.color.data.array;
+      for(let i=0;i<bytes.length;i++)final.a.push(bytes[i]);
+      const ix=g.index.array;
+      for(let i=0;i<ix.length;i+=3)final.i.push(k+ix[i],k+ix[i+(flip?2:1)],k+ix[i+(flip?1:2)]);
+      final.v+=A.position.count;
+    }
+    const g=final.geo();g.userData.keep=1;return g;
+  },
+  // Preserve the silhouette for far views and the game's shadow cascades.
+  distant(){
+    const m=new Mesher(),metal={c:0xa9b4b9,m:.63,r:.43},dark={c:0x222831,r:.44},
+      ivory={c:0xe6dfd7,r:.52},amber={c:0xf58a32,r:.33},panel={c:0x1f345d,m:.36,r:.21};
+    const unit=new THREE.BoxGeometry();
+    const box=(x,y,z,w,h,d,o,a=0)=>m.add(unit,o,x,y,z,0,a,0,[w,h,d]);
+    box(0,.35,0,.329,.24,.28,{c:0xd79b48,r:.39,m:.54});
+    box(0,.466,0,.348,.044,.292,ivory);
+    box(0,.245,0,.35,.03,.297,dark);
+    box(0,.222,0,.111,.044,.111,dark);
+    box(0,.421,-.19,.327,.08,.072,dark);
+    box(0,.341,.156,.163,.137,.031,metal);
+    box(0,.342,.174,.134,.114,.012,dark);
+    m.add(G3.cyl(.014,.024,.358,7),metal,0,.674,0);
+    box(0,.868,0,.476,.018,.299,metal);
+    box(0,.881,0,.461,.009,.283,panel);
+    for(const s of [-1,1]){
+      box(.103*s,.42,-.236,.09,.092,.054,ivory);
+      box(.103*s,.42,-.264,.058,.059,.012,dark);
+      for(const b of [-1,1]){
+        box(.148*s,.35,.119*b,.036,.21,.03,metal);
+        m.add(G3.rod([.155*s,.319,.111*b],[.315*s,.013,.332*b],.012,5),dark);
+        box(.315*s,.008,.332*b,.067,.016,.066,dark);
+      }
+    }
+    for(const [a,y] of [[.32,.603],[-1.18,.774]]){
+      m.add(G3.cyl(.04,.04,.065,8),dark,0,y,0);
+      box(0,y,0,1.44,.012,.061,dark,a);
+      for(const s of [-.64,.64])box(s*Math.cos(a),y,-s*Math.sin(a),.057,.014,.062,amber,a);
+    }
+    const g=m.geo();g.userData.keep=1;return g;
+  },
+  // Integrate blade coverage over a finite shutter interval. At flight RPM
+  // the shutter spans a blade pitch, avoiding false backwards rotation.
+  sweep(){
+    const p=[],ix=[],n=64;
+    for(const y of [.603,.774]){
+      const base=p.length/3;
+      for(let i=0;i<=n;i++){
+        const a=TAU*i/n;
+        for(const r of [.039,.72])p.push(Math.cos(a)*r,y+.013*(r/.72)**2,Math.sin(a)*r);
+        const j=base+i*2;
+        if(i<n)ix.push(j,j+1,j+3,j,j+3,j+2);
+      }
+    }
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);
+    const material=new THREE.ShaderMaterial({
+      transparent:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false,
+      uniforms:{spin:{value:null},sun:SH.u.uSunC,dir:GAME.atm.u.uSunDir},
+      vertexShader:`varying vec3 point;varying float slope,sheen;uniform vec3 dir;
+        void main(){
+          point=position;
+          vec4 mv=modelViewMatrix*vec4(position,1.);
+          slope=abs(dot(normalMatrix*vec3(0,1,0),normalize(mv.xyz)));
+          vec3 chord=normalize(vec3(position.z,0.,-position.x));
+          vec3 pitch=normalize(normalMatrix*(vec3(0,1,0)+sign(.69-position.y)*chord*.18));
+          vec3 h=normalize(mat3(viewMatrix)*dir-normalize(mv.xyz)+1.e-6);
+          sheen=pow(min(1.,abs(dot(pitch,h))),22.);
+          gl_Position=projectionMatrix*mv;
+        }`,
+      fragmentShader:`varying vec3 point;varying float slope,sheen;
+        uniform vec3 spin,sun;
+        void main(){
+          float r=length(point.xz),upper=step(.69,point.y);
+          float a=atan(-point.z,point.x)-mix(spin.x,spin.y,upper);
+          float width=.092*(.29+.71*smoothstep(.062,.204,r))*(1.-.48*smoothstep(.43,.725,r))/max(.06,r);
+          float arc=min(3.141593,.09+3.35*spin.z*spin.z);
+          float dist=abs(mod(a+1.570796,3.141593)-1.570796);
+          float edge=.5*abs(arc-width),outer=.5*(arc+width);
+          float weight=(1.-smoothstep(edge,outer,dist))+1.-smoothstep(edge,outer,3.141593-dist);
+          float covered=min(1.,width/arc)*weight;
+          float orange=smoothstep(.592,.600,r)*(1.-smoothstep(.619,.626,r))+smoothstep(.705,.712,r);
+          float white=smoothstep(.619,.626,r)*(1.-smoothstep(.665,.671,r));
+          vec3 paint=mix(vec3(.019,.024,.031),vec3(.62,.175,.035),orange);
+          paint=mix(paint,vec3(.47,.426,.36),white)+.093*sheen;
+          // A soft shutter weights the mid-exposure angle slightly more.
+          // Preserve the dark disc over sunlit soil without a solid tip ring.
+          float fast=smoothstep(.55,.98,spin.z);
+          float shutter=1.+fast*(.57*cos(2.*a)+.108*cos(4.*a));
+          float alpha=covered*(1.31+.97*(1.-slope))+.061*spin.z*smoothstep(.22,.56,r);
+          // Keep the two swept arcs readable against high-albedo terrain
+          // after temporal accumulation. Do not brighten the tip paint.
+          alpha=mix(alpha,alpha*1.42+.046*smoothstep(.07,.28,r),fast);
+          alpha=min(.94,alpha*shutter*(1.-.37*white))*(1.-smoothstep(.703,.72,r));
+          gl_FragColor=vec4(paint*(.24+.125*sun),alpha);
+        }`
+    });
+    return [g,material];
+  },
+  // Dust transport follows observed low-altitude mobilization and 4–6 m/s
+  // advection, rather than a permanent cone suspended from the rotor hub.
+  // https://pmc.ncbi.nlm.nih.gov/articles/PMC10078181/
+  downwash(){
+    const g=new THREE.BufferGeometry(),p=[],data=[],ix=[],rng=new RNG(2071);
+    for(let i=0;i<44;i++){
+      const a=i*2.39996323,speed=rng.r(4,6),phase=rng.n(),size=rng.r(.63,1.17);
+      for(const [x,y] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+        p.push(x,y,0);data.push(a,phase,speed,size);
+      }
+      const j=4*i;ix.push(j,j+1,j+2,j,j+2,j+3);
+    }
+    g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('seed',new THREE.Float32BufferAttribute(data,4));g.setIndex(ix);
+    const material=new THREE.ShaderMaterial({
+      uniforms:{wash:{value:null},site:{value:null},sun:SH.u.uSunC,dir:GAME.atm.u.uSunDir},
+      transparent:true,depthWrite:false,toneMapped:false,
+      vertexShader:`attribute vec4 seed;
+        uniform vec4 wash,site;uniform vec3 sun,dir;
+        varying vec4 uvw;varying vec3 lit;
+        void main(){
+          float life=.72+.14*seed.w;
+          float f=fract(wash.x/life+seed.y);
+          float a=seed.x+.11*sin(seed.x*13.+f*3.);
+          vec2 u=vec2(cos(a),sin(a));
+          float radius=.21+site.z+seed.z*life*f*(1.-.47*f);
+          vec2 offset=radius*u-wash.zw*life*f*.62;
+          float rise=(.043+f*(.19+.17*seed.w))*seed.w;
+          float extent=seed.w*(.15+.66*f);
+          vec3 rightUp=transpose(mat3(modelViewMatrix))*vec3(position.xy*vec2(extent,extent*.56),0.);
+          vec3 local=vec3(offset.x,dot(offset,site.xy)+rise,offset.y)+rightUp;
+          vec4 mv=modelViewMatrix*vec4(local,1.);
+          float clearance=local.y-dot(local.xz,site.xy);
+          float opacity=wash.y*smoothstep(.0,.16,f)*(1.-smoothstep(.24,1.,f));
+          opacity*=smoothstep(.004,.09,clearance)*smoothstep(.22,.65,-mv.z);
+          opacity*=smoothstep(site.z,site.z+.19,length(local.xz));
+          uvw=vec4(position.xy,opacity,seed.x+2.6*f);
+          float forwardS=pow(max(0.,dot(normalize(mv.xyz),mat3(viewMatrix)*dir)),4.);
+          lit=vec3(.62,.321,.17)*(.045+sun*(.114+.084*forwardS));
+          gl_Position=projectionMatrix*mv;
+        }`,
+      fragmentShader:`varying vec4 uvw;varying vec3 lit;
+        void main(){
+          vec2 p=uvw.xy;
+          float r=dot(p,p);
+          if(r>=1.)discard;
+          float roll=sin(6.*p.x+uvw.w+1.8*sin(4.*p.y))*.51+sin(9.*p.y-uvw.w+3.*p.x)*.29;
+          float alpha=(1.-r)*(1.-r)*uvw.z*(.7+.29*roll);
+          gl_FragColor=vec4(lit,alpha);
+        }`
+    });
+    return [g,material];
+  },
+  effect(pair,key,u){
+    const [g,mat]=pair;
+    g.userData.keep=1;const node=new THREE.Mesh(g,mat);
+    node.name=key;node.visible=false;node.userData.noShadow=true;
+    node.renderOrder=key==='rotor blur'?4:5;
+    // Uniform values belong to the actor, shader programs are shared. This also
+    // allows two active craft in different scenes without cross-talk.
+    node.onBeforeRender=(renderer,scene,camera,geo,m)=>{
+      if(m!==mat)return;
+      if(key==='rotor blur')m.uniforms.spin.value=u.spin;
+      else{m.uniforms.wash.value=u.wash;m.uniforms.site.value=u.site;}
+      m.uniformsNeedUpdate=true;
+    };
+    return node;
+  },
+  rig(){
+    const out=new THREE.Group(),g=this.geometry??=this.build();
+    out.name='Kestrel';
+    const parts=g.map(q=>new THREE.Mesh(q,GAME.mat));
+    const [hull,gear,eye,lower]=parts,upper=new THREE.Mesh(g[3],GAME.mat);
+    parts.push(upper);
+    hull.name='instrument bus';gear.name='flexure gear';eye.name='optical bench';
+    lower.name='lower rotor';upper.name='upper rotor';
+    eye.position.set(0,.421,-.197);eye.rotation.x=-.19;
+    lower.position.y=.603;lower.rotation.y=.32;lower.scale.z=-1;
+    upper.position.y=.774;upper.rotation.y=-1.18;
+    const parked=new THREE.Mesh(this.parked??=this.rest(parts),GAME.mat);
+    const far=new THREE.Mesh(this.silhouette??=this.distant(),GAME.mat);
+    const idle=new THREE.LOD();
+    idle.addLevel(parked,0);idle.addLevel(far,13,.12);far.visible=false;
+    parked.name='parked';far.name='silhouette';
+    const body=new THREE.Group(),yaw=new THREE.Group(),pivot=new THREE.Group();
+    body.position.y=-.36;pivot.position.y=.36;
+    body.add(...parts);pivot.add(body);yaw.add(pivot);yaw.visible=false;
+    out.add(idle,yaw);
+    this.views.set(out,{idle,parked,body,pivot,yaw,hull,gear,eye,lower,upper,
+      spin:V3(),wash:new THREE.Vector4(),site:new THREE.Vector4(),
+      phase:0,last:0,clock:0,h:0,dust:0,elapsed:0});
+    return out;
+  },
+  update(rig,v,dt){
+    const q=this.views.get(rig);if(!q)return;
+    const s=clamp(v.s||0,0,1),agl=Math.max(0,v.agl||0),az=v.az||0;
+    const vx=v.vx||0,vz=v.vz||0,t=v.t||0,fp=!!v.fp,tilt=v.tilt??-.19;
+    dt=clamp(dt||0,0,.15);
+    const forward=Math.sin(az)*vx-Math.cos(az)*vz,lateral=Math.cos(az)*vx+Math.sin(az)*vz;
+    const airborne=sstep(.02,.44,agl),ripple=.004*s*Math.sin(13.6*t);
+    const pitch=airborne*(clamp(-.021*forward,-.24,.24)+ripple);
+    const bank=airborne*(clamp(-.024*lateral,-.24,.24)+.003*s*Math.sin(t*9.1));
+    const active=s>.002||agl>.002||Math.abs(tilt+.19)>.001;
+    q.idle.visible=!fp&&!active;
+    q.idle.rotation.y=q.yaw.rotation.y=-az;
+    q.yaw.visible=!fp&&active;
+    q.pivot.rotation.set(pitch,0,bank,'YXZ');
+    q.eye.rotation.set(clamp(tilt-pitch,-1.47,.48),0,-bank,'YXZ');
+    const extension=.008*airborne;
+    q.gear.scale.y=1+extension/.319;
+    q.hull.position.y=extension;
+    q.eye.position.y=.421+extension;
+    q.lower.position.y=.603+extension;q.upper.position.y=.774+extension;
+    q.phase=s>.002?(q.phase+.5*(q.last+s)*dt*TAU*this.rpm/60)%TAU:0;
+    q.last=s;
+    q.lower.rotation.y=.32-q.phase;q.upper.rotation.y=-1.18+q.phase;
+    q.spin.set(q.lower.rotation.y,q.upper.rotation.y,s);
+    const blur=s>.095;
+    q.lower.visible=q.upper.visible=!blur;
+    if(blur&&!fp&&!q.blur){
+      q.blur=this.effect(this.rotorDisc??=this.sweep(),'rotor blur',q);q.body.add(q.blur);
+    }
+    if(q.blur){q.blur.visible=blur;q.blur.position.y=extension;}
+    const traverse=sstep(1.,5.,Math.hypot(vx,vz));
+    const hover=1-sstep(.74,3.61,agl),passing=.34*traverse*(1-sstep(3.5,5.92,agl));
+    const target=Math.max(hover,passing)*sstep(.46,.92,s);
+    q.dust=lerp(q.dust,target,1-Math.exp(-dt*(target>q.dust?12:4.8)));
+    if(q.dust<.005||agl>8){
+      if(q.plume)q.plume.visible=false;
+      return;
+    }
+    if(!q.plume){
+      q.plume=this.effect(this.dustGeometry??=this.downwash(),'downwash',q);
+      q.plume.frustumCulled=false;rig.add(q.plume);
+    }
+    q.plume.visible=true;
+    q.clock+=dt*(.70+.30*s);
+    const T=GAME.ter,x=rig.position.x,z=rig.position.z;
+    // At most five terrain queries per 0.1 s on a moving scout. At hover,
+    // keep the anchor until the skids move relative to the ground.
+    q.elapsed+=dt;
+    if(q.x===undefined||q.elapsed>=.1&&Math.abs(q.x-x)+Math.abs(q.z-z)>.21){
+      q.x=x;q.z=z;q.elapsed=0;
+      if(T?.ready&&T.h){
+        q.h=T.h(x,z);
+        q.site.x=clamp((T.h(x+1.72,z)-T.h(x-1.72,z))/3.44,-.54,.54);
+        q.site.y=clamp((T.h(x,z+1.72)-T.h(x,z-1.72))/3.44,-.54,.54);
+      }else q.h=rig.position.y-agl;
+    }
+    const plane=q.h+q.site.x*(x-q.x)+q.site.y*(z-q.z);
+    const stand=clamp(rig.position.y-agl-plane,0,.38);
+    q.site.z=sstep(.06,.16,stand)*.88;
+    q.plume.position.y=-agl-stand;
+    q.wash.set(q.clock,q.dust*.29,vx,vz);
+  }
+};
+
 /* Self-contained atlas. One WebGL 2 pass on input, no animation loop and no
    use of the gameplay renderer or camera. Observer handles Escape/menu teardown. */
 const GeoOrbit={
@@ -80078,52 +81471,17 @@ const GeoOrbitSurface={
 
 /* Kestrel. Fictional reusable coaxial scout with terrain following and station keeping. */
 const SkyScout={
- rig(){
-   if(!this.geo){
-    const a=new Mesher(),b=new Mesher(),P=PioneerArt.colors;
-    const box=(x,y,z,w,h,d,p)=>a.add(G3.box(w,h,d,.004),p,x,y,z);
-    box(0,.36,0,.29,.27,.25,P.amber);box(0,.488,0,.31,.034,.28,P.ivory);
-    box(0,.33,.13,.257,.166,.015,P.ivory);
-    box(0,.33,.145,.165,.13,.02,P.graphite);
-    for(let i=0;i<6;i++)box(0,.282+i*.019,.159,.148,.006,.007,P.steel);
-    box(0,.436,.13,.27,.042,.02,P.carbon);
-    box(.086,.436,.144,.051,.014,.009,P.green);
-    box(-.086,.436,.144,.051,.014,.009,P.orange);
-    for(const s of [-1,1])box(.116*s,.346,.146,.016,.114,.02,P.steel);
-    box(0,.425,-.132,.3,.064,.025,P.carbon);
-    for(const s of [-1,1]){
-      a.add(G3.cyl(.034,.034,.044,14),P.steel,.096*s,.425,-.157,Math.PI/2);
-      a.add(G3.cyl(.025,.025,.014,14),P.blue,.096*s,.425,-.185,Math.PI/2);
-      for(const t of [-1,1]){
-        a.add(G3.cyl(.01,.013,.419,8),P.graphite,s*.216,.158,t*.213,t*-.64,0,s*.498);
-        box(s*.313,.015,t*.324,.07,.024,.062,P.carbon);
-        box(s*.15,.311,t*.098,.026,.17,.025,P.steel);
-      }
-      box(.15*s,.344,0,.019,.029,.205,P.orange);
-      b.add(G3.box(.691,.012,.054),P.graphite,.365*s,0,0,.1*s);
-      b.add(G3.box(.081,.014,.057),P.ivory,.676*s,0,0,.1*s);
-      b.add(G3.box(.027,.015,.058),P.orange,.652*s,0,0,.1*s);
-    }
-    a.add(G3.cyl(.017,.021,.376,12),P.steel,0,.681,0);
-    for(const y of [.575,.74])a.add(G3.cyl(.042,.038,.062,12),P.carbon,0,y,0);
-    box(0,.87,0,.41,.018,.258,P.steel);
-    for(let i=-3;i<=3;i++)for(const j of [-1,1])box(i*.056,.884,j*.061,.052,.011,.114,P.blue);
-    this.geo=[a.geo(),b.geo()];
-   }
-   const rig=new THREE.Mesh(this.geo[0],GAME.mat);
-   for(const y of [.575,.74]){const r=new THREE.Mesh(this.geo[1],GAME.mat);r.position.y=y;rig.add(r)}
-   return rig;
- },
- open(st,id=0){
+ rig(){return KestrelArt.rig()},
+ open(st,id=0,survey=false){
    const l=Frontier.l,w=S.w;
    if(st.inH||st.inR||st.air||Net.on||st.scout||st.dead||st.act2||S.p.bat<.055){
      UI.toast(l('Solo EVA only · stand outside with 5.5% suit charge.','限单人舱外步行 · 站稳并保留 5.5% 服电。'));return;
    }
-   const nodes=[...w.frontier.sites];if(Landmarks.point)nodes.push(Landmarks.point);
-   const goal=nodes[id]||nodes[0],o=st.pos,T=GAME.ter;
-   const blocks=[{...w.ship,r:8.8},...w.bs.map(b=>({x:b.x,z:b.z,r:(BD[b.k]?.r||4)+1.3}))];
-   let h,score=1e5;
-   for(let i=0;i<48;i++){
+   const nodes=survey?Aerial.nodes(w.aerial):[...w.frontier.sites];if(!survey&&Landmarks.point)nodes.push(Landmarks.point);
+   const goal=nodes[survey?w.aerial.index:id]||nodes[0],o=st.pos,T=GAME.ter;
+   const blocks=survey?Aerial.blocks():[{...w.ship,r:8.8},...w.bs.map(b=>({x:b.x,z:b.z,r:(BD[b.k]?.r||4)+1.3}))];
+   let h=survey?w.aerial.home:null,score=1e5;
+   for(let i=0;!survey&&i<48;i++){
      const a=Math.atan2(goal.x-o.x,o.z-goal.z)+i*2.4,d=3+i*.122,p={x:o.x+d*Math.sin(a),z:o.z-d*Math.cos(a)};
      if(blocks.some(b=>Frontier.dist(p,b)<b.r+.4)||w.rv.some(b=>Frontier.dist(p,b)<4))continue;
      const v=d+T.slope(p.x,p.z,1)*.4+Frontier.dist(p,goal)*.16;
@@ -80148,9 +81506,11 @@ const SkyScout={
  action(st,k){
    const v=st.scout;if(!v)return;
    if(k==='exit')return this.close(st);
-   if(k==='cam'){v.fp=!v.fp;GAME.snap=3}
+   if(k==='cam'){v.fp=!v.fp;v.manual=true;GAME.snap=3}
    if(k==='photo')v.snap=2;
    if(v.low)return;
+   if(v.survey&&k==='record')return Aerial.take(st);
+   if(v.survey&&(k==='next'||k==='assist'&&S.w.aerial.phase==='return'))return;
    if(k==='next'){v.goal=v.nodes[(v.nodes.indexOf(v.goal)+1)%v.nodes.length];v.hold=0;v.auto=false}
    if(k==='home')v.auto=v.home;
    if(k==='assist')v.auto=v.auto===v.goal?false:v.goal;
@@ -80158,7 +81518,7 @@ const SkyScout={
  close(st){
    const v=st.scout;if(!v)return;
    if(UI.F===v.f)UI.closeFull();
-   st.scout=null;st.scene.remove(v.rig);st.pk=null;st.cs=null;GAME.snap=4;
+   st.scout=null;st.scene.remove(v.rig);if(v.survey)Aerial.dock(st,v);st.pk=null;st.cs=null;GAME.snap=4;
    document.body.classList.remove('fieldPhoto');
    if(!st.dead&&v.used&&!Net.on)save('mars');
  },
@@ -80166,7 +81526,7 @@ const SkyScout={
    const v=st.scout;if(!v)return;
    if(st.dead||UI.F!==v.f||st.inH||st.inR)return this.close(st);
    const k=Input.k,l=Frontier.l,w=S.w,T=GAME.ter;
-   for(const [code,op] of Object.entries({Escape:'exit',KeyT:'next',KeyV:'cam',Enter:'photo',KeyH:'home',KeyG:'assist'})){
+   for(const [code,op] of Object.entries({Escape:'exit',KeyR:'record',KeyT:'next',KeyV:'cam',Enter:'photo',KeyH:'home',KeyG:'assist'})){
      if(Input.hit[code]){Input.hit[code]=0;this.action(st,op);if(!st.scout)return}
    }
    const d=Frontier.dist,s=Math.min(.075,dt),u=(k.Space||0)-(k.ShiftLeft||k.ShiftRight||0),
@@ -80179,9 +81539,10 @@ const SkyScout={
    const trg=v.auto||v.goal,heading=Math.atan2(trg.x-v.x,v.z-trg.z),dist=d(v,trg),delta=Math.atan2(Math.sin(heading-v.az),Math.cos(heading-v.az));
    const land=trg===v.home&&dist<1;
    v.az+=v.auto?dist>1.2?clamp(delta,-2*s,2*s):0:a*s*1.34;
-   const climb=v.auto?land?-1:v.agl<10?1:0:u;
+   const height=v.auto===v.goal&&v.survey?v.goal.alt:10;
+   const climb=v.auto?land?-1:clamp((height-v.agl)*1.35,-1,1):u;
    v.agl=clamp(v.agl+climb*s*(climb>0?3:2.7),v.used&&back>1?2.5:0,18);
-   if(land&&v.agl<.01)return this.close(st);
+   if(land&&v.agl<.01){v.landed=true;return this.close(st)}
    const dx=Math.sin(v.az),dz=-Math.cos(v.az),gust=clamp(w.wx.w*.035,0,.58),power=clamp(v.agl-1.7,0,1);
    const speed=v.auto?Math.min(8,dist*1.9):Math.min(8,8*Math.hypot(m,b));
    const tx=v.auto?Math.sin(heading):(dx*m-dz*b)/Math.max(1,Math.hypot(m,b)),
@@ -80199,17 +81560,38 @@ const SkyScout={
      }
    }
    v.x=x;v.z=z;
-   const vel=Math.hypot(v.vx,v.vz),y=T.h(x,z)+v.agl+.045;
+   const vel=Math.hypot(v.vx,v.vz),y=T.h(x,z)+v.agl+(v.survey?KestrelPad.top*(1-sstep(0,.84,d(v,v.home))):.008);
    v.charge=Math.max(0,v.charge-(v.used?s*(1+.029*vel+.14*Math.max(0,climb)):0));
    if(!v.charge)return this.close(st);
    v.s=lerp(v.s,v.agl>0?1:0,kf);
-   const rig=v.rig;rig.visible=!v.fp;rig.position.set(x,y,z);rig.rotation.set(-.021*(dx*v.vx+dz*v.vz),-v.az,-.025*(dx*v.vz-dz*v.vx),'YXZ');
-   for(let i=0;i<2;i++)rig.children[i].rotation.y+=s*(i?-1:1)*v.s*41;
+   if(v.survey&&!v.manual){
+     const eye=!!((v.auto===v.goal&&dist<4.3&&v.agl>3)||v.sampleId!=null);
+     if(eye!==v.fp){v.fp=eye;GAME.snap=3;GAME.P.cut=2}
+   }
+   const rig=v.rig;rig.position.set(x,y,z);KestrelArt.update(rig,v,s);
+   if(v.survey){
+     Aerial.observe(v,s,vel);
+     const gimbal=v.auto===v.goal&&!v.manual;
+     if(gimbal&&dist<12)v.tilt=lerp(v.tilt,-1.04+.85*sstep(1.,12.,dist),1-Math.exp(-s*4.2));
+     else if(v.auto&&!v.manual)v.tilt=lerp(v.tilt,-.19,1-Math.exp(-s*4.2));
+   }
    const off=v.fp?0:3.28,cx=x-dx*off,cz=z-dz*off;
    cam.position.set(cx,Math.max(y+(v.fp?.42:1.27)-off*Math.tan(v.tilt*.61),T.h(cx,cz)+.43),cz);cam.up.set(0,1,0);
    cam.lookAt(x+dx*6,y+.43+Math.tan(v.tilt)*6,z+dz*6);cam.fov=v.fp?57:49;
+   if(v.survey&&!v.manual&&(v.auto===v.goal||v.sampleId!=null)){
+     const a=w.aerial,k=v.sampleId??a.index;
+     const aim=k===0||AerialSites.get(a.site).mode==='strip'&&k+1<v.nodes.length?v.nodes[k]:a.plan.ground;
+     const close=v.sampleId!=null?1:1-sstep(2,10,dist);
+     if(close>0){
+       const look=V3(x+dx*6,y+.43+Math.tan(v.tilt)*6,z+dz*6);
+       look.lerp(V3(aim.x,T.h(aim.x,aim.z)+.24,aim.z),close);
+       if(!v.fp)cam.position.y+=close*v.agl*.32;
+       else cam.up.set(0,0,-1); // north up for near-vertical views
+       cam.lookAt(look);
+     }
+   }
    const n=v.goal,range=d(v,n);
-   if(!n.overflight){
+   if(!v.survey&&!n.overflight){
      v.hold=range<10&&vel<1.15&&v.agl>=5?v.hold+s:0;
      if(v.hold>=1.5){
        n.overflight={sol:Math.floor(st.W.sol),agl:+v.agl.toFixed(1)};
@@ -80219,14 +81601,16 @@ const SkyScout={
    }
    if((v.tick=(v.tick||0)-s)>0)return;v.tick=.08;
    const rr=trg===v.home,el=Math.atan2(T.h(trg.x,trg.z)+1.35-y,dist)-v.tilt;
-   const pin=$('#kpin');pin.style.left=clamp(50+delta*100/cam.fov/DEG*innerHeight/innerWidth,4,96)+'%';pin.style.top=clamp(50-el*100/cam.fov/DEG,16,82)+'%';
+   const pin=$('#kpin');pin.style.visibility=v.survey&&dist<2.15?'hidden':'';pin.style.left=clamp(50+delta*100/cam.fov/DEG*innerHeight/innerWidth,4,96)+'%';pin.style.top=clamp(50-el*100/cam.fov/DEG,16,82)+'%';
+   if(v.survey)AirDesk.inFlight(v,vel,rr,dist);
    $('#ktr').textContent='AGL '+v.agl.toFixed(1)+' m　'+vel.toFixed(1)+' m/s　'+((v.az/DEG%360+360)%360).toFixed(0)+'°　'+Math.ceil(v.charge/1.25)+'%';
    $('#khd').textContent=(rr?l('HOME','返回'):n.code||Landmarks.name())+'　'+Math.round(dist)+' m　'+(Math.abs(delta)<.055?'▲':delta<0?'◀':'▶');
    $('#kstat').textContent=(v.auto?l('ASSIST','辅助'):l('PILOT','手动'))+'　'+l('WIND ','风速 ')+w.wx.w.toFixed(1)+' m/s';
+   if(v.survey)return;
    $('#kmsg').textContent=rr?l('Returning to pad','自动返航'):n.overflight?l('Mapped · T for next','已测绘 · 按 T 换目标'):v.agl<5?l('Space ↑ 5 m　/　G','空格 ↑ 5 米　/　G'):range>=10?l('Move within 10 m','接近至 10 米内'):l('Stabilise ','悬停 ')+Math.floor(v.hold/1.5*100)+'%';
  },
  capture(st){
-   const v=st.scout;if(!v?.snap||--v.snap>0)return;
+   const v=st.scout;if(v?.survey)Aerial.photograph(v);if(!v?.snap||--v.snap>0)return;
    const src=GAME.P.r.domElement,im=document.createElement('canvas'),c=im.getContext('2d');
    im.width=src.width;im.height=src.height;c.drawImage(src,0,0);
    const k=im.width/1400;c.scale(k,k);const y=im.height/k;
@@ -88498,12 +89882,12 @@ Object.assign(Chapters,{
         <nav aria-label="任务章节">${CHAPTERS.map((c,i)=>`<button data-ch="${c.id}" aria-pressed="false">
           <small>${c.no}</small><i></i><span>${c.name}</span>${active===c.id?'<em>当前</em>':saved[i]?'<em>已存档</em>':''}</button>`).join('')}</nav>
         <section>
-          <div class="ch-img"><div class="ch-art"></div><div class="ch-controls" style="position:absolute;top:14px;right:14px;left:14px;justify-content:flex-end;gap:6px"><label id="roomChip" style="padding:3px 4px 3px 11px;background:#15120fe6;border-radius:3px;color:white">起点<select id="chRoom"><option value="field">星舰外 · 自由步行</option><option value="rover">${I18n.en?'Rover · EVA':'火星车 · 车尾'}</option><option value="ship">舱内练习</option><option value="floor">舱内练习 · 地床</option><option value="hall">${I18n.en?'Greenhouse · EVA':'大型温室 · 门外'}</option></select></label><label id="padChip" style="padding:3px 4px 3px 11px;background:#15120fe6;border-radius:3px;color:white">发射场<select id="chPort">${Ports.select(port)}</select></label><label title="${Ports.brief}" style="padding:3px 4px 3px 11px;background:#15120fe6;border-radius:3px;color:white">落地物资<select id="chReserves">${Ports.reserves(frontier)}</select></label></div><div class="ch-caption"><small></small><h3></h3></div></div>
+          <div class="ch-img"><div class="ch-art"></div><div class="ch-controls" style="position:absolute;top:14px;right:14px;left:14px;justify-content:flex-end;gap:6px"><label id="roomChip" style="padding:3px 4px 3px 11px;background:#15120fe6;border-radius:3px;color:white">起点<select id="chRoom"><option value="field">星舰外 · 自由步行</option><option value="aerial">${I18n.en?'Drone · Field survey':'无人机 · 航测任务'}</option><option value="rover">${I18n.en?'Rover · EVA':'火星车 · 车尾'}</option><option value="ship">舱内练习</option><option value="floor">舱内练习 · 地床</option><option value="hall">${I18n.en?'Greenhouse · EVA':'大型温室 · 门外'}</option></select></label><label id="padChip" style="padding:3px 4px 3px 11px;background:#15120fe6;border-radius:3px;color:white">发射场<select id="chPort">${Ports.select(port)}</select></label><label title="${Ports.brief}" style="padding:3px 4px 3px 11px;background:#15120fe6;border-radius:3px;color:white">落地物资<select id="chReserves">${Ports.reserves(frontier)}</select></label></div><div class="ch-caption"><small></small><h3></h3></div></div>
           <div class="ch-options"><div class="ch-brief"><span id="chCode"></span><button type="button" id="chLearn">本章指引<span> ↗</span></button></div>
             <p id="chText"></p>
             <div class="ch-controls">
               <div role="group" aria-label="难度"><button data-level="easy">简易</button><button data-level="std">标准</button></div>
-              <label>着陆区<select id="chSite">${Object.entries(SITES).filter(([k])=>k!=='custom'&&k!=='boreum').map(([k,s])=>`<option value="${k}">${s.name}</option>`).join('')}</select></label>
+              <label>着陆区<select id="chSite">${Object.entries(SITES).filter(([k])=>k!=='custom').map(([k,s])=>`<option value="${k}">${s.name}</option>`).join('')}</select></label>
             </div>
             <p class="dim" id="chAssist"></p>
             <footer><div id="chStatus"></div><div class="ch-actions">
@@ -88519,7 +89903,7 @@ Object.assign(Chapters,{
     const learn=$('#chLearn');
     learn.hidden=!!$('#layer .modal')||!!GAME.stage.dead||!!GAME.stage.sleeping||!!GAME.stage.convoy?.active;
     learn.onclick=()=>{
-      const t=choice.id!=='mars'?choice.id:$('#chRoom').value==='rover'?'suitport':$('#chRoom').value==='hall'?'hall':$('#chRoom').value==='field'?'ingress':'egress';
+      const t=choice.id!=='mars'?choice.id:$('#chRoom').value==='aerial'?'scout':$('#chRoom').value==='rover'?'suitport':$('#chRoom').value==='hall'?'hall':$('#chRoom').value==='field'?'ingress':'egress';
       this.close();FirstGuide.open(GAME.stage,t);
     };
     let confirm=false;
@@ -88540,8 +89924,8 @@ Object.assign(Chapters,{
       $('#chAssist').textContent=(I18n.en?'V  First person   ·   ':'V 第一人称　·　')+I18n.t(choice[diff]);
       if(choice.id==='mars'){
         const room=$('#chRoom').value;
-        $('#chText').textContent=room==='rover'?(I18n.en?'Board a parked rover in your suit. Try solar charging away from the base and check the power balance before you drive.':'从车尾出发，穿宇航服登车。在基地供电范围外展开太阳翼，查看收支后上路。'):room==='hall'?(I18n.en?'Begin at a working 100 m² greenhouse. Inspect potato rows and run local resource trials.':'从 100 m² 大棚气闸外接班，巡查马铃薯垄田，开展原位资源实验。'):room==='floor'?'从舱内开始，接管两块地床并改造两处货区。':room==='ship'?'在乘员舱内练习制土、供暖与生命保障。新开局直接从舱内开始。':'星舰外步行，走近气闸按 E 开门。可选择室内练习。';
-        $('#chAssist').textContent=room==='rover'?(I18n.en?'E  Airlock   ·   0  Solar wings   ·   Y  Systems   ·   V  View':'E 气闸　0 太阳翼　Y 设备　V 视角'):room==='hall'?(I18n.en?'E Airlock   ·   Y Resource lab   ·   F6 Growing':'E 气闸　Y 资源实验　F6 种植'):room==='floor'?'E 定位出口　T 定位内部门　1–4 选地床':room==='ship'?'E 定位出口　T 定位内部门　F 操作设备':'走到气闸前按 E，沿中央标线通行。F9 查看进出舱。';
+        $('#chText').textContent=room==='aerial'?(I18n.en?'Pilot a Mars helicopter. Map the terrain, bring the images home and check the evidence on foot.':'驾驶火星无人机采集地形影像。安全返航，徒步前往线索点核验。'):room==='rover'?(I18n.en?'Board a parked rover in your suit. Try solar charging away from the base and check the power balance before you drive.':'从车尾出发，穿宇航服登车。在基地供电范围外展开太阳翼，查看收支后上路。'):room==='hall'?(I18n.en?'Begin at a working 100 m² greenhouse. Inspect potato rows and run local resource trials.':'从 100 m² 大棚气闸外接班，巡查马铃薯垄田，开展原位资源实验。'):room==='floor'?'从舱内开始，接管两块地床并改造两处货区。':room==='ship'?'在乘员舱内练习制土、供暖与生命保障。新开局直接从舱内开始。':'星舰外步行，走近气闸按 E 开门。可选择室内练习。';
+        $('#chAssist').textContent=room==='aerial'?(I18n.en?'9  Briefing   ·   G  Assist   ·   R  Record   ·   H  Return':'9 简报　G 辅飞　R 采集　H 返航'):room==='rover'?(I18n.en?'E  Airlock   ·   0  Solar wings   ·   Y  Systems   ·   V  View':'E 气闸　0 太阳翼　Y 设备　V 视角'):room==='hall'?(I18n.en?'E Airlock   ·   Y Resource lab   ·   F6 Growing':'E 气闸　Y 资源实验　F6 种植'):room==='floor'?'E 定位出口　T 定位内部门　1–4 选地床':room==='ship'?'E 定位出口　T 定位内部门　F 操作设备':'走到气闸前按 E，沿中央标线通行。F9 查看进出舱。';
       }else if(choice.id==='descent'){
         $('#chText').append(document.createTextNode(' '+I18n.t('到达后从星舰外开始，气闸通行见 F9。')));
       }
@@ -88555,6 +89939,8 @@ Object.assign(Chapters,{
       const status=$('#chStatus');
       status.textContent=s?`${s.diff==='easy'?'简易':'标准'} · ${dest?.name||choice.name} · ${SITES[s.site]?.name||''}`:frontier?'紧缺 · 口粮上限 70 kg，水 60 kg':'2033 年窗口　·　4 人乘组';
       status.classList.remove('ac');
+      const polar=location.querySelector('option[value="boreum"]');
+      if(polar)polar.hidden=polar.disabled=choice.id!=='mars';
       location.value=site;
     };
     const select=b=>{
@@ -88577,7 +89963,7 @@ Object.assign(Chapters,{
         confirm=true;launch.textContent='确认重开';launch.classList.add('pri');resume.classList.remove('pri');
         $('#chStatus').textContent='仅替换这个起点的存档';$('#chStatus').classList.add('ac');return;
       }
-      Snd.click();if(choice.id==='mars'&&$('#chRoom').value!=='field'){const scenario=this.prepare('mars',diff,site,port,frontier);if($('#chRoom').value==='rover')scenario.roverStart=true;else if($('#chRoom').value==='hall')scenario.farmStart=true;else scenario.indoorStart=$('#chRoom').value==='floor'?2:1;this.switchTo(scenario);}else this.start(choice.id,diff,site,port,frontier);
+      Snd.click();if(choice.id==='mars'&&$('#chRoom').value!=='field'){const scenario=this.prepare('mars',diff,site,port,frontier);if($('#chRoom').value==='aerial')scenario.aerialStart=true;else if($('#chRoom').value==='rover')scenario.roverStart=true;else if($('#chRoom').value==='hall')scenario.farmStart=true;else scenario.indoorStart=$('#chRoom').value==='floor'?2:1;this.switchTo(scenario);}else this.start(choice.id,diff,site,port,frontier);
     };
     resume.onclick=()=>{if(here===choice.id)return this.close();const s=saved[CHAPTERS.indexOf(choice)];if(s){Snd.click();this.switchTo(s);}};
     back.onclick=()=>this.close();
@@ -89371,12 +90757,13 @@ FirstGuide.book=(()=>{
     ['E','Take a sample. Read the instrument, mark evidence, interpret it and select packaging. Save your postcard locally.','选择地质采样，按仪器提示标记证据，解释读数并选择封装方式。考察卡可以导出至本机。',e=>e.w.frontier?.lookout?.sample,'vista'],
     ['F7','Once both records are ready, check the geology packet in the downlink queue.','两项完成后确认地质档案已加入通信队列。',e=>e.w.deep?.packets?.some(p=>p.id==='fieldbook-'+e.s.site),'deep']
     ],['The album stays in this browser. Export full-size captures before switching sites.','相册保存在本浏览器中，离开区域前请导出全尺寸图片。'],['regions','scout','probes','fieldops'],'vista','lab');
-  lesson(3,'B13','scout','Fly the scout','驾驶勘察机',
-    ['Scout the approach and read surface instrument data remotely.','从空中观察路线，接收地表探站的初扫数据。'],[
-    ['J','Stand outside in solo play. Choose Fly scout, then T for the next beacon. Each sortie costs 3% suit power.','单人模式步行到开阔处，选择勘察机。T 切换信标，每次起飞消耗 3% 服电。',e=>e.st.scout||e.w.frontier?.sites.some(n=>n.overflight),'frontier'],
-    ['G','Fly with assistance or use Space / Shift for altitude, W S for thrust, A D to turn and Q E to strafe. V changes camera. Enter saves a JPEG.','按 G 辅助飞行，或空格与 Shift 升降、W S 进退、A D 转向、Q E 侧移。V 切镜头，回车拍照。',e=>e.st.scout?.agl>=5||e.w.frontier?.sites.some(n=>n.overflight)],
-    ['H','Hold at 5–18 m within 10 m of a beacon for 1.5 s. Read the sweep in J. H returns to the pad.','到达信标 10 米内，在 5–18 米高处悬停 1.5 秒。H 自动返航，J 查看初扫。',e=>e.w.frontier?.sites.some(n=>n.overflight)||e.w.frontier?.lookout?.overflight]
-    ],['Mapping does not recover a rock. Approach on foot for physical samples.','航测只读数据，实物采样仍需步行到现场。'],['probes','passport','rover'],'frontier','mars');
+  lesson(3,'B13','scout','Fly Kestrel','驾驶红隼无人机',
+    ['Map a route, land with the images and test your interpretation on foot.','绘制航线，带回影像，再到现场检验推断。'],[
+    ['9','Start a solo survey outside. Read the mission map and launch with at least 5.5% suit power. Each lift draws 3%.','单人舱外按 9 查看任务地图。服电至少 5.5% 才能出发，每次起飞消耗 3%。',e=>e.st.scout||e.w.aerial?.index>0,'frontier'],
+    ['G','Fly to each fix. Space / Shift control height, W S thrust, A D turn, Q E strafe. V swaps cameras. Enter exports a JPEG.','逐点辅助飞行。空格 / Shift 升降，W S 进退，A D 转向，Q E 侧移。V 切换镜头，回车导出照片。',e=>e.st.scout?.agl>=5||e.w.aerial?.index>0],
+    ['R','Hold the marked altitude until ready. Record each view with R, then press G for the next. Do not skip a stereo view or strip segment.','按指示高度悬停，等提示就绪再按 R 记录。按 G 飞向下一点，立体像对和航带要拍完整。',e=>e.w.aerial?.index>0],
+    ['H','Return with the complete set. Walk to within 3.5 m of the ground marker, then press 9 to check the evidence (+8) and advise the crew (+3 if supported).','完成航测后按 H 返航。徒步走到标记 3.5 米以内，按 9 核验（科研 +8），根据证据给出合理建议再得 3 点。',e=>!!e.w.aerial?.choice]
+    ],['J also offers free scouting. T selects a beacon. Hover within 10 m at 5–18 m altitude for 1.5 s to read it.','也可在 J 选择自由勘察。T 切换信标，在 10 米范围内、高度 5–18 米悬停 1.5 秒即可初扫。'],['probes','passport','rover'],'frontier','mars');
   lesson(3,'B14','fieldops','Run a surface shift','现场值班',
     ['Compare science return with power and storage limits.','结合剩余电力和储量，权衡任务的科研价值。'],[
     ['F10','Select Field ops. Review oxygen, water, power, radio and rover tasks. Check the energy cost and reserve before committing.','选择现场任务。查看制氧、提水、配电、通信与车勘，执行前核对电耗和余量。',null,'response'],

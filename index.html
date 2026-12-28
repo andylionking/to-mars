@@ -60,7 +60,7 @@ html:has(dialog[open]){overflow:hidden}
 @media(min-width:841px) and (min-aspect-ratio:2/1){.scape{object-position:50% 58%}.brand{top:18%;width:min(37vw,70vh)}.hero-bottom{bottom:5vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important}}
 
-#captures{padding-top:clamp(60px,7vw,124px)}
+#kestrel,#captures{padding-top:clamp(60px,7vw,124px)}
 #captures .intro{margin-bottom:clamp(24px,3vw,48px)}
 .views{display:flex;gap:clamp(14px,3vw,56px);border-bottom:1px solid var(--line);margin:0 0 18px;overflow-x:auto}
 .views button{font:500 clamp(14px,1.12vw,19px)/1.3 var(--sans);color:var(--dim);white-space:nowrap;min-height:48px;border-bottom:2px solid transparent}
@@ -96,7 +96,7 @@ html:has(dialog[open]){overflow:hidden}
  <div class="hero wrap">
   <header class="row">
    <a href="#cover" class="mark row" aria-label="TO MARS"><svg viewBox="0 0 60 44" aria-hidden="true"><circle cx="30" cy="22" r="17"/><path d="M16 31a17 17 0 0 0 25-22A17 17 0 0 1 16 31" fill="currentColor"/><path d="M13 21C-29 66 89-19 42 9M9 34Q31 25 56 3"/><path d="M52 3h5v5" stroke-width="2"/></svg><span class="upper">TO MARS</span></a>
-   <nav class="row"><a href="#captures"><span lang="en">Compare</span><span lang="zh-CN">实机对比</span></a><a href="#mission"><span lang="en">Mission</span><span lang="zh-CN">先遣任务</span></a><a href="#chapters"><span lang="en">Chapters</span><span lang="zh-CN">章节</span></a><a href="#controls"><span lang="en">Controls</span><span lang="zh-CN">操作</span></a></nav>
+   <nav class="row"><a href="#captures"><span lang="en">Compare</span><span lang="zh-CN">实机对比</span></a><a href="#kestrel"><span lang="en">Kestrel</span><span lang="zh-CN">红隼航测</span></a><a href="#chapters"><span lang="en">Chapters</span><span lang="zh-CN">章节</span></a><a href="#controls"><span lang="en">Controls</span><span lang="zh-CN">操作</span></a></nav>
    <div class="langs row"><button data-locale="en" aria-pressed="true">EN</button><button data-locale="zh-CN" aria-pressed="false">中文</button></div>
   </header>
   <div class="brand">
@@ -116,7 +116,7 @@ html:has(dialog[open]){overflow:hidden}
    <div>
     <p class="pitch"><span lang="en">Land on Mars and build a base for the next crew.</span><span lang="zh-CN">登陆火星，为下一批乘组建好基地。</span></p>
     <div class="actions row">
-     <a class="action primary" href="play.html?v=1.4.0"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
+     <a class="action primary" href="play.html?v=1.5.0"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
      <button class="action watch" id="watch"><svg class="icon"><use href="#play"/></svg><span lang="en">Original trailer</span><span lang="zh-CN">首发实机影片</span></button>
     </div>
    </div>
@@ -130,6 +130,22 @@ html:has(dialog[open]){overflow:hidden}
   </div>
  </div>
 </section>
+<section id="kestrel" class="wrap" aria-labelledby="kestrelTitle">
+ <div class="eyebrow"><span lang="en">v1.5.0　/　Kestrel</span><span lang="zh-CN">v1.5.0　/　红隼航测</span></div>
+ <div class="intro">
+  <h2 id="kestrelTitle"><span lang="en">Scout the way ahead</span><span lang="zh-CN">先飞一步，替车队探路</span></h2>
+  <p class="blurb"><span lang="en">The crew has found a shortcut below Olympus Mons. Can it carry a loaded rover? Fly a helicopter over the slope, then check the rocks on foot. Choose <strong>Chapters → 08 → Drone · Field survey</strong> to start.</span><span lang="zh-CN">乘组在奥林匹斯山脚发现了一条近路。它能承受满载的火星车吗？派红隼飞过坡道，再亲自去看看岩石。选<strong>章节选择 → 08 → 无人机 · 航测任务</strong>出发。</span></p>
+ </div>
+ <div class="mission-grid">
+  <figure><img loading="lazy" src="kestrel.jpg" alt="Kestrel at the Jezero landing pad" width="1440" height="810"><figcaption><span lang="en">JEZERO　/　IN-GAME CAPTURE</span><span lang="zh-CN">杰泽罗　/　实机画面</span></figcaption></figure>
+  <ol class="field">
+   <li><h3><span lang="en">Read the flight plan</span><span lang="zh-CN">读懂航线</span></h3><p><span lang="en">Press 9 on foot in solo play. Six regions offer close inspections, stereo pairs and photo strips along canyon walls or polar ice.</span><span lang="zh-CN">单人舱外按 9 查看航线。六个地区可拍近景、采集立体像对，也可以沿峡谷岩壁或北极冰崖连续摄影。</span></p></li>
+   <li><h3><span lang="en">Hold steady</span><span lang="zh-CN">悬停取证</span></h3><p><span lang="en">G flies to each fix. Wait for the camera to settle and press R to record. V switches views. Keep enough power for the flight home.</span><span lang="zh-CN">逐点按 G 辅助飞行，稳定后按 R 记录。V 切换视角，注意为返航保留电量。</span></p></li>
+   <li><h3><span lang="en">Check the evidence</span><span lang="zh-CN">让地面证据说话</span></h3><p><span lang="en">Press H to land. Walk to within 3.5 m of the marker and press 9. Compare your images with the outcrop before advising the crew.</span><span lang="zh-CN">按 H 返航。步行到标记 3.5 米内按 9，对照航拍影像和岩层露头，再向乘组提出建议。</span></p></li>
+  </ol>
+ </div>
+</section>
+
 <section id="captures" class="wrap" aria-labelledby="captureTitle">
  <div class="eyebrow"><span lang="en">v1.4.0　/　Cinematic Light</span><span lang="zh-CN">v1.4.0　/　光影远征</span></div>
  <div class="intro">
@@ -186,7 +202,7 @@ html:has(dialog[open]){overflow:hidden}
  <h2><span lang="en">First steps</span><span lang="zh-CN">新手按键</span></h2>
  <ul class="keys" id="keys"></ul>
  <div class="row launch">
-  <a class="action primary" href="play.html?v=1.4.0"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
+  <a class="action primary" href="play.html?v=1.5.0"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
   <div class="technical"><span lang="en">Use a keyboard and mouse in desktop Chrome or Edge with WebGL 2 and hardware acceleration enabled. Allow time for terrain and shaders to load on first launch.</span><span lang="zh-CN">推荐在电脑上使用键盘和鼠标，浏览器选择开启硬件加速、支持 WebGL 2 的 Chrome 或 Edge。首次启动需要加载地形并编译着色器。</span></div>
  </div>
 </section>

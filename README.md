@@ -1,10 +1,24 @@
 # TO MARS / First Crew
 
-[Open the game](https://andylionking.github.io/to-mars/play.html?v=1.4.0) · [Mission gallery and trailers](https://andylionking.github.io/to-mars/) · [中文说明](#火星先遣队)
+[Open the game](https://andylionking.github.io/to-mars/play.html?v=1.5.0) · [Mission gallery and trailers](https://andylionking.github.io/to-mars/) · [中文说明](#火星先遣队)
 
 ![An astronaut walking toward the lander at Olympus Mons](mars-olympus.webp)
 
 Fly from Earth or start a shift on Mars. Follow a canyon rim to a sampling site, then bring the rover home while you still have enough oxygen to get through the airlock.
+
+## Kestrel · v1.5.0
+
+![Kestrel on its landing pad in Jezero, captured in the game](kestrel.jpg)
+
+Would you send a loaded rover across a ramp of broken lava? Take off, photograph the slope from both sides, then walk out to check the gaps between blocks. Your crew needs a route recommendation.
+
+Choose **Chapters → 08 → Drone · Field survey**, or press **9** on foot in solo play. Use **G** to fly to each fix and **R** to record once stable. **H** returns to the pad. Follow the ground marker, press **9** within 3.5 m and compare the images. **F9 → B13** covers manual flight and free scouting.
+
+- **Jezero and Gale** pair an overview with a close look at boulders or mineral veins.
+- **Olympus Mons and Arcadia** use stereo views to check a route or a candidate ice site.
+- **Melas and Chasma Boreale** follow layers along the canyon or ice scarp.
+
+Kestrel is a fictional crew-operated helicopter inspired by [Ingenuity’s scouting flights](https://www.jpl.nasa.gov/news/nasas-mars-helicopter-reveals-intriguing-terrain-for-rover-team/). Local outcrops, field distances, suit power costs and onboard audio are simulated. The launch trailers show the original game.
 
 ## Cinematic Light · v1.4.0
 
@@ -92,9 +106,17 @@ Save data stays in the browser. Export a backup from Settings before clearing si
 
 ## 火星先遣队
 
-[进入游戏](https://andylionking.github.io/to-mars/play.html?v=1.4.0) · [实机图集与双语影片](https://andylionking.github.io/to-mars/)
+[进入游戏](https://andylionking.github.io/to-mars/play.html?v=1.5.0) · [实机图集与双语影片](https://andylionking.github.io/to-mars/)
 
 你可以从地球发射，也可以直接在火星接班。沿峡谷边缘前往采样点，回程要为返航和进舱调压留足氧气。
+
+### v1.5.0 · 红隼航测
+
+奥林匹斯山脚出现一条近路。它能承受满载火星车吗？先让红隼从两个方向拍下坡面，落地后亲自去看岩块间的缝隙，再给乘组建议。
+
+选 **章节选择 → 08 → 无人机 · 航测任务**，或在单人舱外步行时按 **9**。逐点按 **G** 辅飞，悬停稳定后按 **R** 记录。拍完按 **H** 返航，带着影像步行到标记 3.5 米内，按 **9** 现场核验。**F9 → B13** 有手动驾驶和自由勘察指引。
+
+杰泽罗和盖尔对照远近两张照片，奥林匹斯和阿卡迪亚拍立体像对，梅拉斯和北极沿层理分段拍摄。红隼是受[机智号侦察飞行](https://www.jpl.nasa.gov/news/nasas-mars-helicopter-reveals-intriguing-terrain-for-rover-team/)启发的虚构装备。近处露头、距离、电量与头盔回传音均为游戏模拟。预告片保留首发版画面。
 
 ### v1.4.0 · 光影远征
 
