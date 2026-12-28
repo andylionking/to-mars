@@ -98,7 +98,7 @@ html:has(dialog[open]){overflow:hidden}
    <div>
     <p class="pitch"><span lang="en">Land on Mars and build a base for the next crew.</span><span lang="zh-CN">登陆火星，为下一批乘组建好基地。</span></p>
     <div class="actions row">
-     <a class="action primary" href="play.html"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
+     <a class="action primary" href="play.html?v=1.3.0"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
      <button class="action watch" id="watch"><svg class="icon"><use href="#play"/></svg><span lang="en">Original trailer</span><span lang="zh-CN">首发实机影片</span></button>
     </div>
    </div>
@@ -113,17 +113,17 @@ html:has(dialog[open]){overflow:hidden}
  </div>
 </section>
 <section id="mission" class="wrap">
- <div class="eyebrow"><span lang="en">v1.2.0　/　Airlocks &amp; Greenhouses</span><span lang="zh-CN">v1.2.0　/　气闸与温室</span></div>
+ <div class="eyebrow"><span lang="en">v1.3.0　/　Solar Traverse</span><span lang="zh-CN">v1.3.0　/　太阳翼远行</span></div>
  <div class="intro">
-  <h2><span lang="en">Your first shift on Mars</span><span lang="zh-CN">在火星上接班</span></h2>
-  <p class="blurb"><span lang="en">Choose <strong>First crew</strong> to explore six regions with separate saves. Press J to photograph the walls of Melas Chasma or sample the polar layers. For a greenhouse shift, open <strong>Chapters → 08 → Greenhouse · EVA</strong>.</span><span lang="zh-CN">选<strong>火星先遣队</strong>，探索六个独立存档的地区。按 J 去水手谷拍摄峡谷南壁，或在北极冰盖调查冰尘层理。想接管温室，选<strong>章节选择 → 08 → 大型温室 · 门外</strong>。</span></p>
+  <h2><span lang="en">A day on solar power</span><span lang="zh-CN">在火星，靠阳光走多远</span></h2>
+  <p class="blurb"><span lang="en">Choose <strong>Chapters → 08 → Rover · EVA</strong>. The battery is at 54% and the power cable is out of reach. Can you charge enough to bring your samples home?</span><span lang="zh-CN">选<strong>章节选择 → 08 → 火星车 · 车尾</strong>。电池只剩 54%，基地的供电线够不到这里。靠今天的日照，够把样品带回去吗？</span></p>
  </div>
  <div class="mission-grid">
-  <figure><img loading="lazy" src="field-core.webp" alt="Collecting a sample at the foot of Olympus Mons" width="1450" height="816" id="rover"><figcaption><span lang="en">IN-GAME CAPTURE</span><span lang="zh-CN">实机画面</span></figcaption></figure>
+  <figure><img loading="lazy" src="solar-traverse.jpg" alt="Expedition rover charging in Melas Chasma" width="1440" height="810" id="rover"><figcaption><span lang="en">IN-GAME CAPTURE</span><span lang="zh-CN">实机画面</span></figcaption></figure>
   <ol class="field">
-   <li><h3><span lang="en">Cycle the airlock</span><span lang="zh-CN">穿过双门气闸</span></h3><p><span lang="en">Open the hatch with E. Walk to the centre line and press E to seal the lock. Wait for the pressure to match, then open the far door and walk through.</span><span lang="zh-CN">门前按 E 开门，走到中央标线，再按 E 关门调压。等压差合格，按 E 开对侧门，按 W 走过去。</span></p></li>
-   <li><h3><span lang="en">Inspect the potato rows</span><span lang="zh-CN">巡查马铃薯地床</span></h3><p><span lang="en">Walk through a 100 m² greenhouse. Check roots with 3 and water recovery with 4. Six sections share one crop.</span><span lang="zh-CN">走进 100 m² 的加压温室。按 3 查看根区，按 4 查回收。六段地床共同培育一茬作物。</span></p></li>
-   <li><h3><span lang="en">Make oxygen from Martian air</span><span lang="zh-CN">用火星大气制氧</span></h3><p><span lang="en">Press Y on foot. Run two CO₂ trials at different power settings. Compare oxygen per kWh before deciding how to use your water reserves.</span><span lang="zh-CN">步行时按 Y。用两档功率分别做大气制氧实验，比较每度电的产氧量，再决定是否动用储水进行电解。</span></p></li>
+   <li><h3><span lang="en">Board in your suit</span><span lang="zh-CN">穿服登车</span></h3><p><span lang="en">Press E at the rear steps. Enter the lock, wait for the pressure to match and press E to pass through. V switches to helmet view.</span><span lang="zh-CN">车尾按 E，穿着宇航服进入气闸。等外门密闭、气压匹配后再按 E 通过。V 切到头盔视角。</span></p></li>
+   <li><h3><span lang="en">Find the sun</span><span lang="zh-CN">寻找充足的日照</span></h3><p><span lang="en">Park on level ground. Press 0 to deploy 20 m² of solar cells. Check Y for net power, then try waiting an hour. Heating may use the entire harvest.</span><span lang="zh-CN">在平地驻车，按 0 展开 20 m² 太阳翼，Y 查看净功率。试着等一小时，看看供暖消耗了多少电。</span></p></li>
+   <li><h3><span lang="en">Save enough to return</span><span lang="zh-CN">给回程留电</span></h3><p><span lang="en">Stow with 0 and drive with W A S D. Brake with Space, park with Z and use E to exit. Back at base, check the greenhouse and run oxygen trials.</span><span lang="zh-CN">按 0 收翼，W A S D 驾驶。空格刹停、Z 驻车、E 离车。回到基地后，去温室巡查地床、做制氧实验。</span></p></li>
   </ol>
  </div>
 </section>
@@ -131,7 +131,7 @@ html:has(dialog[open]){overflow:hidden}
  <div class="wrap">
   <div class="eyebrow"><span lang="en">The journey　/　In-game gallery</span><span lang="zh-CN">地火航程　/　实机图集</span></div>
   <div class="intro"><h2><span lang="en">Choose a chapter</span><span lang="zh-CN">八个章节，任选起点</span></h2>
-   <p class="blurb"><span lang="en">Open <strong>Chapters</strong> to start at any stage. Easy mode assists with flight. Each chapter has its own save. All chapter 08 starting positions share one slot. Export your save before restarting.</span><span lang="zh-CN">在游戏里打开<strong>章节选择</strong>，从任一阶段开始。简易模式提供飞行辅助。各章独立存档，第 08 章的四个起点共用一个存档位，重新开局前请先导出进度。</span></p></div>
+   <p class="blurb"><span lang="en">Open <strong>Chapters</strong> to start at any stage. Easy mode assists with flight. Each chapter has its own save. All chapter 08 starting positions share one slot. Export your save before restarting.</span><span lang="zh-CN">在游戏里打开<strong>章节选择</strong>，从任一阶段开始。简易模式提供飞行辅助。各章独立存档，第 08 章的五个起点共用一个存档位，重新开局前请先导出进度。</span></p></div>
   <div class="rail" role="tablist" aria-label="Chapter previews"></div>
   <div id="scene" class="scene" role="tabpanel">
    <img id="sceneImage" src="chapter-01.webp" width="1250" height="703" loading="lazy" alt="A rocket clears the launch tower">
@@ -152,7 +152,7 @@ html:has(dialog[open]){overflow:hidden}
  <h2><span lang="en">First steps</span><span lang="zh-CN">新手按键</span></h2>
  <ul class="keys" id="keys"></ul>
  <div class="row launch">
-  <a class="action primary" href="play.html"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
+  <a class="action primary" href="play.html?v=1.3.0"><span lang="en">Play now</span><span lang="zh-CN">开始游戏</span><svg class="icon"><use href="#arrow"/></svg></a>
   <div class="technical"><span lang="en">Use a keyboard and mouse in desktop Chrome or Edge with WebGL 2 and hardware acceleration enabled. Allow time for terrain and shaders to load on first launch.</span><span lang="zh-CN">推荐在电脑上使用键盘和鼠标，浏览器选择开启硬件加速、支持 WebGL 2 的 Chrome 或 Edge。首次启动需要加载地形并编译着色器。</span></div>
  </div>
 </section>
@@ -193,7 +193,7 @@ const chapters=[
  ['Approach','飞抵火星','Watch the Martian disk fill the view and prepare for atmospheric entry.','看火星在视野里逐渐放大，准备进入大气层。','Transfer ship approaching Mars','飞船接近火星'],
  ['Entry','大气进入','Turn the ship broadside to slow it down. Watch the heat load as plasma streams past the hull.','用船腹迎风减速，观察等离子体掠过船体时的热负荷。','Plasma envelops the spacecraft','等离子体包围飞船'],
  ['Landing','动力着陆','Aim for level ground. After touchdown, start outside or operate the airlock yourself.','瞄准平坦地面，控制下降速度。着陆后可从舱外开始，或亲自操作气闸。','Engines firing above the surface','发动机在地表上方点火减速'],
- ['Surface','火星生存','Dock at the rear of a rover, explore a landmark or take over a working greenhouse.','从车尾对接登车，前往地标拍照和采样，也可以直接接管一座运行中的温室。','Potato plants in a pressurized farm','加压农舱内的马铃薯植株']
+ ['Surface','火星生存','Board a rover in your suit, explore a landmark or take over a working greenhouse.','穿宇航服从车尾登车，前往地标拍照和采样，也可以直接接管一座运行中的温室。','Potato plants in a pressurized farm','加压农舱内的马铃薯植株']
 ];
 const keys=[
  ['F9','42 lessons and controls','42 节双语课程与操作说明'],['P','Pause and choose a chapter in solo play','单人任务暂停与选章'],
@@ -202,7 +202,8 @@ const keys=[
  ['J','Fly a scout, photograph landmarks or build a farm','勘察机、地标打卡与建设农舱'],['F6','Recover nutrients and prepare soil','资源回收与合成土壤'],
  ['F10','Field operations and emergency drills','现场任务和应急演练'],['Shift + J','Skip a surface hint','跳过地表指引'],
  ['M','Plan a route','地图与路线规划'],['Z','Find a rover or park it','找车，驾驶时驻车'],
- ['E','Operate a hatch or rear suitport','开关舱门、调压或车尾对接'],['B','Deploy base equipment','布置基地设备'],
+ ['E','Operate a hatch or rover airlock','开关舱门或进入车尾气闸'],['B','Deploy base equipment','布置基地设备'],
+ ['0','Deploy or stow both solar wings','开合太阳翼'],['Shift + Y','Rover console near a depot','在补给站旁打开驾驶台'],
  ['X','Request a return in the airlock','气闸内申请返回'],['Y','Resource lab on foot or rover systems','步行时做原位实验，车内查看设备'],
  ['K','Manage surface power and supplies','调度基地用电与物资'],['F7','Send telemetry and read Earth replies','发送遥测，查收地球回信']
 ];
@@ -240,7 +241,7 @@ function language(next){
  every('[data-locale]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.locale===lang)));
  every('[data-scenery]').forEach(b=>b.setAttribute('aria-label',b.dataset.scenery==='1'?say('Next view','下一张实景'):say('Previous view','上一张实景')));
  every('[data-step]').forEach(b=>b.setAttribute('aria-label',b.dataset.step==='1'?say('Next chapter','下一章'):say('Previous chapter','上一章')));
- find('#rover').alt=say('Collecting a sample at the foot of Olympus Mons','在奥林匹斯山脚采集岩石样品');
+ find('#rover').alt=say('Expedition rover charging in Melas Chasma','火星车在梅拉斯峡谷展开太阳翼');
  find('#close').setAttribute('aria-label',say('Close','关闭'));find('#full').setAttribute('aria-label',say('Toggle fullscreen','切换全屏'));
  rail.setAttribute('aria-label',say('Chapter previews','章节预览'));
  tabButtons.forEach((b,i)=>{const t=say(...chapters[i]);b.lastChild.textContent=t;b.setAttribute('aria-label','0'+(i+1)+' '+t)});

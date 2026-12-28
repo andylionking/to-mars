@@ -20,7 +20,11 @@ https://science.nasa.gov/resource/valles-marineris-the-grand-canyon-of-mars/
 https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Melissa/Compartment_I_The_liquefying_compartment
 https://www.nasa.gov/science-research/nasa-plant-researchers-explore-question-of-deep-space-food-crops/
 
-Airlock, suitport and resource studies. Design references, not certified systems.
+Pressure transfer, rover power and resource studies. The game uses assumed hardware and compressed time.
+https://www.nasa.gov/international-space-station/quest-airlock/
+https://ntrs.nasa.gov/citations/20230002484
+https://ntrs.nasa.gov/citations/19910057365
+https://science.nasa.gov/resource/dusty-mars-rover-selfie/
 https://ntrs.nasa.gov/citations/20120011640
 https://www.nasa.gov/wp-content/uploads/2017/02/2018-_eva_airlocks_and_alternate_ingressegress_methods_document.pdf
 https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/

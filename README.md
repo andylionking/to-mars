@@ -1,19 +1,32 @@
 # TO MARS / First Crew
 
-[Open the game](https://andylionking.github.io/to-mars/play.html) · [Mission gallery and trailers](https://andylionking.github.io/to-mars/) · [中文说明](#火星先遣队)
+[Open the game](https://andylionking.github.io/to-mars/play.html?v=1.3.0) · [Mission gallery and trailers](https://andylionking.github.io/to-mars/) · [中文说明](#火星先遣队)
 
 ![An astronaut walking toward the lander at Olympus Mons](mars-olympus.webp)
 
 Fly from Earth or start a shift on Mars. Follow a canyon rim to a sampling site, then bring the rover home while you still have enough oxygen to get through the airlock.
 
-## Airlocks & Greenhouses · v1.2.0
+## Solar Traverse · v1.3.0
+
+![A parked expedition rover with both solar wings open in Melas Chasma](solar-traverse.jpg)
+
+**Try a solar traverse.** Choose **Chapters → 08 → Rover · EVA**. Your six-wheeler starts at 54% charge outside the base power connection. You have a chance to charge before you leave. Is the vehicle in sunlight, and how much power is left after heating the cabin?
+
+1. Stand at the rear steps in your suit. Press **E**, then follow the prompts to walk in, seal the outer hatch, match pressure and take the driving seat. **V** changes the camera. **X** cancels before crossing.
+2. Park on clear, level ground. Press **0** to unfold the two wings from the cabin or at the rear hatch. **Y** shows net battery power and a six-hour solar forecast. **Shift + Y** selects the rover beside a depot.
+3. Try **Wait 1 h** and compare the result in kWh. A shadow, a layer of dust or a cold cabin can cost you more than the array generates. The simulation advances life support and weather while you wait.
+4. Fold both wings with **0**. Drive with **W A S D** and switch to the cockpit with **V**. Hold **Space** to stop, park with **Z**, then **E** to cycle the airlock back to the surface.
+
+This is a fictional vehicle. Its 20 m² array, efficiencies, pressure lock, gas recovery and compressed time are gameplay assumptions. See [NASA on direct and diffuse sunlight on Mars](https://ntrs.nasa.gov/citations/19910057365) and [the Quest airlock](https://www.nasa.gov/international-space-station/quest-airlock/).
+
+## Greenhouses and fieldwork
 
 **Try the new greenhouse.** Choose **Chapters → 08 → Greenhouse · EVA**. You start outside the hatch with potatoes already growing inside. All chapter 08 starts share a save. Back up an existing run with **O** before replacing it.
 
 1. **Cycle the lock.** Walk to the marked hatch and press **E**. After it opens, use **W** to walk to the centre line. Press **E** to seal and pressurize. Wait for the pressure to match, press **E** to open the inner door and walk through. To leave, press **E** to locate the exit, walk to the door and repeat the sequence. **X** requests a return.
 2. **Check the crop.** Walk the aisles or press **3** for the root zone. Use **2** for soil, **4** for water recovery and **5** for the air station. **F** uses equipment. The 100 m² hall grows one crop across six sections. Use **B** to build a production greenhouse in a regular game. The cargo farm and external modules have independently managed beds.
 3. **Compare oxygen yields.** Open **Y** on foot. Run two atmospheric CO₂ trials at different power settings and compare grams per kWh. Try water extraction from ice or hydrated rock, then see what electrolysis does to water reserves. Each batch consumes power and delivers its product to base storage.
-4. **Plan a rover traverse.** Press **Z** to find a rover. Walk within 2.5 m of the rear suitport, dock with **E** or **Z**, then use **E** at each prompt to check seals, open and transfer. Brake with **Space**, park with **Z** and press **E** to start the return transfer. While parked, use **Y** to check the battery and cabin gases. Suit refills draw on rover supplies.
+4. **Find a rover from any landing.** Press **Z** to mark the rear steps on foot. The airlock procedure is the same as in Solar Traverse.
 
 Open **F9** for 42 bilingual lessons. D1–D6 cover airlocks, travel and landscape interpretation. B15–B17 cover the greenhouse and local resource experiments. On landing, choose **Begin surface EVA** for an assisted first exit or **Operate the airlock** for manual control.
 
@@ -60,7 +73,8 @@ For a first field assignment, press **F8** and follow the route to the relay dis
 | F9 · P | Training and controls · Select a chapter in single player |
 | W A S D · V | Walk or drive · Change view |
 | M · T | Map · Work at a First Crew marker or use an internal transfer hatch |
-| Z · Space · E | Locate or park the rover · Brake · Interact or operate the suitport |
+| Z · Space · E | Locate or park the rover · Brake · Interact or cycle the aft airlock |
+| 0 · Shift + Y | Solar wings · Rover console near a depot |
 | B · K | Deploy equipment · Manage power and supplies |
 | F7 · F8 | Earth link · First Crew mission control |
 
@@ -68,18 +82,29 @@ Save data stays in the browser. Export a backup from Settings before clearing si
 
 ## 火星先遣队
 
-[进入游戏](https://andylionking.github.io/to-mars/play.html) · [实机图集与双语影片](https://andylionking.github.io/to-mars/)
+[进入游戏](https://andylionking.github.io/to-mars/play.html?v=1.3.0) · [实机图集与双语影片](https://andylionking.github.io/to-mars/)
 
 你可以从地球发射，也可以直接在火星接班。沿峡谷边缘前往采样点，回程要为返航和进舱调压留足氧气。
 
-### v1.2.0 · 气闸与温室
+### v1.3.0 · 太阳翼远行
+
+**章节选择 → 08 → 火星车 · 车尾**。你会站在一辆电量为 54% 的六轮车后方，已经离开基地供电范围。先观察日照，再决定要不要原地充电。
+
+1. 穿好宇航服，带着背包在车尾按 **E**。依提示进闸，等外门关闭、气压匹配后通过内门。**V** 切换视角，通过前可按 **X** 返回。
+2. 在两侧开阔的平地驻车，从车内或车尾按数字 **0** 展翼。**Y** 查看电池净功率与六小时预估，补给站旁用 **Shift + Y**。
+3. 选「等候 1 小时」查看实际电量变化。遮挡、积尘和供暖都可能让电池在白天仍然掉电，等候期间天气和生保继续运行。
+4. 按 **0** 收翼，再用 **W A S D** 驾驶。按 **V** 看第一人称操纵。按住**空格**刹停，**Z** 驻车，**E** 进入离车流程。
+
+火星车是虚构设计。20 m² 太阳翼、供电效率、气闸容积、回收率及压缩时钟均为游戏参数。
+
+### 温室与野外科考
 
 **先试试大型温室。** 选「章节选择 → 08 → 大型温室 · 门外」。你会站在气闸外，棚里已有一茬马铃薯。第 08 章的起点共用同一存档，新开局前请先从旧进度按 **O** 导出备份。
 
 1. **进出气闸。** 走到标记门前按 **E** 开门。等门扇让开，按 **W** 走到中央标线，按 **E** 关门调压。等压差合格，再按 **E** 开内门，走进温室。返回时按 **E** 定位出口，走到门边开门，按同样步骤减压出舱。气闸内可按 **X** 申请返回。
 2. **巡视作物。** 沿垄步行，按 **3** 看根区。**2** 到制土台，**4** 查回收，**5** 查空气，**F** 操作设备。100 m² 温室的六段地床共用一茬作物。普通流程可按 B 建生产温室。货舱农场和外置农舱仍可分床管理。
 3. **比较制氧效率。** 步行时按 **Y**，选择两档功率分别做大气制氧实验，比较每度电的产量。再从冰芯或含水矿物中提水，看看改用水电解时，储水量会发生什么变化。每批消耗电能，产物入库。
-4. **驾驶火星车。** 在舱外按 **Z** 找车，走到车尾接口 2.5 米内按 **E** 或 **Z** 对接。按提示用 **E** 检漏、开门和转移。离车时按住**空格**刹停，**Z** 驻车，**E** 申请离车。驻车后用 **Y** 查看电量和座舱气体。宇航服补给消耗车载储备。
+4. **从其他着陆点找车。** 步行时按 **Z** 定位车尾，穿服通过气闸的操作和「太阳翼远行」相同。
 
 **F9** 提供 42 节双语课。D1–D6 讲气闸、出行和六地判读，B15–B17 讲温室与原位资源实验。着陆后可选「开始舱外行走」由系统辅助完成首次出舱，也可选「亲自操作首次出舱」。
 
@@ -110,7 +135,8 @@ Save data stays in the browser. Export a backup from Settings before clearing si
 | F9 · P | 新手指引与操作 · 单人任务暂停与选章 |
 | W A S D · V | 步行或驾驶 · 切换视角 |
 | M · T | 规划路线 · 先遣地标作业或操作同压内门 |
-| Z · 空格 · E | 找车或驻车 · 制动 · 交互或操作车尾对接口 |
+| Z · 空格 · E | 找车或驻车 · 制动 · 交互或操作车尾气闸 |
+| 0 · Shift + Y | 太阳翼开合 · 补给站旁打开车载面板 |
 | B · K | 部署设备 · 调度用电与物资 |
 | F7 · F8 | 地球通信 · 先遣任务总台 |
 
